@@ -1,0 +1,78 @@
+/* Auth Page Specific Styles */
+.auth-section {
+    padding: 40px 0;
+    background: var(--samah-white);
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+    margin-top: 30px;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.auth-section h1 {
+    font-size: 2.5rem;
+    color: var(--samah-green);
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.auth-section .smart-microcopy {
+    text-align: center;
+    color: #777;
+    margin-bottom: 30px;
+    font-size: 1.1rem;
+}
+
+.auth-form-container {
+    padding: 25px;
+    background: var(--samah-light-gray);
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--samah-dark-gray);
+}
+
+.form-group input[type="email"],
+.form-group input[type="password"],
+.form-group input[type="text"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+.btn-block {
+    width: 100%;
+    margin-top: 20px;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.mt-3 {
+    margin-top: 15px;
+}
+
+.auth-form-container a {
+    color: var(--samah-green);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.auth-form-container a:hover {
+    text-decoration: underline;
+}
+
+

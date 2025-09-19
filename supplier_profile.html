@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الملف الشخصي للمورد - منصة سمح B2B</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/profile.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <div class="logo">
+                <div class="logo-container">
+                    <div class="brand-ar-en">
+                        <span class="brand-ar">سمح</span>
+                        <span class="brand-en">Generous</span>
+                    </div>
+                </div>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="products.html">المنتجات</a></li>
+                    <li><a href="cart.html">سلة التسوق</a></li>
+                    <li><a href="checkout.html">الدفع</a></li>
+                    <li><a href="login.html">تسجيل الدخول</a></li>
+                    <li><a href="register.html">التسجيل</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="user-info">
+                <img src="images/user1.jpg" alt="صورة المستخدم" class="user-avatar">
+                <h3>أحمد المورد</h3>
+                <p>مورد نشط</p>
+            </div>
+            <nav class="dashboard-nav">
+                <ul>
+                    <li><a href="supplier_dashboard.html"><i class="fas fa-tachometer-alt"></i> لوحة التحكم</a></li>
+                    <li><a href="supplier_profile.html" class="active"><i class="fas fa-user"></i> ملفي الشخصي</a></li>
+                    <li><a href="product_details.html"><i class="fas fa-box"></i> إدارة المنتجات</a></li>
+                    <li><a href="orders_invoices.html"><i class="fas fa-file-invoice"></i> الطلبات والفواتير</a></li>
+                    <li><a href="chat_negotiation.html"><i class="fas fa-comments"></i> المحادثات</a></li>
+                    <li><a href="subscription_plans.html"><i class="fas fa-crown"></i> الاشتراكات</a></li>
+                    <li><a href="support_complaints.html"><i class="fas fa-headset"></i> الدعم والشكاوى</a></li>
+                    <li><a href="#"><i class="fas fa-cog"></i> الإعدادات</a></li>
+                    <li><a href="login.html"><i class="fas fa-sign-out-alt"></i> تسجيل الخروج</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="dashboard-content">
+            <h1>الملف الشخصي للمورد</h1>
+            <p class="smart-microcopy">قم بإدارة معلومات ملفك الشخصي وإعدادات حسابك.</p>
+
+            <div class="profile-sections">
+                <div class="profile-section">
+                    <h2>معلومات الحساب</h2>
+                    <form>
+                        <div class="form-group">
+                            <label for="name">الاسم الكامل:</label>
+                            <input type="text" id="name" value="أحمد المورد">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">البريد الإلكتروني:</label>
+                            <input type="email" id="email" value="ahmed.supplier@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">رقم الهاتف:</label>
+                            <input type="tel" id="phone" value="+966501234567">
+                        </div>
+                        <button type="submit" class="btn btn-primary">حفظ التغييرات</button>
+                    </form>
+                </div>
+
+                <div class="profile-section">
+                    <h2>معلومات الشركة</h2>
+                    <form>
+                        <div class="form-group">
+                            <label for="companyName">اسم الشركة:</label>
+                            <input type="text" id="companyName" value="شركة التقنية الحديثة">
+                        </div>
+                        <div class="form-group">
+                            <label for="crNumber">رقم السجل التجاري:</label>
+                            <input type="text" id="crNumber" value="1234567890">
+                        </div>
+                        <div class="form-group">
+                            <label for="address">عنوان الشركة:</label>
+                            <input type="text" id="address" value="شارع الملك فهد، الرياض، السعودية">
+                        </div>
+                        <button type="submit" class="btn btn-primary">حفظ التغييرات</button>
+                    </form>
+                </div>
+
+                <div class="profile-section">
+                    <h2>تغيير كلمة المرور</h2>
+                    <form>
+                        <div class="form-group">
+                            <label for="currentPassword">كلمة المرور الحالية:</label>
+                            <input type="password" id="currentPassword">
+                        </div>
+                        <div class="form-group">
+                            <label for="newPassword">كلمة المرور الجديدة:</label>
+                            <input type="password" id="newPassword">
+                        </div>
+                        <div class="form-group">
+                            <label for="confirmNewPassword">تأكيد كلمة المرور الجديدة:</label>
+                            <input type="password" id="confirmNewPassword">
+                        </div>
+                        <button type="submit" class="btn btn-primary">تغيير كلمة المرور</button>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2025 منصة سمح B2B. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script src="js/profile.js"></script>
+</body>
+</html>
+

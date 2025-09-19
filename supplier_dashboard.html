@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحكم المورد - منصة سمح B2B</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <div class="logo">
+                <div class="logo-container">
+                    <div class="brand-ar-en">
+                        <span class="brand-ar">سمح</span>
+                        <span class="brand-en">Generous</span>
+                    </div>
+                </div>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="products.html">المنتجات</a></li>
+                    <li><a href="cart.html">سلة التسوق</a></li>
+                    <li><a href="checkout.html">الدفع</a></li>
+                    <li><a href="login.html">تسجيل الدخول</a></li>
+                    <li><a href="register.html">التسجيل</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="user-info">
+                <img src="images/user1.jpg" alt="صورة المستخدم" class="user-avatar">
+                <h3>أحمد المورد</h3>
+                <p>مورد نشط</p>
+            </div>
+            <nav class="dashboard-nav">
+                <ul>
+                    <li><a href="supplier_dashboard.html" class="active"><i class="fas fa-tachometer-alt"></i> لوحة التحكم</a></li>
+                    <li><a href="supplier_profile.html"><i class="fas fa-user"></i> ملفي الشخصي</a></li>
+                    <li><a href="product_details.html"><i class="fas fa-box"></i> إدارة المنتجات</a></li>
+                    <li><a href="orders_invoices.html"><i class="fas fa-file-invoice"></i> الطلبات والفواتير</a></li>
+                    <li><a href="chat_negotiation.html"><i class="fas fa-comments"></i> المحادثات</a></li>
+                    <li><a href="subscription_plans.html"><i class="fas fa-crown"></i> الاشتراكات</a></li>
+                    <li><a href="support_complaints.html"><i class="fas fa-headset"></i> الدعم والشكاوى</a></li>
+                    <li><a href="#"><i class="fas fa-cog"></i> الإعدادات</a></li>
+                    <li><a href="login.html"><i class="fas fa-sign-out-alt"></i> تسجيل الخروج</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="dashboard-content">
+            <h1>لوحة تحكم المورد</h1>
+            <p class="smart-microcopy">مرحبًا بك في لوحة تحكم المورد الخاصة بك. تابع أداء عملك وإدارة منتجاتك وطلباتك بكفاءة.</p>
+
+            <div class="summary-cards-grid">
+                <div class="summary-card">
+                    <i class="fas fa-dollar-sign"></i>
+                    <h3>إجمالي المبيعات</h3>
+                    <p>15,750 ر.س</p>
+                </div>
+                <div class="summary-card">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>صافي الأرباح</h3>
+                    <p>14,175 ر.س</p>
+                </div>
+                <div class="summary-card">
+                    <i class="fas fa-hourglass-half"></i>
+                    <h3>مدفوعات معلقة</h3>
+                    <p>2,350 ر.س</p>
+                </div>
+                <div class="summary-card">
+                    <i class="fas fa-box-open"></i>
+                    <h3>الطلبات الجديدة</h3>
+                    <p>12</p>
+                </div>
+            </div>
+
+            <div class="dashboard-section">
+                <h2>أحدث الطلبات</h2>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>رقم الطلب</th>
+                            <th>المنتج</th>
+                            <th>الكمية</th>
+                            <th>الإجمالي</th>
+                            <th>الحالة</th>
+                            <th>الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#00123</td>
+                            <td>هاتف ذكي</td>
+                            <td>2</td>
+                            <td>999.98 ر.س</td>
+                            <td><span class="status-pending">قيد الانتظار</span></td>
+                            <td><button class="btn btn-sm btn-info">عرض</button></td>
+                        </tr>
+                        <tr>
+                            <td>#00122</td>
+                            <td>جهاز لوحي</td>
+                            <td>1</td>
+                            <td>750.00 ر.س</td>
+                            <td><span class="status-completed">مكتمل</span></td>
+                            <td><button class="btn btn-sm btn-info">عرض</button></td>
+                        </tr>
+                        <tr>
+                            <td>#00121</td>
+                            <td>سماعات رأس</td>
+                            <td>3</td>
+                            <td>450.00 ر.س</td>
+                            <td><button class="btn btn-sm btn-info">عرض</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="dashboard-section">
+                <h2>أداء المنتجات</h2>
+                <div class="chart-container">
+                    <!-- Chart will be rendered here by JS -->
+                    <img src="images/chart_placeholder.png" alt="مخطط أداء المنتجات" style="width: 100%; height: 300px; object-fit: contain;">
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2025 منصة سمح B2B. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
+

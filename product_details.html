@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تفاصيل المنتج - منصة سمح B2B</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/product_details.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <div class="logo">
+                <div class="logo-container">
+                    <div class="brand-ar-en">
+                        <span class="brand-ar">سمح</span>
+                        <span class="brand-en">Generous</span>
+                    </div>
+                </div>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="products.html" class="active">المنتجات</a></li>
+                    <li><a href="cart.html">سلة التسوق</a></li>
+                    <li><a href="checkout.html">الدفع</a></li>
+                    <li><a href="login.html">تسجيل الدخول</a></li>
+                    <li><a href="register.html">التسجيل</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="product-details-section container">
+            <div class="product-gallery">
+                <img src="images/product1.jpg" alt="صورة المنتج الرئيسية" id="mainProductImage">
+                <div class="thumbnail-gallery">
+                    <img src="images/product1.jpg" alt="صورة مصغرة 1" class="thumbnail active">
+                    <img src="images/product2.jpg" alt="صورة مصغرة 2" class="thumbnail">
+                    <img src="images/product3.jpg" alt="صورة مصغرة 3" class="thumbnail">
+                </div>
+            </div>
+            <div class="product-info">
+                <h1>اسم المنتج الفاخر</h1>
+                <p class="smart-microcopy">منتج عالي الجودة يلبي احتياجات عملك. تفاصيل دقيقة لضمان رضاك التام.</p>
+                <div class="price">499.99 ر.س</div>
+                <div class="availability">متوفر في المخزون</div>
+                <div class="description">
+                    <h2>الوصف</h2>
+                    <p>هذا المنتج هو حل مثالي لشركتك، مصمم بأعلى معايير الجودة والمتانة. يتميز بتصميم عصري وأداء فائق، مما يجعله الخيار الأمثل لتعزيز كفاءة عملياتك. مناسب للاستخدام في مختلف البيئات الصناعية والتجارية.</p>
+                    <ul>
+                        <li>المادة: فولاذ مقاوم للصدأ</li>
+                        <li>الأبعاد: 120x80x60 سم</li>
+                        <li>الوزن: 15 كجم</li>
+                        <li>الضمان: سنتان</li>
+                    </ul>
+                </div>
+                <div class="options-group">
+                    <label for="color">اللون:</label>
+                    <select id="color">
+                        <option value="red">أحمر</option>
+                        <option value="blue">أزرق</option>
+                        <option value="green">أخضر</option>
+                    </select>
+                </div>
+                <div class="options-group">
+                    <label for="size">الحجم:</label>
+                    <select id="size">
+                        <option value="s">صغير</option>
+                        <option value="m">متوسط</option>
+                        <option value="l">كبير</option>
+                        <option value="xl">كبير جداً</option>
+                    </select>
+                </div>
+                <div class="quantity-selector">
+                    <label for="quantity">الكمية:</label>
+                    <input type="number" id="quantity" value="1" min="1">
+                </div>
+                <button class="btn btn-primary add-to-cart-btn"><i class="fas fa-shopping-cart"></i> أضف إلى السلة</button>
+                <button class="btn btn-secondary add-to-wishlist-btn"><i class="fas fa-heart"></i> أضف إلى قائمة الرغبات</button>
+                
+                <div class="social-sharing">
+                    <h2>شارك المنتج</h2>
+                    <div class="share-buttons">
+                        <a href="#" class="share-btn"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="share-btn"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="share-btn"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#" class="share-btn"><i class="fas fa-link"></i></a>
+                    </div>
+                </div>
+                <div class="merchant-rating">
+                    <h2>تقييم التاجر</h2>
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="far fa-star"></i>
+                        <span>(4.0 / 5)</span>
+                    </div>
+                    <p>المورد: <a href="#">اسم المورد</a></p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2025 منصة سمح B2B. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script src="js/product_details.js"></script>
+</body>
+</html>
+

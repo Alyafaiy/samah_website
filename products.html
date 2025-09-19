@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المنتجات - منصة سمح B2B</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/products.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <div class="logo">
+                <div class="logo-container">
+                    <div class="brand-ar-en">
+                        <span class="brand-ar">سمح</span>
+                        <span class="brand-en">Generous</span>
+                    </div>
+                </div>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="products.html" class="active">المنتجات</a></li>
+                    <li><a href="cart.html">سلة التسوق</a></li>
+                    <li><a href="checkout.html">الدفع</a></li>
+                    <li><a href="login.html">تسجيل الدخول</a></li>
+                    <li><a href="register.html">التسجيل</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="products-section container">
+            <h1>منتجاتنا</h1>
+            <p class="smart-microcopy">اكتشف مجموعة واسعة من المنتجات عالية الجودة لتلبية احتياجات عملك.</p>
+
+            <div class="filters-sort-section">
+                <div class="filter-group">
+                    <label for="categoryFilter">الفئة:</label>
+                    <select id="categoryFilter">
+                        <option value="all">الكل</option>
+                        <option value="men">رجال</option>
+                        <option value="women">نساء</option>
+                        <option value="kids">أطفال</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="priceRange">نطاق السعر:</label>
+                    <input type="range" id="priceRange" min="0" max="1000" value="1000">
+                    <span id="priceValue">1000 ر.س</span>
+                </div>
+                <div class="sort-group">
+                    <label for="sortOrder">الترتيب حسب:</label>
+                    <select id="sortOrder">
+                        <option value="default">افتراضي</option>
+                        <option value="price-asc">السعر: من الأقل للأعلى</option>
+                        <option value="price-desc">السعر: من الأعلى للأقل</option>
+                        <option value="name-asc">الاسم: أ-ي</option>
+                    </select>
+                </div>
+                <div class="search-group">
+                    <input type="text" id="productSearch" placeholder="ابحث عن منتج...">
+                    <button class="btn btn-primary"><i class="fas fa-search"></i></button>
+                </div>
+            </div>
+
+            <div class="product-grid">
+                <!-- Men's Sportswear -->
+                <div class="product-card" data-category="men">
+                    <img src="images/men_sportswear_1.jpg" alt="ملابس رياضية رجالية">
+                    <h3>طقم رياضي رجالي</h3>
+                    <p class="supplier">المورد: الأبطال الرياضية</p>
+                    <p class="price">250.00 ر.س</p>
+                    <a href="product_details.html" class="btn btn-primary">عرض التفاصيل</a>
+                </div>
+                <!-- Women's Sportswear -->
+                <div class="product-card" data-category="women">
+                    <img src="images/women_sportswear_1.jpg" alt="ملابس رياضية نسائية">
+                    <h3>طقم رياضي نسائي</h3>
+                    <p class="supplier">المورد: الأناقة الرياضية</p>
+                    <p class="price">180.00 ر.س</p>
+                    <a href="product_details.html" class="btn btn-primary">عرض التفاصيل</a>
+                </div>
+                <!-- Kids' Sportswear -->
+                <div class="product-card" data-category="kids">
+                    <img src="images/kids_sportswear_1.jpg" alt="ملابس رياضية أطفال">
+                    <h3>طقم رياضي أطفال</h3>
+                    <p class="supplier">المورد: صغار الأبطال</p>
+                    <p class="price">120.00 ر.س</p>
+                    <a href="product_details.html" class="btn btn-primary">عرض التفاصيل</a>
+                </div>
+                <!-- Additional products can be added here -->
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2025 منصة سمح B2B. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script src="js/products.js"></script>
+</body>
+</html>
+

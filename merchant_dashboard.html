@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحكم التاجر - منصة سمح B2B</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <div class="logo">
+                <div class="logo-container">
+                    <div class="brand-ar-en">
+                        <span class="brand-ar">سمح</span>
+                        <span class="brand-en">Generous</span>
+                    </div>
+                </div>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="products.html">المنتجات</a></li>
+                    <li><a href="cart.html">سلة التسوق</a></li>
+                    <li><a href="checkout.html">الدفع</a></li>
+                    <li><a href="login.html">تسجيل الدخول</a></li>
+                    <li><a href="register.html">التسجيل</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="user-info">
+                <img src="images/user2.jpg" alt="صورة المستخدم" class="user-avatar">
+                <h3>فاطمة التاجر</h3>
+                <p>تاجر نشط</p>
+            </div>
+            <nav class="dashboard-nav">
+                <ul>
+                    <li><a href="merchant_dashboard.html" class="active"><i class="fas fa-tachometer-alt"></i> لوحة التحكم</a></li>
+                    <li><a href="#"><i class="fas fa-shopping-bag"></i> طلباتي</a></li>
+                    <li><a href="#"><i class="fas fa-heart"></i> قائمة الرغبات</a></li>
+                    <li><a href="#"><i class="fas fa-comments"></i> المحادثات</a></li>
+                    <li><a href="#"><i class="fas fa-cog"></i> الإعدادات</a></li>
+                    <li><a href="login.html"><i class="fas fa-sign-out-alt"></i> تسجيل الخروج</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="dashboard-content">
+            <h1>لوحة تحكم التاجر</h1>
+            <p class="smart-microcopy">مرحبًا بك في لوحة تحكم التاجر الخاصة بك. تابع طلباتك، أدر قائمة رغباتك، وتواصل مع الموردين.</p>
+
+            <div class="summary-cards-grid">
+                <div class="summary-card">
+                    <i class="fas fa-shopping-cart"></i>
+                    <h3>الطلبات المكتملة</h3>
+                    <p>45 طلب</p>
+                </div>
+                <div class="summary-card">
+                    <i class="fas fa-truck"></i>
+                    <h3>طلبات قيد الشحن</h3>
+                    <p>5 طلبات</p>
+                </div>
+                <div class="summary-card">
+                    <i class="fas fa-heart"></i>
+                    <h3>منتجات في قائمة الرغبات</h3>
+                    <p>23 منتج</p>
+                </div>
+                <div class="summary-card">
+                    <i class="fas fa-dollar-sign"></i>
+                    <h3>إجمالي المشتريات</h3>
+                    <p>25,000 ر.س</p>
+                </div>
+            </div>
+
+            <div class="dashboard-section">
+                <h2>أحدث الطلبات</h2>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>رقم الطلب</th>
+                            <th>المنتجات</th>
+                            <th>المورد</th>
+                            <th>الإجمالي</th>
+                            <th>الحالة</th>
+                            <th>الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#00567</td>
+                            <td>هاتف ذكي، سماعات</td>
+                            <td>شركة التقنية الحديثة</td>
+                            <td>1200 ر.س</td>
+                            <td><span class="status-shipped">تم الشحن</span></td>
+                            <td><button class="btn btn-sm btn-info">عرض</button></td>
+                        </tr>
+                        <tr>
+                            <td>#00566</td>
+                            <td>ملابس، أحذية</td>
+                            <td>مصنع الأقمشة الفاخرة</td>
+                            <td>850 ر.س</td>
+                            <td><span class="status-pending">قيد الانتظار</span></td>
+                            <td><button class="btn btn-sm btn-info">عرض</button></td>
+                        </tr>
+                        <tr>
+                            <td>#00565</td>
+                            <td>أدوات يدوية</td>
+                            <td>أدوات الصناعة المتقدمة</td>
+                            <td>300 ر.س</td>
+                            <td><span class="status-completed">مكتمل</span></td>
+                            <td><button class="btn btn-sm btn-info">عرض</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="dashboard-section">
+                <h2>منتجات مقترحة لك</h2>
+                <div class="product-grid">
+                    <div class="product-card">
+                        <img src="images/product4.jpg" alt="اسم المنتج 4">
+                        <h3>اسم المنتج 4</h3>
+                        <p class="supplier">المورد: شركة الإمدادات</p>
+                        <p class="price">250.00 ر.س</p>
+                        <a href="product_details.html" class="btn btn-primary">عرض التفاصيل</a>
+                    </div>
+                    <div class="product-card">
+                        <img src="images/product5.jpg" alt="اسم المنتج 5">
+                        <h3>اسم المنتج 5</h3>
+                        <p class="supplier">المورد: حلول التعبئة</p>
+                        <p class="price">80.00 ر.س</p>
+                        <a href="product_details.html" class="btn btn-primary">عرض التفاصيل</a>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2025 منصة سمح B2B. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
+

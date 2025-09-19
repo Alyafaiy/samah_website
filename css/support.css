@@ -1,0 +1,127 @@
+/* Support Page Specific Styles */
+.support-section {
+    padding: 40px 0;
+    background: var(--samah-white);
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+    margin-top: 30px;
+}
+
+.support-section h1 {
+    font-size: 2.5rem;
+    color: var(--samah-green);
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.support-section .smart-microcopy {
+    text-align: center;
+    color: #777;
+    margin-bottom: 30px;
+    font-size: 1.1rem;
+}
+
+.support-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    padding: 20px;
+    margin-bottom: 50px;
+}
+
+.support-card {
+    background: var(--samah-light-gray);
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    padding: 30px;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-top: 5px solid var(--samah-gold);
+}
+
+.support-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.support-card .icon {
+    font-size: 3.5rem;
+    color: var(--samah-green);
+    margin-bottom: 20px;
+}
+
+.support-card h3 {
+    font-size: 1.8rem;
+    color: var(--samah-dark-gray);
+    margin-bottom: 15px;
+}
+
+.support-card p {
+    font-size: 1rem;
+    color: #666;
+    margin-bottom: 25px;
+}
+
+.support-card .btn {
+    padding: 10px 25px;
+    font-size: 1rem;
+}
+
+.contact-form {
+    max-width: 700px;
+    margin: 0 auto;
+    background: var(--samah-light-gray);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.contact-form h2 {
+    font-size: 2rem;
+    color: var(--samah-green);
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--samah-dark-gray);
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.contact-form .btn-primary {
+    width: 100%;
+    padding: 12px 0;
+    font-size: 1.1rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .support-section h1 {
+        font-size: 2rem;
+    }
+
+    .support-grid {
+        grid-template-columns: 1fr;
+    }
+}
+

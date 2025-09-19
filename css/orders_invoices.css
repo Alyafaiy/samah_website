@@ -1,0 +1,286 @@
+/* Orders and Invoices Page Specific Styles */
+.orders-invoices-section {
+    padding: 40px 0;
+    background: var(--samah-white);
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+    margin-top: 30px;
+}
+
+.orders-invoices-section h1 {
+    font-size: 2.5rem;
+    color: var(--samah-green);
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.orders-invoices-section .smart-microcopy {
+    text-align: center;
+    color: #777;
+    margin-bottom: 30px;
+    font-size: 1.1rem;
+}
+
+.tabs {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px;
+    border-bottom: 2px solid var(--samah-light-gray);
+}
+
+.tabs .tab-button {
+    padding: 15px 25px;
+    background: none;
+    border: none;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--samah-dark-gray);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-bottom: 3px solid transparent;
+}
+
+.tabs .tab-button.active {
+    color: var(--samah-green);
+    border-bottom-color: var(--samah-green);
+}
+
+.tabs .tab-button:hover {
+    color: var(--samah-green);
+}
+
+.tab-content {
+    display: none;
+    padding: 25px;
+    background: var(--samah-light-gray);
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.tab-content h2 {
+    font-size: 1.8rem;
+    color: var(--samah-green);
+    margin-bottom: 20px;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 10px;
+}
+
+.filters-sort-section {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: flex-start;
+    margin-bottom: 30px;
+    padding: 15px;
+    background: var(--samah-white);
+    border-radius: 8px;
+}
+
+.filter-group,
+.search-group {
+    flex: 1;
+    min-width: 200px;
+}
+
+.filter-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--samah-dark-gray);
+}
+
+.filter-group select,
+.filter-group input[type="date"],
+.search-group input[type="text"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+.search-group {
+    display: flex;
+}
+
+.search-group input {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+}
+
+.search-group button {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    padding: 10px 15px;
+}
+
+.data-table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: var(--samah-white);
+    border-radius: 8px;
+    overflow: hidden;
+    table-layout: fixed; /* Ensures table respects width */
+}
+
+.data-table th,
+.data-table td {
+    padding: 12px 15px;
+    text-align: right;
+    border-bottom: 1px solid #eee;
+    word-wrap: break-word; /* Break long words */
+    white-space: normal; /* Allow text to wrap */
+}
+
+.data-table th {
+    background-color: var(--samah-green);
+    color: var(--samah-white);
+    font-weight: 700;
+    position: sticky;
+    top: 0;
+}
+
+.data-table tbody tr:hover {
+    background-color: var(--samah-light-gray);
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--samah-white);
+}
+
+.status-badge.processing {
+    background-color: var(--samah-gold);
+}
+
+.status-badge.delivered {
+    background-color: var(--samah-success);
+}
+
+.status-badge.cancelled {
+    background-color: var(--samah-error);
+}
+
+.status-badge.paid {
+    background-color: var(--samah-success);
+}
+
+.status-badge.unpaid {
+    background-color: var(--samah-error);
+}
+
+.status-badge.overdue {
+    background-color: var(--samah-warning);
+}
+
+.btn-sm {
+    padding: 6px 12px;
+    font-size: 0.9rem;
+    margin-left: 5px;
+}
+
+.btn-info {
+    background-color: var(--samah-info);
+    color: var(--samah-white);
+}
+
+.btn-info:hover {
+    background-color: #2980b9;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .tabs {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .tabs .tab-button {
+        width: 100%;
+        border-bottom: none;
+        margin-bottom: 10px;
+    }
+
+    .tabs .tab-button.active {
+        border-bottom: 3px solid var(--samah-green);
+    }
+
+    .filters-sort-section {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filter-group,
+    .search-group {
+        min-width: unset;
+        width: 100%;
+    }
+
+    .data-table thead {
+        display: none;
+    }
+
+    .data-table,
+    .data-table tbody,
+    .data-table tr,
+    .data-table td {
+        display: block;
+        width: 100%;
+    }
+
+    .data-table tr {
+        margin-bottom: 15px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    .data-table td {
+        text-align: right;
+        padding-left: 50%;
+        position: relative;
+    }
+
+    .data-table td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 15px;
+        width: calc(50% - 30px);
+        padding-right: 10px;
+        white-space: nowrap;
+        text-align: left;
+        font-weight: 600;
+        color: var(--samah-dark-gray);
+    }
+
+    .data-table td:nth-of-type(1)::before { content: "رقم الطلب:"; }
+    .data-table td:nth-of-type(2)::before { content: "تاريخ الطلب:"; }
+    .data-table td:nth-of-type(3)::before { content: "العميل:"; }
+    .data-table td:nth-of-type(4)::before { content: "الإجمالي:"; }
+    .data-table td:nth-of-type(5)::before { content: "الحالة:"; }
+    .data-table td:nth-of-type(6)::before { content: "الإجراءات:"; }
+
+    /* For invoices table */
+    .tab-content#invoices .data-table td:nth-of-type(1)::before { content: "رقم الفاتورة:"; }
+    .tab-content#invoices .data-table td:nth-of-type(2)::before { content: "تاريخ الفاتورة:"; }
+    .tab-content#invoices .data-table td:nth-of-type(3)::before { content: "العميل:"; }
+    .tab-content#invoices .data-table td:nth-of-type(4)::before { content: "المبلغ:"; }
+    .tab-content#invoices .data-table td:nth-of-type(5)::before { content: "الحالة:"; }
+    .tab-content#invoices .data-table td:nth-of-type(6)::before { content: "الإجراءات:"; }
+}
+
+

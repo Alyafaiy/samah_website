@@ -1,0 +1,107 @@
+/* Subscription Page Specific Styles */
+.subscription-section {
+    padding: 40px 0;
+    background: var(--samah-white);
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+    margin-top: 30px;
+}
+
+.subscription-section h1 {
+    font-size: 2.5rem;
+    color: var(--samah-green);
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.subscription-section .smart-microcopy {
+    text-align: center;
+    color: #777;
+    margin-bottom: 30px;
+    font-size: 1.1rem;
+}
+
+.pricing-table {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    padding: 20px;
+}
+
+.pricing-card {
+    background: var(--samah-light-gray);
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    padding: 30px;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-top: 5px solid var(--samah-gold);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.pricing-card.featured {
+    border-top-color: var(--samah-green);
+    transform: translateY(-10px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.pricing-card h2 {
+    font-size: 2rem;
+    color: var(--samah-dark-gray);
+    margin-bottom: 15px;
+}
+
+.pricing-card .price {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--samah-green);
+    margin-bottom: 25px;
+}
+
+.pricing-card .price span {
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: #777;
+}
+
+.pricing-card ul {
+    list-style: none;
+    text-align: right;
+    margin-bottom: 30px;
+    flex-grow: 1;
+}
+
+.pricing-card ul li {
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+    color: #555;
+}
+
+.pricing-card ul li i {
+    margin-left: 10px;
+    color: var(--samah-green);
+}
+
+.pricing-card ul li .fa-times-circle {
+    color: var(--samah-error);
+}
+
+.pricing-card .btn {
+    width: 100%;
+    padding: 12px 0;
+    font-size: 1.1rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .subscription-section h1 {
+        font-size: 2rem;
+    }
+
+    .pricing-table {
+        grid-template-columns: 1fr;
+    }
+}
+

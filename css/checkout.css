@@ -1,0 +1,106 @@
+/* Checkout Page Specific Styles */
+.checkout-section {
+    padding: 40px 0;
+    background: var(--samah-white);
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+    margin-top: 30px;
+}
+
+.checkout-section h1 {
+    font-size: 2.5rem;
+    color: var(--samah-green);
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.checkout-section .smart-microcopy {
+    text-align: center;
+    color: #777;
+    margin-bottom: 30px;
+    font-size: 1.1rem;
+}
+
+.checkout-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr; /* Shipping/Payment takes 2 parts, Summary takes 1 part */
+    gap: 30px;
+}
+
+.shipping-address,
+.payment-details,
+.order-summary {
+    background: var(--samah-light-gray);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.shipping-address h2,
+.payment-details h2,
+.order-summary h2 {
+    font-size: 1.8rem;
+    color: var(--samah-green);
+    margin-bottom: 20px;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 10px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--samah-dark-gray);
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+.expiry-cvv {
+    display: flex;
+    gap: 15px;
+}
+
+.expiry-cvv > div {
+    flex: 1;
+}
+
+.order-summary .summary-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+}
+
+.order-summary .summary-item.total {
+    font-weight: 700;
+    font-size: 1.3rem;
+    color: var(--samah-gold);
+    border-top: 1px solid #ccc;
+    padding-top: 15px;
+    margin-top: 15px;
+}
+
+.btn-block {
+    width: 100%;
+    margin-top: 20px;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .checkout-grid {
+        grid-template-columns: 1fr; /* Stack sections vertically */
+    }
+}
+
+

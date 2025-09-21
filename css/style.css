@@ -869,3 +869,300 @@ body.dark-mode .results-count {
         padding: 20px 0;
     }
 }
+
+
+/* تحسينات الوضع الليلي الإضافية */
+body.dark-mode .card {
+    background: var(--samah-card-dark);
+    color: var(--samah-text-light);
+    border: 1px solid #333;
+}
+
+body.dark-mode .subscription-preview-section {
+    background: #2a2a2a;
+}
+
+body.dark-mode .feature-card h3 {
+    color: var(--samah-text-light);
+}
+
+body.dark-mode .subscription-card .price {
+    color: var(--samah-text-light);
+}
+
+body.dark-mode .rating span {
+    color: var(--samah-text-light);
+}
+
+body.dark-mode .smart-microcopy {
+    color: #cccccc;
+}
+
+/* أنماط عناصر التحكم في الرأس */
+.header-controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.dark-mode-toggle {
+    background: none;
+    border: 2px solid var(--samah-green);
+    color: var(--samah-green);
+    padding: 0.5rem;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all var(--transition-speed);
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dark-mode-toggle:hover {
+    background: var(--samah-green);
+    color: var(--samah-white);
+    transform: rotate(180deg);
+}
+
+body.dark-mode .dark-mode-toggle {
+    border-color: var(--samah-gold);
+    color: var(--samah-gold);
+}
+
+body.dark-mode .dark-mode-toggle:hover {
+    background: var(--samah-gold);
+    color: var(--samah-bg-dark);
+}
+
+/* القائمة المحمولة */
+.mobile-menu-toggle {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    gap: 4px;
+}
+
+.mobile-menu-toggle span {
+    width: 25px;
+    height: 3px;
+    background: var(--samah-green);
+    transition: all var(--transition-speed);
+    border-radius: 2px;
+}
+
+body.dark-mode .mobile-menu-toggle span {
+    background: var(--samah-gold);
+}
+
+/* تحسينات باقات الاشتراك */
+.subscription-preview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.subscription-card {
+    position: relative;
+    text-align: center;
+    transition: all var(--transition-speed);
+}
+
+.subscription-card.featured {
+    transform: scale(1.05);
+    border: 3px solid var(--samah-green);
+}
+
+.popular-badge {
+    position: absolute;
+    top: -10px;
+    right: 20px;
+    background: var(--samah-green);
+    color: var(--samah-white);
+    padding: 0.5rem 1rem;
+    border-radius: var(--border-radius);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.subscription-card h3 {
+    font-size: 1.5rem;
+    color: var(--samah-green);
+    margin-bottom: 1rem;
+    font-weight: 700;
+}
+
+.subscription-card .price {
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--samah-dark-gray);
+    margin-bottom: 1.5rem;
+}
+
+.subscription-card .price span {
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--samah-gold);
+}
+
+.subscription-card ul {
+    list-style: none;
+    margin-bottom: 2rem;
+    text-align: right;
+}
+
+.subscription-card li {
+    padding: 0.5rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.subscription-card li i {
+    color: var(--samah-green);
+    font-size: 1.1rem;
+}
+
+.view-all-plans {
+    text-align: center;
+    margin-top: 2rem;
+}
+
+/* تحسينات التقييمات */
+.rating {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin: 0.5rem 0;
+    justify-content: center;
+}
+
+.rating i {
+    color: var(--samah-gold);
+    font-size: 1rem;
+}
+
+.rating span {
+    margin-right: 0.5rem;
+    color: var(--samah-dark-gray);
+    font-weight: 500;
+}
+
+/* تحسينات الصور */
+img {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--border-radius);
+    transition: transform var(--transition-speed);
+}
+
+img:hover {
+    transform: scale(1.02);
+}
+
+/* تحسينات التصميم المتجاوب */
+@media (max-width: 768px) {
+    .main-nav {
+        display: none;
+    }
+    
+    .mobile-menu-toggle {
+        display: flex;
+    }
+    
+    .subscription-preview-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .subscription-card.featured {
+        transform: none;
+    }
+    
+    .hero-buttons,
+    .cta-buttons {
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 0 1rem;
+    }
+    
+    .hero-content h1 {
+        font-size: 1.8rem;
+    }
+    
+    .features-section h2,
+    .subscription-preview-section h2,
+    .cta-section h2 {
+        font-size: 2rem;
+    }
+    
+    .btn {
+        padding: 0.75rem 1.5rem;
+        font-size: 0.9rem;
+    }
+}
+
+/* تحسينات إمكانية الوصول */
+.btn:focus,
+.dark-mode-toggle:focus {
+    outline: 2px solid var(--samah-gold);
+    outline-offset: 2px;
+}
+
+/* تأثيرات التمرير */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in-up {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+/* تحسينات الأداء */
+.lazy {
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.lazy.loaded {
+    opacity: 1;
+}
+
+/* تحسينات الطباعة */
+@media print {
+    .main-header,
+    .main-footer,
+    .hero-section,
+    .cta-section,
+    .dark-mode-toggle,
+    .mobile-menu-toggle {
+        display: none;
+    }
+    
+    body {
+        font-size: 12pt;
+        line-height: 1.4;
+        color: black;
+        background: white;
+    }
+    
+    .card {
+        break-inside: avoid;
+        box-shadow: none;
+        border: 1px solid #ccc;
+    }
+}

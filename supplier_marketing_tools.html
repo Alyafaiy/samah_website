@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أدوات التسويق - لوحة تحكم المورد</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --samah-green: #01652f;
+            --samah-gold: #c1a35f;
+            --samah-white: #ffffff;
+            --samah-light-gray: #f8f8f8;
+            --samah-dark-gray: #4a4a4a;
+            --samah-bg-dark: #1a1a1a;
+            --samah-card-dark: #2a2a2a;
+            --samah-text-light: #f0f0f0;
+            --samah-error: #e74c3c;
+            --samah-success: #27ae60;
+            --samah-warning: #f39c12;
+            --samah-info: #3498db;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, var(--samah-light-gray) 0%, #e8e8e8 100%);
+            color: var(--samah-dark-gray);
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+
+        body.dark-mode {
+            background: linear-gradient(135deg, var(--samah-bg-dark) 0%, #0f0f0f 100%);
+            color: var(--samah-text-light);
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 20px;
+            background: var(--samah-white);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        body.dark-mode .container {
+            background: var(--samah-card-dark);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--samah-light-gray);
+        }
+
+        body.dark-mode .header {
+            border-bottom-color: #444;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            color: var(--samah-green);
+            font-weight: 900;
+        }
+
+        body.dark-mode .header h1 {
+            color: var(--samah-gold);
+        }
+
+        .dark-mode-toggle {
+            background: var(--samah-light-gray);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.1rem;
+            cursor: pointer;
+            color: var(--samah-dark-gray);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        body.dark-mode .dark-mode-toggle {
+            background: var(--samah-bg-dark);
+            color: var(--samah-text-light);
+        }
+
+        .dark-mode-toggle:hover {
+            transform: scale(1.1);
+            color: var(--samah-gold);
+        }
+
+        /* Marketing Tools Grid */
+        .marketing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .marketing-card {
+            background: var(--samah-white);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+            border-top: 4px solid var(--samah-green);
+        }
+
+        body.dark-mode .marketing-card {
+            background: var(--samah-card-dark);
+            border-top-color: var(--samah-gold);
+        }
+
+        .marketing-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .marketing-card .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .marketing-card .card-icon {
+            font-size: 2rem;
+            margin-left: 15px;
+            color: var(--samah-green);
+        }
+
+        body.dark-mode .marketing-card .card-icon {
+            color: var(--samah-gold);
+        }
+
+        .marketing-card .card-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--samah-dark-gray);
+        }
+
+        body.dark-mode .marketing-card .card-title {
+            color: var(--samah-text-light);
+        }
+
+        .marketing-card .card-description {
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        body.dark-mode .marketing-card .card-description {
+            color: #bbb;
+        }
+
+        .btn {
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--samah-green);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #024a23;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--samah-gold);
+            color: var(--samah-dark-gray);
+        }
+
+        .btn-secondary:hover {
+            background: #a88b4f;
+            transform: translateY(-2px);
+        }
+
+        .btn-info {
+            background: var(--samah-info);
+            color: white;
+        }
+
+        .btn-info:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+        }
+
+        /* Smart Microcopy Styles */
+        .smart-info-box {
+            background: linear-gradient(135deg, #e8f5e8 0%, #f0f8f0 100%);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            border-right: 4px solid var(--samah-green);
+            transition: all 0.3s ease;
+        }
+
+        body.dark-mode .smart-info-box {
+            background: linear-gradient(135deg, #1a2f1a 0%, #0f1f0f 100%);
+            border-right-color: var(--samah-gold);
+        }
+
+        .smart-info-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .smart-info-header i {
+            color: var(--samah-green);
+            font-size: 1.5rem;
+            margin-left: 10px;
+        }
+
+        body.dark-mode .smart-info-header i {
+            color: var(--samah-gold);
+        }
+
+        .smart-info-header h4 {
+            color: var(--samah-green);
+            margin: 0;
+            font-size: 1.2rem;
+        }
+
+        body.dark-mode .smart-info-header h4 {
+            color: var(--samah-gold);
+        }
+
+        .smart-info-text {
+            color: var(--samah-dark-gray);
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        body.dark-mode .smart-info-text {
+            color: var(--samah-text-light);
+        }
+
+        /* Statistics Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: var(--samah-white);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        body.dark-mode .stat-card {
+            background: var(--samah-card-dark);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .stat-card .stat-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: var(--samah-green);
+        }
+
+        body.dark-mode .stat-card .stat-icon {
+            color: var(--samah-gold);
+        }
+
+        .stat-card .stat-value {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--samah-dark-gray);
+            margin-bottom: 5px;
+        }
+
+        body.dark-mode .stat-card .stat-value {
+            color: var(--samah-text-light);
+        }
+
+        .stat-card .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        body.dark-mode .stat-card .stat-label {
+            color: #bbb;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.4);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: var(--samah-white);
+            margin: auto;
+            padding: 30px;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+
+        body.dark-mode .modal-content {
+            background-color: var(--samah-card-dark);
+        }
+
+        .close {
+            color: #aaa;
+            float: left;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: var(--samah-error);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--samah-dark-gray);
+        }
+
+        body.dark-mode .form-group label {
+            color: var(--samah-text-light);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: var(--samah-white);
+            color: var(--samah-dark-gray);
+            font-size: 0.9rem;
+            transition: border-color 0.3s ease;
+        }
+
+        body.dark-mode .form-group input,
+        body.dark-mode .form-group select,
+        body.dark-mode .form-group textarea {
+            background: var(--samah-card-dark);
+            border-color: #555;
+            color: var(--samah-text-light);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--samah-green);
+        }
+
+        body.dark-mode .form-group input:focus,
+        body.dark-mode .form-group select:focus,
+        body.dark-mode .form-group textarea:focus {
+            border-color: var(--samah-gold);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .marketing-grid {
+                grid-template-columns: 1fr;
+            }
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .modal-content {
+                width: 95%;
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+            .container {
+                padding: 15px;
+            }
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>أدوات التسويق</h1>
+            <button class="dark-mode-toggle" id="darkModeToggle" aria-label="تبديل الوضع الليلي">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+
+        <!-- Smart Microcopy Section -->
+        <div class="smart-info-box">
+            <div class="smart-info-header">
+                <i class="fas fa-bullhorn"></i>
+                <h4>أدوات التسويق المتقدمة</h4>
+            </div>
+            <p class="smart-info-text">
+                <strong>عزز مبيعاتك وزد من ظهور منتجاتك</strong> باستخدام أدوات التسويق المتطورة. أنشئ حملات مستهدفة وتتبع أداءها لتحقيق أفضل النتائج.
+            </p>
+        </div>
+
+        <!-- Marketing Statistics -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <i class="fas fa-chart-line stat-icon"></i>
+                <div class="stat-value">+25%</div>
+                <div class="stat-label">نمو المبيعات</div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-eye stat-icon"></i>
+                <div class="stat-value">1,250</div>
+                <div class="stat-label">مشاهدات الحملات</div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-percentage stat-icon"></i>
+                <div class="stat-value">15</div>
+                <div class="stat-label">كوبونات نشطة</div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-star stat-icon"></i>
+                <div class="stat-value">8</div>
+                <div class="stat-label">منتجات مميزة</div>
+            </div>
+        </div>
+
+        <!-- Marketing Tools Grid -->
+        <div class="marketing-grid">
+            <!-- Discount & Coupons Management -->
+            <div class="marketing-card">
+                <div class="card-header">
+                    <i class="fas fa-tags card-icon"></i>
+                    <h3 class="card-title">إدارة الخصومات والكوبونات</h3>
+                </div>
+                <p class="card-description">
+                    أنشئ وأدر كوبونات الخصم والعروض الترويجية لجذب المزيد من التجار وزيادة المبيعات.
+                </p>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <button class="btn btn-primary" onclick="openDiscountModal()">
+                        <i class="fas fa-plus"></i>
+                        إنشاء كوبون جديد
+                    </button>
+                    <button class="btn btn-info" onclick="viewActiveCoupons()">
+                        <i class="fas fa-list"></i>
+                        عرض الكوبونات
+                    </button>
+                </div>
+            </div>
+
+            <!-- Campaign Performance -->
+            <div class="marketing-card">
+                <div class="card-header">
+                    <i class="fas fa-chart-bar card-icon"></i>
+                    <h3 class="card-title">تتبع أداء الحملات</h3>
+                </div>
+                <p class="card-description">
+                    راقب أداء حملاتك التسويقية وتحليل البيانات لتحسين استراتيجياتك التسويقية.
+                </p>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <button class="btn btn-primary" onclick="viewCampaignAnalytics()">
+                        <i class="fas fa-analytics"></i>
+                        عرض التحليلات
+                    </button>
+                    <button class="btn btn-secondary" onclick="exportCampaignData()">
+                        <i class="fas fa-download"></i>
+                        تصدير البيانات
+                    </button>
+                </div>
+            </div>
+
+            <!-- Paid Internal Marketing -->
+            <div class="marketing-card">
+                <div class="card-header">
+                    <i class="fas fa-rocket card-icon"></i>
+                    <h3 class="card-title">التسويق الداخلي المدفوع</h3>
+                </div>
+                <p class="card-description">
+                    استخدم أدوات التسويق المدفوعة داخل المنصة لزيادة ظهور منتجاتك في نتائج البحث.
+                </p>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <button class="btn btn-primary" onclick="createPaidCampaign()">
+                        <i class="fas fa-plus"></i>
+                        إنشاء حملة مدفوعة
+                    </button>
+                    <button class="btn btn-info" onclick="viewPaidCampaigns()">
+                        <i class="fas fa-eye"></i>
+                        عرض الحملات
+                    </button>
+                </div>
+            </div>
+
+            <!-- Product Highlighting -->
+            <div class="marketing-card">
+                <div class="card-header">
+                    <i class="fas fa-star card-icon"></i>
+                    <h3 class="card-title">تمييز المنتجات</h3>
+                </div>
+                <p class="card-description">
+                    ميز منتجاتك المهمة لتظهر في المقدمة وتحصل على مشاهدات أكثر من التجار.
+                </p>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <button class="btn btn-secondary" onclick="highlightProducts()">
+                        <i class="fas fa-star"></i>
+                        تمييز المنتجات
+                    </button>
+                    <button class="btn btn-info" onclick="viewHighlightedProducts()">
+                        <i class="fas fa-list-stars"></i>
+                        المنتجات المميزة
+                    </button>
+                </div>
+            </div>
+
+            <!-- Email Marketing -->
+            <div class="marketing-card">
+                <div class="card-header">
+                    <i class="fas fa-envelope card-icon"></i>
+                    <h3 class="card-title">التسويق عبر البريد الإلكتروني</h3>
+                </div>
+                <p class="card-description">
+                    أرسل رسائل تسويقية مستهدفة للتجار المهتمين بمنتجاتك لزيادة المبيعات.
+                </p>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <button class="btn btn-primary" onclick="createEmailCampaign()">
+                        <i class="fas fa-plus"></i>
+                        إنشاء حملة بريدية
+                    </button>
+                    <button class="btn btn-info" onclick="viewEmailCampaigns()">
+                        <i class="fas fa-inbox"></i>
+                        عرض الحملات
+                    </button>
+                </div>
+            </div>
+
+            <!-- Social Media Integration -->
+            <div class="marketing-card">
+                <div class="card-header">
+                    <i class="fas fa-share-alt card-icon"></i>
+                    <h3 class="card-title">التكامل مع وسائل التواصل</h3>
+                </div>
+                <p class="card-description">
+                    اربط حساباتك على وسائل التواصل الاجتماعي لتوسيع نطاق وصولك التسويقي.
+                </p>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <button class="btn btn-primary" onclick="connectSocialMedia()">
+                        <i class="fas fa-link"></i>
+                        ربط الحسابات
+                    </button>
+                    <button class="btn btn-secondary" onclick="scheduleSocialPosts()">
+                        <i class="fas fa-calendar"></i>
+                        جدولة المنشورات
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Discount Modal -->
+    <div id="discountModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeDiscountModal()">&times;</span>
+            <h2 style="color: var(--samah-green); margin-bottom: 20px;">إنشاء كوبون خصم جديد</h2>
+            
+            <form id="discountForm">
+                <div class="form-group">
+                    <label for="couponCode">كود الكوبون:</label>
+                    <input type="text" id="couponCode" placeholder="مثال: SAVE20" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="discountType">نوع الخصم:</label>
+                    <select id="discountType" required>
+                        <option value="">اختر نوع الخصم</option>
+                        <option value="percentage">نسبة مئوية</option>
+                        <option value="fixed">مبلغ ثابت</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="discountValue">قيمة الخصم:</label>
+                    <input type="number" id="discountValue" placeholder="مثال: 20" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="minOrderAmount">الحد الأدنى للطلب:</label>
+                    <input type="number" id="minOrderAmount" placeholder="مثال: 500">
+                </div>
+                
+                <div class="form-group">
+                    <label for="expiryDate">تاريخ الانتهاء:</label>
+                    <input type="date" id="expiryDate" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="usageLimit">حد الاستخدام:</label>
+                    <input type="number" id="usageLimit" placeholder="مثال: 100">
+                </div>
+                
+                <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px;">
+                    <button type="button" class="btn btn-secondary" onclick="closeDiscountModal()">إلغاء</button>
+                    <button type="submit" class="btn btn-primary">إنشاء الكوبون</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Dark Mode Toggle
+        const darkModeToggle = document.getElementById("darkModeToggle");
+        const body = document.body;
+
+        darkModeToggle.addEventListener("click", function() {
+            body.classList.toggle("dark-mode");
+            const isDarkMode = body.classList.contains("dark-mode");
+            
+            if (isDarkMode) {
+                localStorage.setItem("darkMode", "enabled");
+                darkModeToggle.querySelector("i").classList.replace("fa-moon", "fa-sun");
+            } else {
+                localStorage.setItem("darkMode", "disabled");
+                darkModeToggle.querySelector("i").classList.replace("fa-sun", "fa-moon");
+            }
+        });
+
+        // Check for saved dark mode preference
+        if (localStorage.getItem("darkMode") === "enabled") {
+            body.classList.add("dark-mode");
+            darkModeToggle.querySelector("i").classList.replace("fa-moon", "fa-sun");
+        }
+
+        // Marketing Functions
+        function openDiscountModal() {
+            document.getElementById('discountModal').style.display = 'flex';
+        }
+
+        function closeDiscountModal() {
+            document.getElementById('discountModal').style.display = 'none';
+        }
+
+        function viewActiveCoupons() {
+            alert('عرض الكوبونات النشطة - سيتم تطوير هذه الميزة قريباً');
+        }
+
+        function viewCampaignAnalytics() {
+            alert('عرض تحليلات الحملات - سيتم تطوير هذه الميزة قريباً');
+        }
+
+        function exportCampaignData() {
+            alert('تصدير بيانات الحملات - سيتم تطوير هذه الميزة قريباً');
+        }
+
+        function createPaidCampaign() {
+            alert('إنشاء حملة مدفوعة - سيتم تطوير هذه الميزة قريباً');
+        }
+
+        function viewPaidCampaigns() {
+            alert('عرض الحملات المدفوعة - سيتم تطوير هذه الميزة قريباً');
+        }
+
+        function highlightProducts() {
+            alert('تمييز المنتجات - سيتم تطوير هذه الميزة قريباً');
+        }
+
+        function viewHighlightedProducts() {
+            alert('عرض المنتجات المميزة - سيتم تطوير هذه الميزة قريباً');
+        }
+
+        function createEmailCampaign() {
+            alert('إنشاء حملة بريدية - سيتم تطوير هذه الميزة قريباً');
+        }
+
+        function viewEmailCampaigns() {
+            alert('عرض الحملات البريدية - سيتم تطوير هذه الميزة قريباً');
+        }
+
+        function connectSocialMedia() {
+            alert('ربط وسائل التواصل الاجتماعي - سيتم تطوير هذه الميزة قريباً');
+        }
+
+        function scheduleSocialPosts() {
+            alert('جدولة المنشورات - سيتم تطوير هذه الميزة قريباً');
+        }
+
+        // Discount Form Submission
+        document.getElementById('discountForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                couponCode: document.getElementById('couponCode').value,
+                discountType: document.getElementById('discountType').value,
+                discountValue: document.getElementById('discountValue').value,
+                minOrderAmount: document.getElementById('minOrderAmount').value,
+                expiryDate: document.getElementById('expiryDate').value,
+                usageLimit: document.getElementById('usageLimit').value
+            };
+            
+            console.log('Discount created:', formData);
+            alert('تم إنشاء الكوبون بنجاح!');
+            closeDiscountModal();
+            
+            // Reset form
+            this.reset();
+        });
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('discountModal');
+            if (event.target == modal) {
+                closeDiscountModal();
+            }
+        }
+    </script>
+</body>
+</html>
+

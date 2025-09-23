@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة المنتجات - لوحة تحكم المورد</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --samah-green: #01652f;
+            --samah-gold: #c1a35f;
+            --samah-white: #ffffff;
+            --samah-light-gray: #f8f8f8;
+            --samah-dark-gray: #4a4a4a;
+            --samah-bg-dark: #1a1a1a;
+            --samah-card-dark: #2a2a2a;
+            --samah-text-light: #f0f0f0;
+            --samah-error: #e74c3c;
+            --samah-success: #27ae60;
+            --samah-warning: #f39c12;
+            --samah-info: #3498db;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, var(--samah-light-gray) 0%, #e8e8e8 100%);
+            color: var(--samah-dark-gray);
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+
+        body.dark-mode {
+            background: linear-gradient(135deg, var(--samah-bg-dark) 0%, #0f0f0f 100%);
+            color: var(--samah-text-light);
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 20px;
+            background: var(--samah-white);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        body.dark-mode .container {
+            background: var(--samah-card-dark);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--samah-light-gray);
+        }
+
+        body.dark-mode .header {
+            border-bottom-color: #444;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            color: var(--samah-green);
+            font-weight: 900;
+        }
+
+        body.dark-mode .header h1 {
+            color: var(--samah-gold);
+        }
+
+        .dark-mode-toggle {
+            background: var(--samah-light-gray);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.1rem;
+            cursor: pointer;
+            color: var(--samah-dark-gray);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        body.dark-mode .dark-mode-toggle {
+            background: var(--samah-bg-dark);
+            color: var(--samah-text-light);
+        }
+
+        .dark-mode-toggle:hover {
+            transform: scale(1.1);
+            color: var(--samah-gold);
+        }
+
+        .actions-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--samah-green);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #024a23;
+        }
+
+        .btn-secondary {
+            background: var(--samah-gold);
+            color: var(--samah-dark-gray);
+        }
+
+        .btn-secondary:hover {
+            background: #a88b4f;
+        }
+
+        .filters-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding: 15px;
+            background: var(--samah-light-gray);
+            border-radius: 12px;
+        }
+
+        body.dark-mode .filters-section {
+            background: var(--samah-bg-dark);
+        }
+
+        .filter-group {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .filter-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--samah-dark-gray);
+        }
+
+        body.dark-mode .filter-group label {
+            color: var(--samah-text-light);
+        }
+
+        .filter-group select,
+        .filter-group input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: var(--samah-white);
+            color: var(--samah-dark-gray);
+            font-size: 0.9rem;
+            transition: border-color 0.3s ease;
+        }
+
+        body.dark-mode .filter-group select,
+        body.dark-mode .filter-group input[type="text"] {
+            background: var(--samah-card-dark);
+            border-color: #555;
+            color: var(--samah-text-light);
+        }
+
+        .filter-group select:focus,
+        .filter-group input[type="text"]:focus {
+            outline: none;
+            border-color: var(--samah-green);
+        }
+
+        body.dark-mode .filter-group select:focus,
+        body.dark-mode .filter-group input[type="text"]:focus {
+            border-color: var(--samah-gold);
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 15px;
+            text-align: right;
+            border-bottom: 1px solid var(--samah-light-gray);
+        }
+
+        body.dark-mode .data-table th,
+        body.dark-mode .data-table td {
+            border-bottom-color: #444;
+        }
+
+        .data-table th {
+            background: var(--samah-green);
+            color: white;
+            font-weight: 700;
+            font-size: 0.95rem;
+            white-space: nowrap;
+        }
+
+        body.dark-mode .data-table th {
+            background: var(--samah-gold);
+            color: var(--samah-green);
+        }
+
+        .data-table td {
+            background: var(--samah-white);
+            color: var(--samah-dark-gray);
+            font-size: 0.9rem;
+        }
+
+        body.dark-mode .data-table td {
+            background: var(--samah-card-dark);
+            color: var(--samah-text-light);
+        }
+
+        .data-table tr:hover td {
+            background: var(--samah-light-gray);
+        }
+
+        body.dark-mode .data-table tr:hover td {
+            background: #3a3a3a;
+        }
+
+        .product-image {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .status-badge {
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-align: center;
+            display: inline-block;
+        }
+
+        .status-badge.active {
+            background: var(--samah-success);
+            color: white;
+        }
+
+        .status-badge.inactive {
+            background: var(--samah-error);
+            color: white;
+        }
+
+        .status-badge.low-stock {
+            background: var(--samah-warning);
+            color: var(--samah-dark-gray);
+        }
+
+        .action-buttons .btn {
+            padding: 8px 12px;
+            font-size: 0.85rem;
+            margin-left: 5px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .action-buttons .btn-edit {
+            background: var(--samah-info);
+            color: white;
+            border: none;
+        }
+
+        .action-buttons .btn-edit:hover {
+            background: #2980b9;
+        }
+
+        .action-buttons .btn-delete {
+            background: var(--samah-error);
+            color: white;
+            border: none;
+        }
+
+        .action-buttons .btn-delete:hover {
+            background: #c0392b;
+        }
+
+        .action-buttons .btn-highlight {
+            background: var(--samah-gold);
+            color: var(--samah-dark-gray);
+            border: none;
+        }
+
+        .action-buttons .btn-highlight:hover {
+            background: #a88b4f;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .pagination button {
+            padding: 8px 15px;
+            border: 1px solid var(--samah-green);
+            background: var(--samah-white);
+            color: var(--samah-green);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        body.dark-mode .pagination button {
+            background: var(--samah-card-dark);
+            border-color: var(--samah-gold);
+            color: var(--samah-gold);
+        }
+
+        .pagination button:hover:not(:disabled) {
+            background: var(--samah-green);
+            color: white;
+        }
+
+        body.dark-mode .pagination button:hover:not(:disabled) {
+            background: var(--samah-gold);
+            color: var(--samah-green);
+        }
+
+        .pagination button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .pagination span {
+            font-weight: 600;
+            color: var(--samah-dark-gray);
+        }
+
+        body.dark-mode .pagination span {
+            color: var(--samah-text-light);
+        }
+
+        /* Product Comparison Modal */
+        .modal {
+            display: none; /* Hidden by default */
+            position: fixed; /* Stay in place */
+            z-index: 1000; /* Sit on top */
+            left: 0;
+            top: 0;
+            width: 100%; /* Full width */
+            height: 100%; /* Full height */
+            overflow: auto; /* Enable scroll if needed */
+            background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: var(--samah-white);
+            margin: auto;
+            padding: 30px;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 1000px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+
+        body.dark-mode .modal-content {
+            background-color: var(--samah-card-dark);
+        }
+
+        .close-button {
+            color: var(--samah-dark-gray);
+            font-size: 28px;
+            font-weight: bold;
+            position: absolute;
+            top: 15px;
+            left: 20px;
+            cursor: pointer;
+        }
+
+        body.dark-mode .close-button {
+            color: var(--samah-text-light);
+        }
+
+        .close-button:hover,
+        .close-button:focus {
+            color: var(--samah-error);
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            border: 1px solid var(--samah-light-gray);
+            padding: 10px;
+            text-align: center;
+        }
+
+        body.dark-mode .comparison-table th,
+        body.dark-mode .comparison-table td {
+            border-color: #444;
+        }
+
+        .comparison-table th {
+            background-color: var(--samah-green);
+            color: white;
+        }
+
+        body.dark-mode .comparison-table th {
+            background-color: var(--samah-gold);
+            color: var(--samah-green);
+        }
+
+        .comparison-table td {
+            background-color: var(--samah-white);
+            color: var(--samah-dark-gray);
+        }
+
+        body.dark-mode .comparison-table td {
+            background-color: var(--samah-card-dark);
+            color: var(--samah-text-light);
+        }
+
+        .comparison-product-image {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .container {
+                padding: 15px;
+            }
+            .data-table th,
+            .data-table td {
+                padding: 12px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .header h1 {
+                margin-bottom: 15px;
+            }
+            .actions-bar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .filters-section {
+                flex-direction: column;
+            }
+            .filter-group {
+                min-width: unset;
+                width: 100%;
+            }
+            .data-table th,
+            .data-table td {
+                font-size: 0.8rem;
+                padding: 10px;
+            }
+            .action-buttons .btn {
+                font-size: 0.75rem;
+                padding: 6px 10px;
+            }
+            .modal-content {
+                width: 95%;
+                padding: 20px;
+            }
+            .comparison-table th,
+            .comparison-table td {
+                font-size: 0.8rem;
+                padding: 8px;
+            }
+            .comparison-product-image {
+                width: 80px;
+                height: 80px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+            .container {
+                padding: 10px;
+            }
+            .header h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>إدارة المنتجات</h1>
+            <button class="dark-mode-toggle" id="darkModeToggle" aria-label="تبديل الوضع الليلي">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+
+        <div class="actions-bar">
+            <button class="btn btn-primary"><i class="fas fa-plus"></i> إضافة منتج جديد</button>
+            <button class="btn btn-secondary" id="compareProductsBtn"><i class="fas fa-balance-scale"></i> مقارنة المنتجات المحددة</button>
+        </div>
+
+        <!-- Smart Microcopy Section for Products -->
+        <div style="background: linear-gradient(135deg, #e8f5e8 0%, #f0f8f0 100%); padding: 20px; border-radius: 12px; margin-bottom: 25px; border-right: 4px solid var(--samah-green);">
+            <div style="display: flex; align-items: center; margin-bottom: 15px;">
+                <i class="fas fa-lightbulb" style="color: var(--samah-green); font-size: 1.5rem; margin-left: 10px;"></i>
+                <h4 style="color: var(--samah-green); margin: 0; font-size: 1.2rem;">نصائح لإدارة المنتجات</h4>
+            </div>
+            <p style="color: var(--samah-dark-gray); margin: 0 0 10px 0; line-height: 1.6;">
+                <strong>يمكنك إضافة صور وفيديوهات متعددة لكل منتج</strong> لعرض أفضل للتجار. استخدم ميزة التمييز لإبراز المنتجات المهمة في نتائج البحث.
+            </p>
+            <p style="color: var(--samah-dark-gray); margin: 0; line-height: 1.6; font-size: 0.9rem;">
+                <i class="fas fa-info-circle" style="color: var(--samah-info); margin-left: 5px;"></i>
+                المنتجات المميزة تظهر في المقدمة وتحصل على مشاهدات أكثر
+            </p>
+        </div>
+
+        <!-- Product Features Section -->
+        <div style="background: var(--samah-light-gray); padding: 20px; border-radius: 12px; margin-bottom: 25px;">
+            <h4 style="color: var(--samah-green); margin-bottom: 15px; font-size: 1.2rem;">
+                <i class="fas fa-camera" style="margin-left: 8px;"></i>
+                ميزات المنتجات المتقدمة
+            </h4>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                <div style="display: flex; align-items: center; background: white; padding: 12px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                    <i class="fas fa-images" style="color: var(--samah-green); margin-left: 10px; font-size: 1.2rem;"></i>
+                    <span style="font-weight: 600; font-size: 0.9rem;">صور متعددة</span>
+                </div>
+                <div style="display: flex; align-items: center; background: white; padding: 12px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                    <i class="fas fa-video" style="color: var(--samah-green); margin-left: 10px; font-size: 1.2rem;"></i>
+                    <span style="font-weight: 600; font-size: 0.9rem;">فيديوهات توضيحية</span>
+                </div>
+                <div style="display: flex; align-items: center; background: white; padding: 12px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                    <i class="fas fa-star" style="color: var(--samah-gold); margin-left: 10px; font-size: 1.2rem;"></i>
+                    <span style="font-weight: 600; font-size: 0.9rem;">تمييز المنتجات</span>
+                </div>
+                <div style="display: flex; align-items: center; background: white; padding: 12px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                    <i class="fas fa-balance-scale" style="color: var(--samah-info); margin-left: 10px; font-size: 1.2rem;"></i>
+                    <span style="font-weight: 600; font-size: 0.9rem;">مقارنة المنتجات</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="filters-section">
+            <div class="filter-group">
+                <label for="product-name">اسم المنتج:</label>
+                <input type="text" id="product-name" placeholder="ابحث بالاسم">
+            </div>
+            <div class="filter-group">
+                <label for="product-category">التصنيف:</label>
+                <select id="product-category">
+                    <option value="all">الكل</option>
+                    <option value="men">ملابس رجالية</option>
+                    <option value="women">ملابس نسائية</option>
+                    <option value="kids">ملابس أطفال</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="product-status">الحالة:</label>
+                <select id="product-status">
+                    <option value="all">الكل</option>
+                    <option value="active">نشط</option>
+                    <option value="inactive">غير نشط</option>
+                    <option value="low-stock">مخزون منخفض</option>
+                </select>
+            </div>
+            <button class="btn btn-primary">تطبيق الفلاتر</button>
+        </div>
+
+        <div class="table-responsive">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th><input type="checkbox" id="selectAllProducts"></th>
+                        <th>صورة</th>
+                        <th>اسم المنتج</th>
+                        <th>التصنيف</th>
+                        <th>السعر</th>
+                        <th>المخزون</th>
+                        <th>الحالة</th>
+                        <th>الإجراءات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><input type="checkbox" class="product-checkbox" data-product-id="P001"></td>
+                        <td><img src="/home/ubuntu/images/product1_shirt.png" alt="Product Image" class="product-image"></td>
+                        <td>قميص رجالي كلاسيك</td>
+                        <td>ملابس رجالية</td>
+                        <td>120 ر.س</td>
+                        <td>50</td>
+                        <td><span class="status-badge active">نشط</span></td>
+                        <td class="action-buttons">
+                            <button class="btn btn-edit"><i class="fas fa-edit"></i> تعديل</button>
+                            <button class="btn btn-delete"><i class="fas fa-trash"></i> حذف</button>
+                            <button class="btn btn-highlight"><i class="fas fa-star"></i> تمييز</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox" class="product-checkbox" data-product-id="P002"></td>
+                        <td><img src="/home/ubuntu/images/product2_dress.png" alt="Product Image" class="product-image"></td>
+                        <td>فستان سهرة أنيق</td>
+                        <td>ملابس نسائية</td>
+                        <td>350 ر.س</td>
+                        <td>10</td>
+                        <td><span class="status-badge low-stock">مخزون منخفض</span></td>
+                        <td class="action-buttons">
+                            <button class="btn btn-edit"><i class="fas fa-edit"></i> تعديل</button>
+                            <button class="btn btn-delete"><i class="fas fa-trash"></i> حذف</button>
+                            <button class="btn btn-highlight"><i class="fas fa-star"></i> تمييز</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox" class="product-checkbox" data-product-id="P003"></td>
+                        <td><img src="/home/ubuntu/images/product3_jacket.png" alt="Product Image" class="product-image"></td>
+                        <td>جاكيت شتوي دافئ</td>
+                        <td>ملابس رجالية</td>
+                        <td>280 ر.س</td>
+                        <td>0</td>
+                        <td><span class="status-badge inactive">غير نشط</span></td>
+                        <td class="action-buttons">
+                            <button class="btn btn-edit"><i class="fas fa-edit"></i> تعديل</button>
+                            <button class="btn btn-delete"><i class="fas fa-trash"></i> حذف</button>
+                            <button class="btn btn-highlight"><i class="fas fa-star"></i> تمييز</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="pagination">
+            <button disabled>&laquo; السابق</button>
+            <span>الصفحة 1 من 1</span>
+            <button>التالي &raquo;</button>
+        </div>
+    </div>
+
+    <!-- Product Comparison Modal -->
+    <div id="compareProductsModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2>مقارنة المنتجات</h2>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>الخاصية</th>
+                        <th id="product1-header">المنتج 1</th>
+                        <th id="product2-header">المنتج 2</th>
+                    </tr>
+                </thead>
+                <tbody id="comparison-tbody">
+                    <!-- Comparison data will be inserted here by JavaScript -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        // Dark Mode Toggle
+        const darkModeToggle = document.getElementById("darkModeToggle");
+        const body = document.body;
+
+        darkModeToggle.addEventListener("click", function() {
+            body.classList.toggle("dark-mode");
+            const isDarkMode = body.classList.contains("dark-mode");
+            
+            if (isDarkMode) {
+                localStorage.setItem("darkMode", "enabled");
+                darkModeToggle.querySelector("i").classList.replace("fa-moon", "fa-sun");
+            } else {
+                localStorage.setItem("darkMode", "disabled");
+                darkModeToggle.querySelector("i").classList.replace("fa-sun", "fa-moon");
+            }
+        });
+
+        // Check for saved dark mode preference
+        if (localStorage.getItem("darkMode") === "enabled") {
+            body.classList.add("dark-mode");
+            darkModeToggle.querySelector("i").classList.replace("fa-moon", "fa-sun");
+        }
+
+        // Product Comparison Logic
+        const compareProductsBtn = document.getElementById('compareProductsBtn');
+        const compareProductsModal = document.getElementById('compareProductsModal');
+        const closeButton = compareProductsModal.querySelector('.close-button');
+        const productCheckboxes = document.querySelectorAll('.product-checkbox');
+        const selectAllProducts = document.getElementById('selectAllProducts');
+        const comparisonTbody = document.getElementById('comparison-tbody');
+        const product1Header = document.getElementById('product1-header');
+        const product2Header = document.getElementById('product2-header');
+
+        let selectedProducts = [];
+
+        productCheckboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                if (this.checked) {
+                    if (selectedProducts.length < 2) {
+                        selectedProducts.push(this.dataset.productId);
+                    } else {
+                        this.checked = false; // Limit to 2 products
+                        alert('يمكنك مقارنة منتجين فقط في نفس الوقت.');
+                    }
+                } else {
+                    selectedProducts = selectedProducts.filter(id => id !== this.dataset.productId);
+                }
+            });
+        });
+
+        selectAllProducts.addEventListener('change', function() {
+            productCheckboxes.forEach(checkbox => {
+                checkbox.checked = this.checked;
+                if (this.checked) {
+                    if (!selectedProducts.includes(checkbox.dataset.productId) && selectedProducts.length < 2) {
+                        selectedProducts.push(checkbox.dataset.productId);
+                    }
+                } else {
+                    selectedProducts = selectedProducts.filter(id => id !== checkbox.dataset.productId);
+                }
+            });
+        });
+
+        compareProductsBtn.addEventListener('click', function() {
+            if (selectedProducts.length !== 2) {
+                alert('الرجاء تحديد منتجين للمقارنة.');
+                return;
+            }
+
+            // Dummy product data for demonstration
+            const allProductsData = {
+                'P001': {
+                    name: 'قميص رجالي كلاسيك',
+                    image: '/home/ubuntu/images/product1_shirt.png',
+                    category: 'ملابس رجالية',
+                    price: '120 ر.س',
+                    stock: '50',
+                    status: 'نشط',
+                    material: 'قطن 100%',
+                    sizes: 'S, M, L, XL',
+                    colors: 'أبيض، أزرق، أسود'
+                },
+                'P002': {
+                    name: 'فستان سهرة أنيق',
+                    image: '/home/ubuntu/images/product2_dress.png',
+                    category: 'ملابس نسائية',
+                    price: '350 ر.س',
+                    stock: '10',
+                    status: 'مخزون منخفض',
+                    material: 'حرير صناعي',
+                    sizes: 'XS, S, M',
+                    colors: 'أحمر، أسود، ذهبي'
+                },
+                'P003': {
+                    name: 'جاكيت شتوي دافئ',
+                    image: '/home/ubuntu/images/product3_jacket.png',
+                    category: 'ملابس رجالية',
+                    price: '280 ر.س',
+                    stock: '0',
+                    status: 'غير نشط',
+                    material: 'بوليستر',
+                    sizes: 'M, L, XL',
+                    colors: 'رمادي، كحلي'
+                }
+            };
+
+            const product1 = allProductsData[selectedProducts[0]];
+            const product2 = allProductsData[selectedProducts[1]];
+
+            product1Header.textContent = product1.name;
+            product2Header.textContent = product2.name;
+
+            comparisonTbody.innerHTML = `
+                <tr>
+                    <td>الصورة</td>
+                    <td><img src="${product1.image}" alt="${product1.name}" class="comparison-product-image"></td>
+                    <td><img src="${product2.image}" alt="${product2.name}" class="comparison-product-image"></td>
+                </tr>
+                <tr>
+                    <td>الاسم</td>
+                    <td>${product1.name}</td>
+                    <td>${product2.name}</td>
+                </tr>
+                <tr>
+                    <td>التصنيف</td>
+                    <td>${product1.category}</td>
+                    <td>${product2.category}</td>
+                </tr>
+                <tr>
+                    <td>السعر</td>
+                    <td>${product1.price}</td>
+                    <td>${product2.price}</td>
+                </tr>
+                <tr>
+                    <td>المخزون</td>
+                    <td>${product1.stock}</td>
+                    <td>${product2.stock}</td>
+                </tr>
+                <tr>
+                    <td>الحالة</td>
+                    <td>${product1.status}</td>
+                    <td>${product2.status}</td>
+                </tr>
+                <tr>
+                    <td>الخامة</td>
+                    <td>${product1.material || 'غير متوفر'}</td>
+                    <td>${product2.material || 'غير متوفر'}</td>
+                </tr>
+                <tr>
+                    <td>المقاسات</td>
+                    <td>${product1.sizes || 'غير متوفر'}</td>
+                    <td>${product2.sizes || 'غير متوفر'}</td>
+                </tr>
+                <tr>
+                    <td>الألوان</td>
+                    <td>${product1.colors || 'غير متوفر'}</td>
+                    <td>${product2.colors || 'غير متوفر'}</td>
+                </tr>
+            `;
+
+            compareProductsModal.style.display = 'flex';
+        });
+
+        closeButton.addEventListener('click', function() {
+            compareProductsModal.style.display = 'none';
+        });
+
+        window.addEventListener('click', function(event) {
+            if (event.target == compareProductsModal) {
+                compareProductsModal.style.display = 'none';
+            }
+        });
+
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,2164 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الفواتير والمدفوعات - لوحة تحكم المورد</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --samah-green: #01652f;
+            --samah-gold: #c1a35f;
+            --samah-white: #ffffff;
+            --samah-light-gray: #f8f8f8;
+            --samah-dark-gray: #4a4a4a;
+            --samah-bg-dark: #1a1a1a;
+            --samah-card-dark: #2a2a2a;
+            --samah-text-light: #f0f0f0;
+            --samah-error: #e74c3c;
+            --samah-success: #27ae60;
+            --samah-warning: #f39c12;
+            --samah-info: #3498db;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, var(--samah-light-gray) 0%, #e8e8e8 100%);
+            color: var(--samah-dark-gray);
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+
+        body.dark-mode {
+            background: linear-gradient(135deg, var(--samah-bg-dark) 0%, #0f0f0f 100%);
+            color: var(--samah-text-light);
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 20px;
+            background: var(--samah-white);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        body.dark-mode .container {
+            background: var(--samah-card-dark);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--samah-light-gray);
+        }
+
+        body.dark-mode .header {
+            border-bottom-color: #444;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            color: var(--samah-green);
+            font-weight: 900;
+        }
+
+        body.dark-mode .header h1 {
+            color: var(--samah-gold);
+        }
+
+        .dark-mode-toggle {
+            background: var(--samah-light-gray);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.1rem;
+            cursor: pointer;
+            color: var(--samah-dark-gray);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        body.dark-mode .dark-mode-toggle {
+            background: var(--samah-bg-dark);
+            color: var(--samah-text-light);
+        }
+
+        .dark-mode-toggle:hover {
+            transform: scale(1.1);
+            color: var(--samah-gold);
+        }
+
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); /* Allow cards to wrap and fit */
+            gap: 15px;
+            margin-bottom: 20px;
+            overflow-x: hidden; /* Ensure no horizontal scroll within summary cards */
+        }
+
+        .summary-card {
+            background: var(--samah-white);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            transition: transform 0.3s ease;
+            border-top: 4px solid var(--samah-green);
+        }
+
+        body.dark-mode .summary-card {
+            background: var(--samah-card-dark);
+            border-top-color: var(--samah-gold);
+        }
+
+        .summary-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .summary-card .icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--samah-green);
+        }
+
+        body.dark-mode .summary-card .icon {
+            color: var(--samah-gold);
+        }
+
+        .summary-card .value {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--samah-dark-gray);
+            margin-bottom: 8px;
+        }
+
+        body.dark-mode .summary-card .value {
+            color: var(--samah-text-light);
+        }
+
+        .summary-card .label {
+            font-size: 1rem;
+            color: #777;
+            font-weight: 600;
+        }
+
+        body.dark-mode .summary-card .label {
+            color: #bbb;
+        }
+
+        .tabs-container {
+            margin-bottom: 30px;
+        }
+
+        .tabs {
+            display: flex;
+            border-bottom: 2px solid var(--samah-light-gray);
+            margin-bottom: 20px;
+        }
+
+        body.dark-mode .tabs {
+            border-bottom-color: #444;
+        }
+
+        .tab {
+            padding: 15px 25px;
+            background: none;
+            border: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--samah-dark-gray);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+        }
+
+        body.dark-mode .tab {
+            color: var(--samah-text-light);
+        }
+
+        .tab.active {
+            color: var(--samah-green);
+            border-bottom-color: var(--samah-green);
+        }
+
+        body.dark-mode .tab.active {
+            color: var(--samah-gold);
+            border-bottom-color: var(--samah-gold);
+        }
+
+        .tab:hover {
+            color: var(--samah-green);
+        }
+
+        body.dark-mode .tab:hover {
+            color: var(--samah-gold);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .filters-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding: 15px;
+            background: var(--samah-light-gray);
+            border-radius: 12px;
+        }
+
+        body.dark-mode .filters-section {
+            background: var(--samah-bg-dark);
+        }
+
+        .filter-group {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .filter-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--samah-dark-gray);
+        }
+
+        body.dark-mode .filter-group label {
+            color: var(--samah-text-light);
+        }
+
+        .filter-group select,
+        .filter-group input[type="text"],
+        .filter-group input[type="date"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: var(--samah-white);
+            color: var(--samah-dark-gray);
+            font-size: 0.9rem;
+            transition: border-color 0.3s ease;
+        }
+
+        body.dark-mode .filter-group select,
+        body.dark-mode .filter-group input[type="text"],
+        body.dark-mode .filter-group input[type="date"] {
+            background: var(--samah-card-dark);
+            border-color: #555;
+            color: var(--samah-text-light);
+        }
+
+        .filter-group select:focus,
+        .filter-group input[type="text"]:focus,
+        .filter-group input[type="date"]:focus {
+            outline: none;
+            border-color: var(--samah-green);
+        }
+
+        body.dark-mode .filter-group select:focus,
+        body.dark-mode .filter-group input[type="text"]:focus,
+        body.dark-mode .filter-group input[type="date"]:focus {
+            border-color: var(--samah-gold);
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--samah-green);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #024a23;
+        }
+
+        .table-responsive {
+            overflow-x: hidden; /* Hide horizontal scrollbar */
+            -webkit-overflow-scrolling: touch;
+            width: 100%; /* Ensure it takes full width */
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+            table-layout: fixed; /* Use fixed layout to control column widths */
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 15px 10px;
+            text-align: right;
+            border-bottom: 1px solid var(--samah-light-gray);
+            word-wrap: break-word;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Define explicit widths for table columns to prevent overflow */
+        .data-table th:nth-child(1), .data-table td:nth-child(1) { width: 12%; } /* رقم الفاتورة */
+        .data-table th:nth-child(2), .data-table td:nth-child(2) { width: 12%; } /* رقم الطلب */
+        .data-table th:nth-child(3), .data-table td:nth-child(3) { width: 15%; } /* اسم التاجر */
+        .data-table th:nth-child(4), .data-table td:nth-child(4) { width: 10%; } /* المبلغ الإجمالي */
+        .data-table th:nth-child(5), .data-table td:nth-child(5) { width: 8%; } /* العمولة */
+        .data-table th:nth-child(6), .data-table td:nth-child(6) { width: 10%; } /* صافي المبلغ */
+        .data-table th:nth-child(7), .data-table td:nth-child(7) { width: 10%; } /* تاريخ الفاتورة */
+        .data-table th:nth-child(8), .data-table td:nth-child(8) { width: 8%; } /* الحالة */
+        .data-table th:nth-child(9), .data-table td:nth-child(9) { width: 15%; } /* الإجراءات */
+
+        /* Ensure action buttons within table cells wrap if needed */
+        .data-table td.action-buttons {
+            white-space: normal;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            justify-content: flex-end; /* Align buttons to the right */
+        }
+
+        .data-table td.action-buttons button {
+            flex-shrink: 0; /* Prevent buttons from shrinking */
+            padding: 5px 8px;
+            font-size: 0.75rem;
+        }
+
+        /* Remove any previous conflicting max-width on table cells */
+        .data-table th, .data-table td {
+            max-width: none;
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 15px 10px;
+            text-align: right;
+            border-bottom: 1px solid var(--samah-light-gray);
+            word-wrap: break-word;
+            white-space: normal; /* Allow text to wrap */
+            overflow: hidden; /* Hide overflowing content */
+            text-overflow: ellipsis; /* Add ellipsis for overflowing text */
+        }
+
+        body.dark-mode .data-table th,
+        body.dark-mode .data-table td {
+            border-bottom-color: #444;
+        }
+
+        .data-table th {
+            background: var(--samah-green);
+            color: white;
+            font-weight: 700;
+            font-size: 0.9rem;
+            white-space: normal;
+        }
+
+        body.dark-mode .data-table th {
+            background: var(--samah-gold);
+            color: var(--samah-green);
+        }
+
+        .data-table td {
+            background: var(--samah-white);
+            color: var(--samah-dark-gray);
+            font-size: 0.85rem;
+            white-space: normal;
+        }
+
+        body.dark-mode .data-table td {
+            background: var(--samah-card-dark);
+            color: var(--samah-text-light);
+        }
+
+        .data-table tr:hover td {
+            background: var(--samah-light-gray);
+        }
+
+        body.dark-mode .data-table tr:hover td {
+            background: #3a3a3a;
+        }
+
+        /* Mobile Card Layout for Tables */
+        @media (max-width: 768px) {
+            .data-table {
+                display: none;
+            }
+            
+            .mobile-cards {
+                display: block;
+            }
+            
+            .mobile-card {
+                background: var(--samah-white);
+                border-radius: 12px;
+                padding: 20px;
+                margin-bottom: 15px;
+                box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+                border-right: 4px solid var(--samah-green);
+            }
+            
+            body.dark-mode .mobile-card {
+                background: var(--samah-card-dark);
+                border-right-color: var(--samah-gold);
+            }
+            
+            .mobile-card-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 15px;
+                padding-bottom: 10px;
+                border-bottom: 1px solid var(--samah-light-gray);
+            }
+            
+            body.dark-mode .mobile-card-header {
+                border-bottom-color: #444;
+            }
+            
+            .mobile-card-title {
+                font-weight: 700;
+                color: var(--samah-green);
+                font-size: 1.1rem;
+            }
+            
+            body.dark-mode .mobile-card-title {
+                color: var(--samah-gold);
+            }
+            
+            .mobile-card-row {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 8px 0;
+                border-bottom: 1px solid #f0f0f0;
+            }
+            
+            body.dark-mode .mobile-card-row {
+                border-bottom-color: #333;
+            }
+            
+            .mobile-card-row:last-child {
+                border-bottom: none;
+            }
+            
+            .mobile-card-label {
+                font-weight: 600;
+                color: var(--samah-dark-gray);
+                font-size: 0.9rem;
+            }
+            
+            body.dark-mode .mobile-card-label {
+                color: var(--samah-text-light);
+            }
+            
+            .mobile-card-value {
+                font-weight: 500;
+                color: var(--samah-dark-gray);
+                font-size: 0.9rem;
+                text-align: left;
+            }
+            
+            body.dark-mode .mobile-card-value {
+                color: var(--samah-text-light);
+            }
+        }
+
+        /* Smart Microcopy Styles */
+        .smart-info-box {
+            background: linear-gradient(135deg, #e8f5e8 0%, #f0f8f0 100%);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            border-right: 4px solid var(--samah-green);
+            transition: all 0.3s ease;
+        }
+
+        body.dark-mode .smart-info-box {
+            background: linear-gradient(135deg, #1a2f1a 0%, #0f1f0f 100%);
+            border-right-color: var(--samah-gold);
+        }
+
+        .smart-info-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .smart-info-header i {
+            color: var(--samah-green);
+            font-size: 1.5rem;
+            margin-left: 10px;
+        }
+
+        body.dark-mode .smart-info-header i {
+            color: var(--samah-gold);
+        }
+
+        .smart-info-header h4 {
+            color: var(--samah-green);
+            margin: 0;
+            font-size: 1.2rem;
+        }
+
+        body.dark-mode .smart-info-header h4 {
+            color: var(--samah-gold);
+        }
+
+        .smart-info-text {
+            color: var(--samah-dark-gray);
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        body.dark-mode .smart-info-text {
+            color: var(--samah-text-light);
+        }
+
+        .payment-methods-box {
+            background: var(--samah-light-gray);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        body.dark-mode .payment-methods-box {
+            background: var(--samah-bg-dark);
+        }
+
+        .payment-methods-title {
+            color: var(--samah-green);
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        body.dark-mode .payment-methods-title {
+            color: var(--samah-gold);
+        }
+
+        .payment-method-item {
+            display: flex;
+            align-items: center;
+            background: white;
+            padding: 8px 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        body.dark-mode .payment-method-item {
+            background: var(--samah-card-dark);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+
+        .payment-method-item i {
+            color: var(--samah-green);
+            margin-left: 8px;
+        }
+
+        body.dark-mode .payment-method-item i {
+            color: var(--samah-gold);
+        }
+
+        .payment-method-item span {
+            font-weight: 600;
+            color: var(--samah-dark-gray);
+        }
+
+        body.dark-mode .payment-method-item span {
+            color: var(--samah-text-light);
+        }
+
+        .payment-methods-note {
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 10px;
+            margin-bottom: 0;
+        }
+
+        body.dark-mode .payment-methods-note {
+            color: #bbb;
+        }
+
+        .payment-methods-note i {
+            color: var(--samah-info);
+            margin-left: 5px;
+        }
+
+        .status-badge {
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-align: center;
+            display: inline-block;
+        }
+
+        .status-badge.paid {
+            background: var(--samah-success);
+            color: white;
+        }
+
+        .status-badge.pending {
+            background: var(--samah-warning);
+            color: var(--samah-dark-gray);
+        }
+
+        .status-badge.overdue {
+            background: var(--samah-error);
+            color: white;
+        }
+
+        .action-buttons .btn {
+            padding: 8px 12px;
+            font-size: 0.85rem;
+            margin-left: 5px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .action-buttons .btn-view {
+            background: var(--samah-info);
+            color: white;
+            border: none;
+        }
+
+        .action-buttons .btn-view:hover {
+            background: #2980b9;
+        }
+
+        .action-buttons .btn-download {
+            background: var(--samah-green);
+            color: white;
+            border: none;
+        }
+
+        .action-buttons .btn-download:hover {
+            background: #024a23;
+        }
+
+        .commission-breakdown {
+            background: var(--samah-light-gray);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        body.dark-mode .commission-breakdown {
+            background: var(--samah-bg-dark);
+        }
+
+        .commission-breakdown h3 {
+            color: var(--samah-green);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        body.dark-mode .commission-breakdown h3 {
+            color: var(--samah-gold);
+        }
+
+        .commission-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        body.dark-mode .commission-item {
+            border-bottom-color: #555;
+        }
+
+        .commission-item:last-child {
+            border-bottom: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--samah-green);
+        }
+
+        body.dark-mode .commission-item:last-child {
+            color: var(--samah-gold);
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .pagination button {
+            padding: 8px 15px;
+            border: 1px solid var(--samah-green);
+            background: var(--samah-white);
+            color: var(--samah-green);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        body.dark-mode .pagination button {
+            background: var(--samah-card-dark);
+            border-color: var(--samah-gold);
+            color: var(--samah-gold);
+        }
+
+        .pagination button:hover:not(:disabled) {
+            background: var(--samah-green);
+            color: white;
+        }
+
+        body.dark-mode .pagination button:hover:not(:disabled) {
+            background: var(--samah-gold);
+            color: var(--samah-green);
+        }
+
+        .pagination button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .pagination span {
+            font-weight: 600;
+            color: var(--samah-dark-gray);
+        }
+
+        body.dark-mode .pagination span {
+            color: var(--samah-text-light);
+        }
+
+        /* Progress Indicator */
+        .progress-indicator {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--samah-white);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            display: none;
+            text-align: center;
+        }
+
+        body.dark-mode .progress-indicator {
+            background: var(--samah-card-dark);
+        }
+
+        .progress-indicator .spinner {
+            border: 4px solid var(--samah-light-gray);
+            border-top: 4px solid var(--samah-green);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+
+        body.dark-mode .progress-indicator .spinner {
+            border-color: #444;
+            border-top-color: var(--samah-gold);
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .container {
+                padding: 15px;
+            }
+            .data-table th,
+            .data-table td {
+                padding: 12px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .header h1 {
+                margin-bottom: 15px;
+            }
+            .summary-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .tabs {
+                flex-wrap: wrap;
+            }
+            .tab {
+                padding: 12px 20px;
+                font-size: 1rem;
+            }
+            .filters-section {
+                flex-direction: column;
+            }
+            .filter-group {
+                min-width: unset;
+                width: 100%;
+            }
+            .data-table th,
+            .data-table td {
+                font-size: 0.8rem;
+                padding: 10px;
+            }
+            .action-buttons .btn {
+                font-size: 0.75rem;
+                padding: 6px 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+            .container {
+                padding: 10px;
+            }
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            .summary-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>الفواتير والمدفوعات</h1>
+            <button class="dark-mode-toggle" id="darkModeToggle" aria-label="تبديل الوضع الليلي">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+
+        <div class="main-content-grid">
+            <div class="right-panel">
+                <div class="summary-cards">
+                    <div class="summary-card">
+                        <i class="fas fa-dollar-sign icon"></i>
+                        <div class="value">15,750 ر.س</div>
+                        <div class="label">إجمالي المبيعات</div>
+                    </div>
+                    <div class="summary-card">
+                        <i class="fas fa-percentage icon"></i>
+                        <div class="value">787.5 ر.س</div>
+                        <div class="label">عمولة المنصة (5%)</div>
+                    </div>
+                    <div class="summary-card">
+                        <i class="fas fa-wallet icon"></i>
+                        <div class="value">14,175 ر.س</div>
+                        <div class="label">صافي الأرباح</div>
+                    </div>
+                    <div class="summary-card">
+                        <i class="fas fa-clock icon"></i>
+                        <div class="value">2,350 ر.س</div>
+                        <div class="label">مدفوعات معلقة</div>
+                    </div>
+                </div>
+
+                <div class="commission-breakdown">
+                    <h3>تفصيل العمولات</h3>
+                    <div class="commission-item">
+                        <span>إجمالي المبيعات:</span>
+                        <span>15,750 ر.س</span>
+                    </div>
+                    <div class="commission-item">
+                        <span>عمولة المنصة (5%):</span>
+                        <span>- 787.5 ر.س</span>
+                    </div>
+                    <div class="commission-item">
+                        <span>رسوم الدفع (2.5%):</span>
+                        <span>- 394 ر.س</span>
+                    </div>
+                    <div class="commission-item">
+                        <span>ضريبة القيمة المضافة (15%):</span>
+                        <span>- 295 ر.س</span>
+                    </div>
+                    <div class="commission-item">
+                        <span>صافي المبلغ المستحق:</span>
+                        <span>13,486 ر.س</span>
+                    </div>
+                </div>
+
+                <!-- Smart Microcopy Section -->
+                <div class="smart-info-box">
+                    <div class="smart-info-header">
+                        <i class="fas fa-shield-alt"></i>
+                        <h4>أمان الدفع</h4>
+                    </div>
+                    <p class="smart-info-text">
+                        <strong>تُدار جميع عمليات الدفع بأمان عبر منصة سمح</strong> لحماية التاجر والمورد. يتم ربط كل طلب بفاتورة آليًا تشمل الكمية والضريبة وطريقة الدفع وحالة الطلب.
+                    </p>
+                </div>
+
+                <!-- Payment Methods Section -->
+                <div class="payment-methods-box">
+                    <h4 class="payment-methods-title">
+                        <i class="fas fa-credit-card" style="margin-left: 8px;"></i>
+                        طرق الدفع المتاحة
+                    </h4>
+                    <div style="display: flex; flex-wrap: wrap; gap: 15px; align-items: center;">
+                        <div class="payment-method-item">
+                            <i class="fas fa-university"></i>
+                            <span>تحويل بنكي</span>
+                        </div>
+                        <div class="payment-method-item">
+                            <i class="fas fa-mobile-alt"></i>
+                            <span>STC Pay</span>
+                        </div>
+                        <div class="payment-method-item">
+                            <i class="fab fa-apple-pay"></i>
+                            <span>Apple Pay</span>
+                        </div>
+                        <div class="payment-method-item">
+                            <i class="fas fa-credit-card"></i>
+                            <span>مدى</span>
+                        </div>
+                    </div>
+                    <p class="payment-methods-note">
+                        <i class="fas fa-info-circle"></i>
+                        طرق الدفع المتاحة تعتمد على باقة اشتراكك الحالية
+                    </p>
+                </div>
+            </div>
+
+            <div class="left-panel">
+                <div class="tabs-container">
+                    <div class="tabs">
+                        <button class="tab active" data-tab="invoices">الفواتير</button>
+                        <button class="tab" data-tab="transactions">سجل المعاملات</button>
+                        <button class="tab" data-tab="payments">المدفوعات</button>
+                    </div>
+
+            <div class="tab-content active" id="invoices">
+                <div class="filters-section">
+                    <div class="filter-group">
+                        <label for="invoice-number">رقم الفاتورة:</label>
+                        <input type="text" id="invoice-number" placeholder="ابحث برقم الفاتورة">
+                    </div>
+                    <div class="filter-group">
+                        <label for="invoice-status">حالة الفاتورة:</label>
+                        <select id="invoice-status">
+                            <option value="all">الكل</option>
+                            <option value="paid">مدفوعة</option>
+                            <option value="pending">معلقة</option>
+                            <option value="overdue">متأخرة</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="invoice-date">تاريخ الفاتورة:</label>
+                        <input type="date" id="invoice-date">
+                    </div>
+                    <button class="btn btn-primary">تطبيق الفلاتر</button>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>رقم الفاتورة</th>
+                                <th>رقم الطلب</th>
+                                <th>اسم التاجر</th>
+                                <th>المبلغ الإجمالي</th>
+                                <th>العمولة</th>
+                                <th>صافي المبلغ</th>
+                                <th>تاريخ الفاتورة</th>
+                                <th>الحالة</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#INV-2024-001</td>
+                                <td>#ORD-2024-001</td>
+                                <td>متجر الأناقة</td>
+                                <td>600 ر.س</td>
+                                <td>60 ر.س</td>
+                                <td>540 ر.س</td>
+                                <td>2024-01-15</td>
+                                <td><span class="status-badge paid">مدفوعة</span></td>
+                                <td class="action-buttons">
+                                    <button class="btn btn-view" onclick="viewInvoice(\'INV-2024-001\')"><i class="fas fa-eye"></i> عرض</button>
+                                    <button class="btn btn-download" onclick="downloadInvoice(\'INV-2024-001\')"><i class="fas fa-download"></i> تحميل PDF</button>
+                                    <button class="btn btn-primary" onclick="trackOrder(\'ORD-2024-001\')" style="background: var(--samah-info); margin-right: 5px;"><i class="fas fa-truck"></i> تتبع الطلب</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#INV-2024-002</td>
+                                <td>#ORD-2024-002</td>
+                                <td>بوتيك الجمال</td>
+                                <td>700 ر.س</td>
+                                <td>70 ر.س</td>
+                                <td>630 ر.س</td>
+                                <td>2024-01-14</td>
+                                <td><span class="status-badge pending">معلقة</span></td>
+                                <td class="action-buttons">
+                                    <button class="btn btn-view" onclick="viewInvoice(\'INV-2024-002\')"><i class="fas fa-eye"></i> عرض</button>
+                                    <button class="btn btn-download" onclick="downloadInvoice(\'INV-2024-002\')"><i class="fas fa-download"></i> تحميل PDF</button>
+                                    <button class="btn btn-primary" onclick="trackOrder(\'ORD-2024-002\')" style="background: var(--samah-info); margin-right: 5px;"><i class="fas fa-truck"></i> تتبع الطلب</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#INV-2024-003</td>
+                                <td>#ORD-2024-003</td>
+                                <td>البيت الأنيق</td>
+                                <td>800 ر.س</td>
+                                <td>80 ر.س</td>
+                                <td>720 ر.س</td>
+                                <td>2024-01-13</td>
+                                <td><span class="status-badge paid">مدفوعة</span></td>
+                                <td class="action-buttons">
+                                    <button class="btn btn-view" onclick="viewInvoice(\'INV-2024-003\')"><i class="fas fa-eye"></i> عرض</button>
+                                    <button class="btn btn-download" onclick="downloadInvoice(\'INV-2024-003\')"><i class="fas fa-download"></i> تحميل PDF</button>
+                                    <button class="btn btn-primary" onclick="trackOrder(\'ORD-2024-003\')" style="background: var(--samah-info); margin-right: 5px;"><i class="fas fa-truck"></i> تتبع الطلب</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#INV-2024-004</td>
+                                <td>#ORD-2024-004</td>
+                                <td>أزياء المستقبل</td>
+                                <td>950 ر.س</td>
+                                <td>95 ر.س</td>
+                                <td>855 ر.س</td>
+                                <td>2024-01-12</td>
+                                <td><span class="status-badge overdue">متأخرة</span></td>
+                                <td class="action-buttons">
+                                    <button class="btn btn-view" onclick="viewInvoice(\'INV-2024-004\')"><i class="fas fa-eye"></i> عرض</button>
+                                    <button class="btn btn-download" onclick="downloadInvoice(\'INV-2024-004\')"><i class="fas fa-download"></i> تحميل PDF</button>
+                                    <button class="btn btn-primary" onclick="trackOrder(\'ORD-2024-004\')" style="background: var(--samah-info); margin-right: 5px;"><i class="fas fa-truck"></i> تتبع الطلب</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="mobile-cards" id="invoices-mobile-cards">
+                <!-- Invoices Mobile Cards -->
+                <div class="mobile-card">
+                    <div class="mobile-card-header">
+                        <span class="mobile-card-title">فاتورة #INV-2024-001</span>
+                        <span class="status-badge paid">مدفوعة</span>
+                    </div>
+                    <div class="mobile-card-row">
+                        <span class="mobile-card-label">رقم الطلب:</span>
+                        <span class="mobile-card-value">#ORD-2024-001</span>
+                    </div>
+                    <div class="mobile-card-row">
+                        <span class="mobile-card-label">اسم التاجر:</span>
+                        <span class="mobile-card-value">متجر الأناقة</span>
+                    </div>
+                    <div class="mobile-card-row">
+                        <span class="mobile-card-label">المبلغ الإجمالي:</span>
+                        <span class="mobile-card-value">600 ر.س</span>
+                    </div>
+                    <div class="mobile-card-row">
+                        <span class="mobile-card-label">العمولة:</span>
+                        <span class="mobile-card-value">60 ر.س</span>
+                    </div>
+                    <div class="mobile-card-row">
+                        <span class="mobile-card-label">صافي المبلغ:</span>
+                        <span class="mobile-card-value">540 ر.س</span>
+                    </div>
+                    <div class="mobile-card-row">
+                        <span class="mobile-card-label">تاريخ الفاتورة:</span>
+                        <span class="mobile-card-value">2024-01-15</span>
+                    </div>
+                    <div class="mobile-card-row">
+                        <span class="mobile-card-label">الإجراءات:</span>
+                        <span class="mobile-card-value action-buttons">
+                            <button class="btn btn-view" onclick="viewInvoice(\'INV-2024-001\')"><i class="fas fa-eye"></i> عرض</button>
+                            <button class="btn btn-download" onclick="downloadInvoice(\'INV-2024-001\')"><i class="fas fa-download"></i> تحميل PDF</button>
+                            <button class="btn btn-primary" onclick="trackOrder(\'ORD-2024-001\')" style="background: var(--samah-info); margin-right: 5px;"><i class="fas fa-truck"></i> تتبع الطلب</button>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="mobile-card">
+                    <div class="mobile-card-header">
+                        <span class="mobile-card-title">فاتورة #INV-2024-002</span>
+                        <span class="status-badge pending">معلقة</span>
+                    </div>
+                    <div class="mobile-card-row">
+                        <span class="mobile-card-label">رقم الطلب:</span>
+                        <span class="mobile-card-value">#ORD-2024-002</span>
+                    </div>
+                    <div class="mobile-card-row">
+                        <span class="mobile-card-label">اسم التاجر:</span>
+                        <span class="mobile-card-value">بوتيك الجمال</span>
+                    </div>
+                    <div class="mobile-card-row">
+                        <span class="mobile-card-label">المبلغ الإجمالي:</span>
+                        <span class="mobile-card-value">700 ر.س</span>
+                    </div>
+                    <div class="mobile-card-row">
+                        <span class="mobile-card-label">العمولة:</span>
+                        <span class="mobile-card-value">70 ر.س</span>
+                    </div>
+                    <div class="mobile-card-row">
+                        <span class="mobile-card-label">صافي المبلغ:</span>
+                        <span class="mobile-card-value">630 ر.س</span>
+                    </div>
+                    <div class="mobile-card-row">
+                        <span class="mobile-card-label">تاريخ الفاتورة:</span>
+                        <span class="mobile-card-value">2024-01-14</span>
+                    </div>
+                    <div class="mobile-card-row">
+                        <span class="mobile-card-label">الإجراءات:</span>
+                        <span class="mobile-card-value action-buttons">
+                            <button class="btn btn-view" onclick="viewInvoice(\'INV-2024-002\')"><i class="fas fa-eye"></i> عرض</button>
+                            <button class="btn btn-download" onclick="downloadInvoice(\'INV-2024-002\')"><i class="fas fa-download"></i> تحميل PDF</button>
+                            <button class="btn btn-primary" onclick="trackOrder(\'ORD-2024-002\')" style="background: var(--samah-info); margin-right: 5px;"><i class="fas fa-truck"></i> تتبع الطلب</button>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="mobile-card">
+                    <div class="mobile-card-header">
+                        <span class="mobile-card-title">فاتورة #INV-2024-003</span>
+                        <span class="status-badge paid">مدفوعة</span>
+                    </div>
+                    <div class="mobile-card-row">
+                        <span class="mobile-card-label">رقم الطلب:</span>
+                        <span class="mobile-card-value">#ORD-2024-003</span>
+                    </div>
+                    <div class="mobile-card-row">
+                        <span class="mobile-card-label">اسم التاجر:</span>
+                        <span class="mobile-card-value">البيت الأنيق</span>
+                    </div>
+                    <div class="mobile-card-row">
+                        <span class="mobile-card-label">المبلغ الإجمالي:</span>
+                        <span class="mobile-card-value">800 ر.س</span>
+                    </div>
+                    <div class="mobile-card-row">
+                        <span class="mobile-card-label">العمولة:</span>
+                        <span class="mobile-card-value">80 ر.س</span>
+                    </div>
+                    <div class="mobile-card-row">
+                        <span class="mobile-card-label">صافي المبلغ:</span>
+                        <span class="mobile-card-value">720 ر.س</span>
+                    </div>
+                    <div class="mobile-card-row">
+                        <span class="mobile-card-label">تاريخ الفاتورة:</span>
+                        <span class="mobile-card-value">2024-01-13</span>
+                    </div>
+                    <div class="mobile-card-row">
+                        <span class="mobile-card-label">الإجراءات:</span>
+                        <span class="mobile-card-value action-buttons">
+                            <button class="btn btn-view" onclick="viewInvoice(\'INV-2024-003\')"><i class="fas fa-eye"></i> عرض</button>
+                            <button class="btn btn-download" onclick="downloadInvoice(\'INV-2024-003\')"><i class="fas fa-download"></i> تحميل PDF</button>
+                            <button class="btn btn-primary" onclick="trackOrder(\'ORD-2024-003\')" style="background: var(--samah-info); margin-right: 5px;"><i class="fas fa-truck"></i> تتبع الطلب</button>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="mobile-card">
+                    <div class="mobile-card-header">
+                        <span class="mobile-card-title">فاتورة #INV-2024-004</span>
+                        <span class="status-badge overdue">متأخرة</span>
+                    </div>
+                    <div class="mobile-card-row">
+                        <span class="mobile-card-label">رقم الطلب:</span>
+                        <span class="mobile-card-value">#ORD-2024-004</span>
+                    </div>
+                    <div class="mobile-card-row">
+                        <span class="mobile-card-label">اسم التاجر:</span>
+                        <span class="mobile-card-value">أزياء المستقبل</span>
+                    </div>
+                    <div class="mobile-card-row">
+                        <span class="mobile-card-label">المبلغ الإجمالي:</span>
+                        <span class="mobile-card-value">950 ر.س</span>
+                    </div>
+                    <div class="mobile-card-row">
+                        <span class="mobile-card-label">العمولة:</span>
+                        <span class="mobile-card-value">95 ر.س</span>
+                    </div>
+                    <div class="mobile-card-row">
+                        <span class="mobile-card-label">صافي المبلغ:</span>
+                        <span class="mobile-card-value">855 ر.س</span>
+                    </div>
+                    <div class="mobile-card-row">
+                        <span class="mobile-card-label">تاريخ الفاتورة:</span>
+                        <span class="mobile-card-value">2024-01-12</span>
+                    </div>
+                    <div class="mobile-card-row">
+                        <span class="mobile-card-label">الإجراءات:</span>
+                        <span class="mobile-card-value action-buttons">
+                            <button class="btn btn-view" onclick="viewInvoice(\'INV-2024-004\')"><i class="fas fa-eye"></i> عرض</button>
+                            <button class="btn btn-download" onclick="downloadInvoice(\'INV-2024-004\')"><i class="fas fa-download"></i> تحميل PDF</button>
+                            <button class="btn btn-primary" onclick="trackOrder(\'ORD-2024-004\')" style="background: var(--samah-info); margin-right: 5px;"><i class="fas fa-truck"></i> تتبع الطلب</button>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            </div>
+
+            <div class="tab-content" id="transactions">
+                <div class="filters-section">
+                    <div class="filter-group">
+                        <label for="transaction-number">رقم المعاملة:</label>
+                        <input type="text" id="transaction-number" placeholder="ابحث برقم المعاملة">
+                    </div>
+                    <div class="filter-group">
+                        <label for="transaction-type">النوع:</label>
+                        <select id="transaction-type">
+                            <option value="all">الكل</option>
+                            <option value="payment">دفعة</option>
+                            <option value="commission">عمولة</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="transaction-date">تاريخ المعاملة:</label>
+                        <input type="date" id="transaction-date">
+                    </div>
+                    <button class="btn btn-primary">تطبيق الفلاتر</button>
+                </div>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>رقم المعاملة</th>
+                                <th>النوع</th>
+                                <th>المبلغ</th>
+                                <th>الوصف</th>
+                                <th>التاريخ</th>
+                                <th>الحالة</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#TXN-2024-001</td>
+                                <td>دفعة</td>
+                                <td>+ 540 ر.س</td>
+                                <td>دفعة من فاتورة #INV-2024-001</td>
+                                <td>2024-01-15</td>
+                                <td><span class="status-badge paid">مكتملة</span></td>
+                            </tr>
+                            <tr>
+                                <td>#TXN-2024-002</td>
+                                <td>عمولة</td>
+                                <td>- 60 ر.س</td>
+                                <td>عمولة المنصة للطلب #ORD-2024-001</td>
+                                <td>2024-01-15</td>
+                                <td><span class="status-badge paid">مكتملة</span></td>
+                            </tr>
+                            <tr>
+                                <td>#TXN-2024-003</td>
+                                <td>دفعة</td>
+                                <td>+ 756 ر.س</td>
+                                <td>دفعة من فاتورة #INV-2024-003</td>
+                                <td>2024-01-13</td>
+                                <td><span class="status-badge paid">مكتملة</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="mobile-cards" id="transactions-mobile-cards">
+                    <!-- Transactions Mobile Cards will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <div class="tab-content" id="payments">
+                <div class="filters-section">
+                    <div class="filter-group">
+                        <label for="payment-number">رقم الدفعة:</label>
+                        <input type="text" id="payment-number" placeholder="ابحث برقم الدفعة">
+                    </div>
+                    <div class="filter-group">
+                        <label for="payment-status">حالة الدفعة:</label>
+                        <select id="payment-status">
+                            <option value="all">الكل</option>
+                            <option value="paid">مدفوعة</option>
+                            <option value="pending">معلقة</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="payment-date">تاريخ الدفعة:</label>
+                        <input type="date" id="payment-date">
+                    </div>
+                    <button class="btn btn-primary">تطبيق الفلاتر</button>
+                </div>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>رقم الدفعة</th>
+                                <th>المبلغ</th>
+                                <th>طريقة الدفع</th>
+                                <th>تاريخ الدفع</th>
+                                <th>تاريخ الاستحقاق</th>
+                                <th>الحالة</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#PAY-2024-001</td>
+                                <td>1,296 ر.س</td>
+                                <td>تحويل بنكي</td>
+                                <td>2024-01-15</td>
+                                <td>2024-01-20</td>
+                                <td><span class="status-badge paid">مدفوعة</span></td>
+                                <td class="action-buttons">
+                                    <button class="btn btn-download" onclick="downloadPaymentReceipt(\'PAY-2024-001\')"><i class="fas fa-download"></i> إيصال</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#PAY-2024-002</td>
+                                <td>630 ر.س</td>
+                                <td>تحويل بنكي</td>
+                                <td>-</td>
+                                <td>2024-01-21</td>
+                                <td><span class="status-badge pending">معلقة</span></td>
+                                <td class="action-buttons">
+                                    <button class="btn btn-view" onclick="requestPayment(\'PAY-2024-002\')"><i class="fas fa-money-bill"></i> طلب دفع</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="mobile-cards" id="payments-mobile-cards">
+                    <!-- Payments Mobile Cards will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+        </div>
+
+        <div class="pagination">
+            <button disabled>&laquo; السابق</button>
+            <span>الصفحة 1 من 1</span>
+            <button>التالي &raquo;</button>
+        </div>
+    </div>
+
+    <!-- Progress Indicator -->
+    <div class="progress-indicator" id="progressIndicator">
+        <div class="spinner"></div>
+        <p>جاري معالجة الطلب...</p>
+    </div>
+
+    <script>
+        // Dark Mode Toggle
+        const darkModeToggle = document.getElementById("darkModeToggle");
+        const body = document.body;
+
+        darkModeToggle.addEventListener("click", function() {
+            body.classList.toggle("dark-mode");
+            const isDarkMode = body.classList.contains("dark-mode");
+            
+            if (isDarkMode) {
+                localStorage.setItem("darkMode", "enabled");
+                darkModeToggle.querySelector("i").classList.replace("fa-moon", "fa-sun");
+            } else {
+                localStorage.setItem("darkMode", "disabled");
+                darkModeToggle.querySelector("i").classList.replace("fa-sun", "fa-moon");
+            }
+        });
+
+        // Check for saved dark mode preference
+        if (localStorage.getItem("darkMode") === "enabled") {
+            body.classList.add("dark-mode");
+            darkModeToggle.querySelector("i").classList.replace("fa-moon", "fa-sun");
+        }
+
+        // Tab functionality
+        const tabs = document.querySelectorAll(\".tab\");
+        const tabContents = document.querySelectorAll(\".tab-content\");
+
+        tabs.forEach(tab => {
+            tab.addEventListener("click", () => {
+                const targetTab = tab.getAttribute("data-tab");
+                
+                // Remove active class from all tabs and contents
+                tabs.forEach(t => t.classList.remove("active"));
+                tabContents.forEach(content => content.classList.remove("active"));
+                
+                // Add active class to clicked tab and corresponding content
+                tab.classList.add("active");
+                document.getElementById(targetTab).classList.add("active");
+            });
+        });
+
+        // Progress indicator functions
+        function showProgress(message = \'جاري معالجة الطلب...\') {
+            const progressIndicator = document.getElementById(\'progressIndicator\');
+            progressIndicator.querySelector(\'p\').textContent = message;
+            progressIndicator.style.display = \'block\';
+        }
+
+        function hideProgress() {
+            document.getElementById(\'progressIndicator\').style.display = \'none\';
+        }
+
+            // Track Order Function
+        function trackOrder(orderId) {
+            showProgress(\'جاري تحميل معلومات التتبع...\');
+            
+            // Simulate API call
+            setTimeout(() => {
+                hideProgress();
+                
+                // Create tracking modal
+                const modal = document.createElement(\'div\');
+                modal.style.cssText = `
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    background: rgba(0, 0, 0, 0.5);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    z-index: 2000;
+                `;
+                
+                modal.innerHTML = `
+                    <div style="background: white; padding: 30px; border-radius: 12px; max-width: 500px; width: 90%; max-height: 80vh; overflow-y: auto;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                            <h3 style="color: var(--samah-green); margin: 0;">تتبع الطلب ${orderId}</h3>
+                            <button onclick="this.closest(\'div\').parentElement.remove()" style="background: none; border: none; font-size: 1.5rem; cursor: pointer; color: #999;">&times;</button>
+                        </div>
+                        
+                        <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+                            <p style="margin: 0; color: var(--samah-dark-gray);">
+                                <i class="fas fa-info-circle" style="color: var(--samah-info); margin-left: 8px;"></i>
+                                <strong>معلومات التتبع متاحة عبر شركة الشحن المتعاقدة</strong>
+                            </p>
+                        </div>
+                        
+                        <div style="margin-bottom: 20px;">
+                            <h4 style="color: var(--samah-green); margin-bottom: 15px;">حالة الطلب الحالية</h4>
+                            <div style="display: flex; align-items: center; margin-bottom: 10px;">
+                                <div style="width: 12px; height: 12px; background: var(--samah-success); border-radius: 50%; margin-left: 10px;"></div>
+                                <span>تم تأكيد الطلب</span>
+                            </div>
+                            <div style="display: flex; align-items: center; margin-bottom: 10px;">
+                                <div style="width: 12px; height: 12px; background: var(--samah-success); border-radius: 50%; margin-left: 10px;"></div>
+                                <span>تم تحضير الطلب</span>
+                            </div>
+                            <div style="display: flex; align-items: center; margin-bottom: 10px;">
+                                <div style="width: 12px; height: 12px; background: var(--samah-warning); border-radius: 50%; margin-left: 10px;"></div>
+                                <span>في الطريق للتسليم</span>
+                            </div>
+                            <div style="display: flex; align-items: center;">
+                                <div style="width: 12px; height: 12px; background: #ddd; border-radius: 50%; margin-left: 10px;"></div>
+                                <span style="color: #999;">تم التسليم</span>
+                            </div>
+                        </div>
+                        
+                        <div style="text-align: center;">
+                            <button onclick="window.open(\'https://track.example.com/${orderId}\', \'_blank\')" 
+                                    style="background: var(--samah-green); color: white; border: none; padding: 12px 25px; border-radius: 8px; font-weight: 600; cursor: pointer;">
+                                <i class="fas fa-external-link-alt" style="margin-left: 8px;"></i>
+                                تتبع مفصل عبر شركة الشحن
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                document.body.appendChild(modal);
+            }, 1000);
+        }
+
+        // Invoice functions
+        function viewInvoice(invoiceId) {
+            showProgress(\'جاري تحميل تفاصيل الفاتورة...\');
+            // Simulate API call
+            setTimeout(() => {
+                hideProgress();
+                alert(`عرض تفاصيل الفاتورة ${invoiceId}`);
+            }, 2000);
+        }
+
+        function downloadInvoice(invoiceId) {
+            showProgress(\'جاري إنشاء ملف PDF...\');
+            // Simulate PDF generation
+            setTimeout(() => {
+                hideProgress();
+                alert(`تم تحميل الفاتورة ${invoiceId} بصيغة PDF`);
+            }, 3000);
+        }
+
+        function downloadPaymentReceipt(paymentId) {
+            showProgress(\'جاري إنشاء إيصال الدفع...\');
+            // Simulate receipt generation
+            setTimeout(() => {
+                hideProgress();
+                alert(`تم تحميل إيصال الدفع ${paymentId}`);
+            }, 2000);
+        }
+
+        function requestPayment(paymentId) {
+            showProgress(\'جاري إرسال طلب الدفع...\');
+            // Simulate payment request
+            setTimeout(() => {
+                hideProgress();
+                alert(`تم إرسال طلب الدفع ${paymentId} بنجاح`);
+            }, 2500);
+        }
+
+        // Function to generate mobile cards for invoices
+        function generateInvoiceMobileCards() {
+            const invoicesData = [
+                { id: '#INV-2024-001', orderId: '#ORD-2024-001', merchant: 'متجر الأناقة', total: '600 ر.س', commission: '60 ر.س', net: '540 ر.س', date: '2024-01-15', status: 'paid' },
+                { id: '#INV-2024-002', orderId: '#ORD-2024-002', merchant: 'بوتيك الجمال', total: '700 ر.س', commission: '70 ر.س', net: '630 ر.س', date: '2024-01-14', status: 'pending' },
+                { id: '#INV-2024-003', orderId: '#ORD-2024-003', merchant: 'البيت الأنيق', total: '800 ر.س', commission: '80 ر.س', net: '720 ر.س', date: '2024-01-13', status: 'paid' },
+                { id: '#INV-2024-004', orderId: '#ORD-2024-004', merchant: 'أزياء المستقبل', total: '950 ر.س', commission: '95 ر.س', net: '855 ر.س', date: '2024-01-12', status: 'overdue' }
+            ];
+
+            const container = document.getElementById('invoices-mobile-cards');
+            container.innerHTML = ''; // Clear existing content
+
+            invoicesData.forEach(invoice => {
+                const card = document.createElement('div');
+                card.classList.add('mobile-card');
+                card.innerHTML = `
+                    <div class="mobile-card-header">
+                        <span class="mobile-card-title">فاتورة ${invoice.id}</span>
+                        <span class="status-badge ${invoice.status}">${invoice.status === 'paid' ? 'مدفوعة' : invoice.status === 'pending' ? 'معلقة' : 'متأخرة'}</span>
+                    </div>
+                    <div class="mobile-card-row">
+                        <span class="mobile-card-label">رقم الطلب:</span>
+                        <span class="mobile-card-value">${invoice.orderId}</span>
+                    </div>
+                    <div class="mobile-card-row">
+                        <span class="mobile-card-label">اسم التاجر:</span>
+                        <span class="mobile-card-value">${invoice.merchant}</span>
+                    </div>
+                    <div class="mobile-card-row">
+                        <span class="mobile-card-label">المبلغ الإجمالي:</span>
+                        <span class="mobile-card-value">${invoice.total}</span>
+                    </div>
+                    <div class="mobile-card-row">
+                        <span class="mobile-card-label">العمولة:</span>
+                        <span class="mobile-card-value">${invoice.commission}</span>
+                    </div>
+                    <div class="mobile-card-row">
+                        <span class="mobile-card-label">صافي المبلغ:</span>
+                        <span class="mobile-card-value">${invoice.net}</span>
+                    </div>
+                    <div class="mobile-card-row">
+                        <span class="mobile-card-label">تاريخ الفاتورة:</span>
+                        <span class="mobile-card-value">${invoice.date}</span>
+                    </div>
+                    <div class="mobile-card-row">
+                        <span class="mobile-card-label">الإجراءات:</span>
+                        <span class="mobile-card-value action-buttons">
+                            <button class="btn btn-view" onclick="viewInvoice(\'${invoice.id}\')"><i class="fas fa-eye"></i> عرض</button>
+                            <button class="btn btn-download" onclick="downloadInvoice(\'${invoice.id}\')"><i class="fas fa-download"></i> تحميل PDF</button>
+                            <button class="btn btn-primary" onclick="trackOrder(\'${invoice.orderId}\')" style="background: var(--samah-info); margin-right: 5px;"><i class="fas fa-truck"></i> تتبع الطلب</button>
+                        </span>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Function to generate mobile cards for transactions
+        function generateTransactionMobileCards() {
+            const transactionsData = [
+                { id: '#TXN-2024-001', type: 'دفعة', amount: '+ 540 ر.س', description: 'دفعة من فاتورة #INV-2024-001', date: '2024-01-15', status: 'paid' },
+                { id: '#TXN-2024-002', type: 'عمولة', amount: '- 60 ر.س', description: 'عمولة المنصة للطلب #ORD-2024-001', date: '2024-01-15', status: 'paid' },
+                { id: '#TXN-2024-003', type: 'دفعة', amount: '+ 756 ر.س', description: 'دفعة من فاتورة #INV-2024-003', date: '2024-01-13', status: 'paid' }
+            ];
+
+            const container = document.getElementById('transactions-mobile-cards');
+            container.innerHTML = ''; // Clear existing content
+
+            transactionsData.forEach(transaction => {
+                const card = document.createElement('div');
+                card.classList.add('mobile-card');
+                card.innerHTML = `
+                    <div class="mobile-card-header">
+                        <span class="mobile-card-title">معاملة ${transaction.id}</span>
+                        <span class="status-badge ${transaction.status}">${transaction.status === 'paid' ? 'مكتملة' : 'معلقة'}</span>
+                    </div>
+                    <div class="mobile-card-row">
+                        <span class="mobile-card-label">النوع:</span>
+                        <span class="mobile-card-value">${transaction.type}</span>
+                    </div>
+                    <div class="mobile-card-row">
+                        <span class="mobile-card-label">المبلغ:</span>
+                        <span class="mobile-card-value">${transaction.amount}</span>
+                    </div>
+                    <div class="mobile-card-row">
+                        <span class="mobile-card-label">الوصف:</span>
+                        <span class="mobile-card-value">${transaction.description}</span>
+                    </div>
+                    <div class="mobile-card-row">
+                        <span class="mobile-card-label">التاريخ:</span>
+                        <span class="mobile-card-value">${transaction.date}</span>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Function to generate mobile cards for payments
+        function generatePaymentMobileCards() {
+            const paymentsData = [
+                { id: '#PAY-2024-001', amount: '1,296 ر.س', method: 'تحويل بنكي', paymentDate: '2024-01-15', dueDate: '2024-01-20', status: 'paid' },
+                { id: '#PAY-2024-002', amount: '630 ر.س', method: 'تحويل بنكي', paymentDate: '-', dueDate: '2024-01-21', status: 'pending' }
+            ];
+
+            const container = document.getElementById('payments-mobile-cards');
+            container.innerHTML = ''; // Clear existing content
+
+            paymentsData.forEach(payment => {
+                const card = document.createElement('div');
+                card.classList.add('mobile-card');
+                card.innerHTML = `
+                    <div class="mobile-card-header">
+                        <span class="mobile-card-title">دفعة ${payment.id}</span>
+                        <span class="status-badge ${payment.status}">${payment.status === 'paid' ? 'مدفوعة' : 'معلقة'}</span>
+                    </div>
+                    <div class="mobile-card-row">
+                        <span class="mobile-card-label">المبلغ:</span>
+                        <span class="mobile-card-value">${payment.amount}</span>
+                    </div>
+                    <div class="mobile-card-row">
+                        <span class="mobile-card-label">طريقة الدفع:</span>
+                        <span class="mobile-card-value">${payment.method}</span>
+                    </div>
+                    <div class="mobile-card-row">
+                        <span class="mobile-card-label">تاريخ الدفع:</span>
+                        <span class="mobile-card-value">${payment.paymentDate}</span>
+                    </div>
+                    <div class="mobile-card-row">
+                        <span class="mobile-card-label">تاريخ الاستحقاق:</span>
+                        <span class="mobile-card-value">${payment.dueDate}</span>
+                    </div>
+                    <div class="mobile-card-row">
+                        <span class="mobile-card-label">الإجراءات:</span>
+                        <span class="mobile-card-value action-buttons">
+                            ${payment.status === 'paid' ? `<button class="btn btn-download" onclick="downloadPaymentReceipt(\'${payment.id}\')"><i class="fas fa-download"></i> إيصال</button>` : `<button class="btn btn-view" onclick="requestPayment(\'${payment.id}\')"><i class="fas fa-money-bill"></i> طلب دفع</button>`}
+                        </span>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Initial generation of mobile cards for the active tab
+        document.addEventListener('DOMContentLoaded', () => {
+            generateInvoiceMobileCards();
+            // Add event listeners to tabs to generate cards when tab is clicked
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.addEventListener('click', (event) => {
+                    const targetTab = event.target.getAttribute('data-tab');
+                    if (targetTab === 'invoices') {
+                        generateInvoiceMobileCards();
+                    } else if (targetTab === 'transactions') {
+                        generateTransactionMobileCards();
+                    } else if (targetTab === 'payments') {
+                        generatePaymentMobileCards();
+                    }
+                });
+            });
+        });
+
+    </script>
+</body>
+</html>
+                    <div class="filter-group">
+                        <label for="invoice-number">رقم الفاتورة:</label>
+                        <input type="text" id="invoice-number" placeholder="ابحث برقم الفاتورة">
+                    </div>
+                    <div class="filter-group">
+                        <label for="invoice-status">حالة الفاتورة:</label>
+                        <select id="invoice-status">
+                            <option value="all">الكل</option>
+                            <option value="paid">مدفوعة</option>
+                            <option value="pending">معلقة</option>
+                            <option value="overdue">متأخرة</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="invoice-date">تاريخ الفاتورة:</label>
+                        <input type="date" id="invoice-date">
+                    </div>
+                    <button class="btn btn-primary">تطبيق الفلاتر</button>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>رقم الفاتورة</th>
+                                <th>رقم الطلب</th>
+                                <th>اسم التاجر</th>
+                                <th>المبلغ الإجمالي</th>
+                                <th>العمولة</th>
+                                <th>صافي المبلغ</th>
+                                <th>تاريخ الفاتورة</th>
+                                <th>الحالة</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#INV-2024-001</td>
+                                <td>#ORD-2024-001</td>
+                                <td>متجر الأناقة</td>
+                                <td>600 ر.س</td>
+                                <td>60 ر.س</td>
+                                <td>540 ر.س</td>
+                                <td>2024-01-15</td>
+                                <td><span class="status-badge paid">مدفوعة</span></td>
+                                <td class="action-buttons">
+                                    <button class="btn btn-view" onclick="viewInvoice('INV-2024-001')"><i class="fas fa-eye"></i> عرض</button>
+                                    <button class="btn btn-download" onclick="downloadInvoice('INV-2024-001')"><i class="fas fa-download"></i> تحميل PDF</button>
+                                    <button class="btn btn-primary" onclick="trackOrder('ORD-2024-001')" style="background: var(--samah-info); margin-right: 5px;"><i class="fas fa-truck"></i> تتبع الطلب</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#INV-2024-002</td>
+                                <td>#ORD-2024-002</td>
+                                <td>بوتيك الجمال</td>
+                                <td>700 ر.س</td>
+                                <td>70 ر.س</td>
+                                <td>630 ر.س</td>
+                                <td>2024-01-14</td>
+                                <td><span class="status-badge pending">معلقة</span></td>
+                                <td class="action-buttons">
+                                    <button class="btn btn-view" onclick="viewInvoice('INV-2024-002')"><i class="fas fa-eye"></i> عرض</button>
+                                    <button class="btn btn-download" onclick="downloadInvoice('INV-2024-002')"><i class="fas fa-download"></i> تحميل PDF</button>
+                                    <button class="btn btn-primary" onclick="trackOrder('ORD-2024-002')" style="background: var(--samah-info); margin-right: 5px;"><i class="fas fa-truck"></i> تتبع الطلب</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#INV-2024-003</td>
+                                <td>#ORD-2024-003</td>
+                                <td>مؤسسة الرجل الأنيق</td>
+                                <td>840 ر.س</td>
+                                <td>84 ر.س</td>
+                                <td>756 ر.س</td>
+                                <td>2024-01-13</td>
+                                <td><span class="status-badge paid">مدفوعة</span></td>
+                                <td class="action-buttons">
+                                    <button class="btn btn-view" onclick="viewInvoice('INV-2024-003')"><i class="fas fa-eye"></i> عرض</button>
+                                    <button class="btn btn-download" onclick="downloadInvoice('INV-2024-003')"><i class="fas fa-download"></i> تحميل PDF</button>
+                                    <button class="btn btn-primary" onclick="trackOrder('ORD-2024-003')" style="background: var(--samah-info); margin-right: 5px;"><i class="fas fa-truck"></i> تتبع الطلب</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="tab-content" id="transactions">
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>رقم المعاملة</th>
+                                <th>النوع</th>
+                                <th>المبلغ</th>
+                                <th>الوصف</th>
+                                <th>التاريخ</th>
+                                <th>الحالة</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#TXN-2024-001</td>
+                                <td>دفعة</td>
+                                <td>+ 540 ر.س</td>
+                                <td>دفعة من فاتورة #INV-2024-001</td>
+                                <td>2024-01-15</td>
+                                <td><span class="status-badge paid">مكتملة</span></td>
+                            </tr>
+                            <tr>
+                                <td>#TXN-2024-002</td>
+                                <td>عمولة</td>
+                                <td>- 60 ر.س</td>
+                                <td>عمولة المنصة للطلب #ORD-2024-001</td>
+                                <td>2024-01-15</td>
+                                <td><span class="status-badge paid">مكتملة</span></td>
+                            </tr>
+                            <tr>
+                                <td>#TXN-2024-003</td>
+                                <td>دفعة</td>
+                                <td>+ 756 ر.س</td>
+                                <td>دفعة من فاتورة #INV-2024-003</td>
+                                <td>2024-01-13</td>
+                                <td><span class="status-badge paid">مكتملة</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="tab-content" id="payments">
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>رقم الدفعة</th>
+                                <th>المبلغ</th>
+                                <th>طريقة الدفع</th>
+                                <th>تاريخ الدفع</th>
+                                <th>تاريخ الاستحقاق</th>
+                                <th>الحالة</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#PAY-2024-001</td>
+                                <td>1,296 ر.س</td>
+                                <td>تحويل بنكي</td>
+                                <td>2024-01-15</td>
+                                <td>2024-01-20</td>
+                                <td><span class="status-badge paid">مدفوعة</span></td>
+                                <td class="action-buttons">
+                                    <button class="btn btn-download" onclick="downloadPaymentReceipt('PAY-2024-001')"><i class="fas fa-download"></i> إيصال</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#PAY-2024-002</td>
+                                <td>630 ر.س</td>
+                                <td>تحويل بنكي</td>
+                                <td>-</td>
+                                <td>2024-01-21</td>
+                                <td><span class="status-badge pending">معلقة</span></td>
+                                <td class="action-buttons">
+                                    <button class="btn btn-view" onclick="requestPayment('PAY-2024-002')"><i class="fas fa-money-bill"></i> طلب دفع</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="pagination">
+            <button disabled>&laquo; السابق</button>
+            <span>الصفحة 1 من 1</span>
+            <button>التالي &raquo;</button>
+        </div>
+    </div>
+
+    <!-- Progress Indicator -->
+    <div class="progress-indicator" id="progressIndicator">
+        <div class="spinner"></div>
+        <p>جاري معالجة الطلب...</p>
+    </div>
+
+    <script>
+        // Dark Mode Toggle
+        const darkModeToggle = document.getElementById("darkModeToggle");
+        const body = document.body;
+
+        darkModeToggle.addEventListener("click", function() {
+            body.classList.toggle("dark-mode");
+            const isDarkMode = body.classList.contains("dark-mode");
+            
+            if (isDarkMode) {
+                localStorage.setItem("darkMode", "enabled");
+                darkModeToggle.querySelector("i").classList.replace("fa-moon", "fa-sun");
+            } else {
+                localStorage.setItem("darkMode", "disabled");
+                darkModeToggle.querySelector("i").classList.replace("fa-sun", "fa-moon");
+            }
+        });
+
+        // Check for saved dark mode preference
+        if (localStorage.getItem("darkMode") === "enabled") {
+            body.classList.add("dark-mode");
+            darkModeToggle.querySelector("i").classList.replace("fa-moon", "fa-sun");
+        }
+
+        // Tab functionality
+        const tabs = document.querySelectorAll('.tab');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const targetTab = tab.getAttribute('data-tab');
+                
+                // Remove active class from all tabs and contents
+                tabs.forEach(t => t.classList.remove('active'));
+                tabContents.forEach(content => content.classList.remove('active'));
+                
+                // Add active class to clicked tab and corresponding content
+                tab.classList.add('active');
+                document.getElementById(targetTab).classList.add('active');
+            });
+        });
+
+        // Progress indicator functions
+        function showProgress(message = 'جاري معالجة الطلب...') {
+            const progressIndicator = document.getElementById('progressIndicator');
+            progressIndicator.querySelector('p').textContent = message;
+            progressIndicator.style.display = 'block';
+        }
+
+        function hideProgress() {
+            document.getElementById('progressIndicator').style.display = 'none';
+        }
+
+            // Track Order Function
+        function trackOrder(orderId) {
+            showProgress('جاري تحميل معلومات التتبع...');
+            
+            // Simulate API call
+            setTimeout(() => {
+                hideProgress();
+                
+                // Create tracking modal
+                const modal = document.createElement('div');
+                modal.style.cssText = `
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    background: rgba(0, 0, 0, 0.5);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    z-index: 2000;
+                `;
+                
+                modal.innerHTML = `
+                    <div style="background: white; padding: 30px; border-radius: 12px; max-width: 500px; width: 90%; max-height: 80vh; overflow-y: auto;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                            <h3 style="color: var(--samah-green); margin: 0;">تتبع الطلب ${orderId}</h3>
+                            <button onclick="this.closest('div').parentElement.remove()" style="background: none; border: none; font-size: 1.5rem; cursor: pointer; color: #999;">&times;</button>
+                        </div>
+                        
+                        <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+                            <p style="margin: 0; color: var(--samah-dark-gray);">
+                                <i class="fas fa-info-circle" style="color: var(--samah-info); margin-left: 8px;"></i>
+                                <strong>معلومات التتبع متاحة عبر شركة الشحن المتعاقدة</strong>
+                            </p>
+                        </div>
+                        
+                        <div style="margin-bottom: 20px;">
+                            <h4 style="color: var(--samah-green); margin-bottom: 15px;">حالة الطلب الحالية</h4>
+                            <div style="display: flex; align-items: center; margin-bottom: 10px;">
+                                <div style="width: 12px; height: 12px; background: var(--samah-success); border-radius: 50%; margin-left: 10px;"></div>
+                                <span>تم تأكيد الطلب</span>
+                            </div>
+                            <div style="display: flex; align-items: center; margin-bottom: 10px;">
+                                <div style="width: 12px; height: 12px; background: var(--samah-success); border-radius: 50%; margin-left: 10px;"></div>
+                                <span>تم تحضير الطلب</span>
+                            </div>
+                            <div style="display: flex; align-items: center; margin-bottom: 10px;">
+                                <div style="width: 12px; height: 12px; background: var(--samah-warning); border-radius: 50%; margin-left: 10px;"></div>
+                                <span>في الطريق للتسليم</span>
+                            </div>
+                            <div style="display: flex; align-items: center;">
+                                <div style="width: 12px; height: 12px; background: #ddd; border-radius: 50%; margin-left: 10px;"></div>
+                                <span style="color: #999;">تم التسليم</span>
+                            </div>
+                        </div>
+                        
+                        <div style="text-align: center;">
+                            <button onclick="window.open('https://track.example.com/${orderId}', '_blank')" 
+                                    style="background: var(--samah-green); color: white; border: none; padding: 12px 25px; border-radius: 8px; font-weight: 600; cursor: pointer;">
+                                <i class="fas fa-external-link-alt" style="margin-left: 8px;"></i>
+                                تتبع مفصل عبر شركة الشحن
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                document.body.appendChild(modal);
+            }, 1000);
+        }
+
+        // Invoice functions
+        function viewInvoice(invoiceId) {
+            showProgress('جاري تحميل تفاصيل الفاتورة...');
+            // Simulate API call
+            setTimeout(() => {
+                hideProgress();
+                alert(`عرض تفاصيل الفاتورة ${invoiceId}`);
+            }, 2000);
+        }
+
+        function downloadInvoice(invoiceId) {
+            showProgress('جاري إنشاء ملف PDF...');
+            // Simulate PDF generation
+            setTimeout(() => {
+                hideProgress();
+                alert(`تم تحميل الفاتورة ${invoiceId} بصيغة PDF`);
+            }, 3000);
+        }
+
+        function downloadPaymentReceipt(paymentId) {
+            showProgress('جاري إنشاء إيصال الدفع...');
+            // Simulate receipt generation
+            setTimeout(() => {
+                hideProgress();
+                alert(`تم تحميل إيصال الدفع ${paymentId}`);
+            }, 2000);
+        }
+
+        function requestPayment(paymentId) {
+            showProgress('جاري إرسال طلب الدفع...');
+            // Simulate payment request
+            setTimeout(() => {
+                hideProgress();
+                alert(`تم إرسال طلب الدفع ${paymentId} بنجاح`);
+            }, 2500);
+        }
+
+    </script>
+</body>
+</html>
+
+
+
+        @media (max-width: 768px) {
+            .data-table {
+                display: none; /* إخفاء الجدول التقليدي على الشاشات الصغيرة */
+            }
+            
+            .mobile-cards {
+                display: block; /* إظهار عرض البطاقات على الشاشات الصغيرة */
+            }
+        }
+
+
+
+
+        .main-content-grid {
+            display: grid;
+            grid-template-columns: 1fr minmax(250px, 300px); /* Left panel flexible, right panel min 250px, max 300px */
+            gap: 30px;
+            margin-top: 30px;
+            overflow-x: hidden; /* Ensure no horizontal scroll for the grid itself */
+        }
+
+        @media (max-width: 1024px) {
+            .main-content-grid {
+                grid-template-columns: 1fr; /* Stack panels vertically on smaller screens */
+            }
+        }
+
+        .right-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            flex-basis: 280px; /* Use flex-basis for initial size */
+            flex-shrink: 0; /* Prevent shrinking */
+            flex-grow: 0; /* Prevent growing */
+        }
+
+        .left-panel {
+            min-width: 0; /* Allow content to shrink */
+            overflow-x: hidden; /* Prevent horizontal scroll within left panel */
+        }
+
+        .right-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            width: 280px; /* Fixed width for the right panel */
+            flex-shrink: 0; /* Prevent shrinking */
+        }
+
+        .left-panel {
+            min-width: 0; /* Allow content to shrink */
+            overflow-x: hidden; /* Prevent horizontal scroll within left panel */
+        }
+
+        @media (max-width: 1024px) {
+            .main-content-grid {
+                grid-template-columns: 1fr; /* Stack panels vertically on smaller screens */
+            }
+        }
+
+        .right-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            width: 280px; /* Fixed width for the right panel */
+            flex-shrink: 0; /* Prevent shrinking */
+        }
+
+        .left-panel {
+            min-width: 0; /* Allow content to shrink */
+            overflow-x: hidden; /* Prevent horizontal scroll within left panel */
+        }
+
+        @media (max-width: 1200px) {
+            .main-content-grid {
+                grid-template-columns: 1fr; /* Stack panels vertically on smaller screens */
+            }
+        }
+
+        /* Adjust summary cards for better fit in smaller right panel */
+        .summary-cards {
+            grid-template-columns: 1fr; /* Stack summary cards vertically */
+        }
+
+        /* Ensure tables don't cause horizontal scroll */
+        .data-table {
+            width: 100%;
+            table-layout: auto; /* Allow browser to determine column widths */
+        }
+
+        .data-table th, .data-table td {
+            white-space: normal; /* Allow text to wrap */
+            word-wrap: break-word; /* Break long words */
+            max-width: none; /* Remove any max-width constraints */
+        }
+
+        /* Re-adjust specific column widths if necessary, or remove if auto works */
+        .data-table th:nth-child(1), .data-table td:nth-child(1) { width: auto; } 
+        .data-table th:nth-child(2), .data-table td:nth-child(2) { width: auto; } 
+        .data-table th:nth-child(3), .data-table td:nth-child(3) { width: auto; } 
+        .data-table th:nth-child(4), .data-table td:nth-child(4) { width: auto; } 
+        .data-table th:nth-child(5), .data-table td:nth-child(5) { width: auto; } 
+        .data-table th:nth-child(6), .data-table td:nth-child(6) { width: auto; } 
+        .data-table th:nth-child(7), .data-table td:nth-child(7) { width: auto; } 
+        .data-table th:nth-child(8), .data-table td:nth-child(8) { width: auto; } 
+        .data-table th:nth-child(9), .data-table td:nth-child(9) { width: auto; } 
+
+        /* Ensure mobile cards are always displayed on small screens */
+        @media (max-width: 768px) {
+            .data-table {
+                display: none; /* Hide traditional table on small screens */
+            }
+            .mobile-cards {
+                display: block; /* Show card view on small screens */
+            }
+        }
+        

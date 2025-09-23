@@ -1,0 +1,1830 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة سمح - التجارة صارت أسهل</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --samah-green: #01652f;
+            --samah-gold: #c1a35f;
+            --samah-white: #ffffff;
+            --samah-light-gray: #f8f8f8;
+            --samah-dark-gray: #4a4a4a;
+            --samah-success-bg: #d7f1e1;
+            --samah-success-text: #01652f;
+            --samah-warning-bg: #fff4d1;
+            --samah-warning-text: #c1a35f;
+            --samah-error-bg: #fde2e1;
+            --samah-error-text: #a11b1b;
+            --samah-info-bg: #e6f1ff;
+            --samah-info-text: #1a4d8f;
+            --samah-text-light: #f0f0f0;
+            --samah-bg-dark: #1a1a1a;
+            --samah-card-dark: #2a2a2a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--samah-white);
+            color: var(--samah-dark-gray);
+            line-height: 1.6;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        body.dark-mode {
+            background-color: var(--samah-bg-dark);
+            color: var(--samah-text-light);
+        }
+
+        /* Global Styles */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--samah-green);
+            color: var(--samah-white);
+        }
+
+        .btn-primary:hover {
+            background-color: #024a23;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: var(--samah-gold);
+            color: var(--samah-green);
+        }
+
+        .btn-secondary:hover {
+            background-color: #d4b76a;
+            transform: translateY(-2px);
+        }
+
+        /* Header */
+        .main-header {
+            background-color: var(--samah-white);
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: background-color 0.3s;
+        }
+
+        body.dark-mode .main-header {
+            background-color: var(--samah-card-dark);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .main-header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo .logo-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--samah-white);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--samah-gold);
+        }
+
+        .logo .logo-icon .ar {
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 900;
+            color: var(--samah-green);
+        }
+
+        .logo .logo-text {
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--samah-green);
+        }
+
+        body.dark-mode .logo .logo-text {
+            color: var(--samah-text-light);
+        }
+
+        .main-nav ul {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+
+        .main-nav ul li a {
+            text-decoration: none;
+            color: var(--samah-dark-gray);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        body.dark-mode .main-nav ul li a {
+            color: var(--samah-text-light);
+        }
+
+        .main-nav ul li a:hover {
+            color: var(--samah-green);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .lang-switcher {
+            background: none;
+            border: none;
+            color: var(--samah-dark-gray);
+            font-weight: 500;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        body.dark-mode .lang-switcher {
+            color: var(--samah-text-light);
+        }
+
+        .lang-switcher:hover {
+            color: var(--samah-green);
+        }
+
+        .dark-mode-toggle {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: var(--samah-dark-gray);
+            transition: color 0.3s;
+        }
+
+        body.dark-mode .dark-mode-toggle {
+            color: var(--samah-text-light);
+        }
+
+        .dark-mode-toggle:hover {
+            color: var(--samah-gold);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, var(--samah-green) 0%, #024a23 100%);
+            color: var(--samah-white);
+            padding: 80px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 30% 30%, rgba(193, 163, 95, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 70% 70%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .samah-slogan-main {
+            font-family: 'Tajawal', sans-serif;
+            font-size: 4.5rem; /* حجم الخط الرئيسي */
+            font-weight: 900;
+            color: var(--samah-white);
+            margin-bottom: 20px;
+            direction: rtl;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.4);
+        }
+
+        .samah-slogan-highlight {
+            color: var(--samah-gold);
+        }
+
+        .samah-slogan-english {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3.8rem;
+            font-weight: 900;
+            color: var(--samah-gold);
+            display: inline-block;
+            margin: 0 10px;
+        }
+
+        .hero-description {
+            font-size: 1.4rem;
+            margin-bottom: 40px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 400;
+        }
+
+        .hero-buttons .btn {
+            margin: 0 10px;
+        }
+
+        .journey-icons {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 60px;
+            flex-wrap: wrap;
+        }
+
+        .journey-item {
+            text-align: center;
+            color: var(--samah-white);
+        }
+
+        .journey-item .icon {
+            font-size: 3.5rem;
+            color: var(--samah-gold);
+            margin-bottom: 15px;
+            text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.3);
+        }
+
+        .journey-item h4 {
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        /* Trust Bar */
+        .trust-bar {
+            background-color: var(--samah-light-gray);
+            padding: 40px 0;
+            text-align: center;
+            box-shadow: inset 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: background-color 0.3s;
+        }
+
+        body.dark-mode .trust-bar {
+            background-color: var(--samah-card-dark);
+        }
+
+        .trust-bar h2 {
+            font-size: 2.5rem;
+            color: var(--samah-green);
+            margin-bottom: 40px;
+            font-weight: 900;
+        }
+
+        body.dark-mode .trust-bar h2 {
+            color: var(--samah-gold);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .stat-item {
+            background-color: var(--samah-white);
+            padding: 30px 20px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, background-color 0.3s;
+        }
+
+        body.dark-mode .stat-item {
+            background-color: var(--samah-bg-dark);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-item .number {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: var(--samah-gold);
+            margin-bottom: 10px;
+        }
+
+        .stat-item .label {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--samah-dark-gray);
+        }
+
+        body.dark-mode .stat-item .label {
+            color: var(--samah-text-light);
+        }
+
+        .testimonials-carousel {
+            margin-top: 50px;
+        }
+
+        .testimonial-item {
+            background-color: var(--samah-white);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            margin: 0 15px; /* For carousel spacing */
+            transition: background-color 0.3s;
+        }
+
+        body.dark-mode .testimonial-item {
+            background-color: var(--samah-bg-dark);
+        }
+
+        .testimonial-item p {
+            font-size: 1.1rem;
+            font-style: italic;
+            margin-bottom: 20px;
+            color: var(--samah-dark-gray);
+        }
+
+        body.dark-mode .testimonial-item p {
+            color: var(--samah-text-light);
+        }
+
+        .testimonial-author {
+            font-weight: 700;
+            color: var(--samah-green);
+        }
+
+        /* Categories Slider */
+        .categories-slider {
+            padding: 60px 0;
+            background-color: var(--samah-white);
+            transition: background-color 0.3s;
+        }
+
+        body.dark-mode .categories-slider {
+            background-color: var(--samah-card-dark);
+        }
+
+        .categories-slider h2 {
+            font-size: 2.5rem;
+            color: var(--samah-green);
+            text-align: center;
+            margin-bottom: 40px;
+            font-weight: 900;
+        }
+
+        body.dark-mode .categories-slider h2 {
+            color: var(--samah-gold);
+        }
+
+        .category-card {
+            background-color: var(--samah-light-gray);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            padding-bottom: 20px;
+            transition: transform 0.3s ease, background-color 0.3s;
+        }
+
+        body.dark-mode .category-card {
+            background-color: var(--samah-bg-dark);
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .category-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 5px solid var(--samah-gold);
+            margin-bottom: 15px;
+        }
+
+        .category-card h3 {
+            font-size: 1.5rem;
+            color: var(--samah-green);
+            font-weight: 700;
+        }
+
+        body.dark-mode .category-card h3 {
+            color: var(--samah-text-light);
+        }
+
+        /* How It Works Section */
+        .how-it-works {
+            padding: 60px 0;
+            background-color: var(--samah-light-gray);
+            transition: background-color 0.3s;
+        }
+
+        body.dark-mode .how-it-works {
+            background-color: var(--samah-card-dark);
+        }
+
+        .how-it-works h2 {
+            font-size: 2.5rem;
+            color: var(--samah-green);
+            text-align: center;
+            margin-bottom: 50px;
+            font-weight: 900;
+        }
+
+        body.dark-mode .how-it-works h2 {
+            color: var(--samah-gold);
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+        }
+
+        .step-item {
+            text-align: center;
+            position: relative;
+            padding: 20px;
+            background-color: var(--samah-white);
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, background-color 0.3s;
+        }
+
+        body.dark-mode .step-item {
+            background-color: var(--samah-bg-dark);
+        }
+
+        .step-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .step-item .step-number {
+            width: 60px;
+            height: 60px;
+            background-color: var(--samah-green);
+            color: var(--samah-white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 900;
+            margin: 0 auto 25px;
+            box-shadow: 0 5px 15px rgba(1, 101, 47, 0.4);
+        }
+
+        .step-item .step-icon {
+            font-size: 3rem;
+            color: var(--samah-gold);
+            margin-bottom: 20px;
+        }
+
+        .step-item h3 {
+            font-size: 1.8rem;
+            color: var(--samah-green);
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        body.dark-mode .step-item h3 {
+            color: var(--samah-text-light);
+        }
+
+        .step-item p {
+            font-size: 1.1rem;
+            color: var(--samah-dark-gray);
+        }
+
+        body.dark-mode .step-item p {
+            color: var(--samah-text-light);
+        }
+
+        /* Supplier Packages */
+        .supplier-packages {
+            padding: 60px 0;
+            background-color: var(--samah-white);
+            transition: background-color 0.3s;
+        }
+
+        body.dark-mode .supplier-packages {
+            background-color: var(--samah-card-dark);
+        }
+
+        .supplier-packages h2 {
+            font-size: 2.5rem;
+            color: var(--samah-green);
+            text-align: center;
+            margin-bottom: 50px;
+            font-weight: 900;
+        }
+
+        body.dark-mode .supplier-packages h2 {
+            color: var(--samah-gold);
+        }
+
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .package-card {
+            background-color: var(--samah-light-gray);
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            transition: transform 0.3s ease, background-color 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        body.dark-mode .package-card {
+            background-color: var(--samah-bg-dark);
+        }
+
+        .package-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .package-header {
+            background-color: var(--samah-green);
+            color: var(--samah-white);
+            padding: 25px 20px;
+            text-align: center;
+        }
+
+        .package-header h3 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            font-weight: 900;
+        }
+
+        .package-header .price {
+            font-size: 2.5rem;
+            font-weight: 900;
+        }
+
+        .package-header .price span {
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+
+        .package-features {
+            padding: 25px;
+            flex-grow: 1;
+        }
+
+        .package-features ul {
+            list-style: none;
+        }
+
+        .package-features ul li {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--samah-dark-gray);
+        }
+
+        body.dark-mode .package-features ul li {
+            color: var(--samah-text-light);
+        }
+
+        .package-features ul li .fas {
+            color: var(--samah-gold);
+            font-size: 1.2rem;
+        }
+
+        .package-footer {
+            padding: 20px;
+            text-align: center;
+            border-top: 1px solid var(--samah-dark-gray);
+        }
+
+        body.dark-mode .package-footer {
+            border-top-color: #333;
+        }
+
+        /* Featured Suppliers */
+        .featured-suppliers {
+            padding: 60px 0;
+            background-color: var(--samah-light-gray);
+            transition: background-color 0.3s;
+        }
+
+        body.dark-mode .featured-suppliers {
+            background-color: var(--samah-bg-dark);
+        }
+
+        .featured-suppliers h2 {
+            font-size: 2.5rem;
+            color: var(--samah-green);
+            text-align: center;
+            margin-bottom: 50px;
+            font-weight: 900;
+        }
+
+        body.dark-mode .featured-suppliers h2 {
+            color: var(--samah-gold);
+        }
+
+        .supplier-carousel {
+            /* Add carousel specific styles here */
+            display: flex; /* For demonstration, will be handled by JS for actual carousel */
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+            gap: 20px;
+            padding-bottom: 20px;
+        }
+
+        .supplier-carousel::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .supplier-carousel::-webkit-scrollbar-thumb {
+            background-color: var(--samah-gold);
+            border-radius: 10px;
+        }
+
+        .supplier-carousel::-webkit-scrollbar-track {
+            background-color: var(--samah-light-gray);
+        }
+
+        .supplier-card-small {
+            flex: 0 0 auto;
+            width: 280px;
+            background-color: var(--samah-white);
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            transition: transform 0.3s ease, background-color 0.3s;
+            scroll-snap-align: start;
+        }
+
+        body.dark-mode .supplier-card-small {
+            background-color: var(--samah-card-dark);
+        }
+
+        .supplier-card-small:hover {
+            transform: translateY(-5px);
+        }
+
+        .supplier-card-small img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-bottom: 3px solid var(--samah-green);
+        }
+
+        .supplier-card-small .info {
+            padding: 15px;
+            text-align: center;
+        }
+
+        .supplier-card-small .info h3 {
+            font-size: 1.3rem;
+            color: var(--samah-green);
+            margin-bottom: 8px;
+        }
+
+        body.dark-mode .supplier-card-small .info h3 {
+            color: var(--samah-text-light);
+        }
+
+        .supplier-card-small .info .rating {
+            color: var(--samah-gold);
+            font-size: 1.1rem;
+        }
+
+        /* Success Stories */
+        .success-stories {
+            padding: 60px 0;
+            background-color: var(--samah-white);
+            transition: background-color 0.3s;
+        }
+
+        body.dark-mode .success-stories {
+            background-color: var(--samah-card-dark);
+        }
+
+        .success-stories h2 {
+            font-size: 2.5rem;
+            color: var(--samah-green);
+            text-align: center;
+            margin-bottom: 50px;
+            font-weight: 900;
+        }
+
+        body.dark-mode .success-stories h2 {
+            color: var(--samah-gold);
+        }
+
+        .story-carousel {
+            /* Add carousel specific styles here */
+            display: flex; /* For demonstration, will be handled by JS for actual carousel */
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+            gap: 20px;
+            padding-bottom: 20px;
+        }
+
+        .story-carousel::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .story-carousel::-webkit-scrollbar-thumb {
+            background-color: var(--samah-gold);
+            border-radius: 10px;
+        }
+
+        .story-carousel::-webkit-scrollbar-track {
+            background-color: var(--samah-light-gray);
+        }
+
+        .story-card {
+            flex: 0 0 auto;
+            width: 400px;
+            background-color: var(--samah-light-gray);
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            padding: 30px;
+            transition: transform 0.3s ease, background-color 0.3s;
+            scroll-snap-align: start;
+        }
+
+        body.dark-mode .story-card {
+            background-color: var(--samah-bg-dark);
+        }
+
+        .story-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .story-card p {
+            font-size: 1.1rem;
+            font-style: italic;
+            margin-bottom: 20px;
+            color: var(--samah-dark-gray);
+        }
+
+        body.dark-mode .story-card p {
+            color: var(--samah-text-light);
+        }
+
+        .story-author {
+            font-weight: 700;
+            color: var(--samah-green);
+        }
+
+        /* Footer */
+        .main-footer {
+            background-color: var(--samah-green);
+            color: var(--samah-white);
+            padding: 50px 0 20px;
+            text-align: center;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            text-align: right;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h4 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--samah-gold);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column ul li a {
+            text-decoration: none;
+            color: var(--samah-white);
+            transition: color 0.3s;
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--samah-gold);
+        }
+
+        .social-icons a {
+            color: var(--samah-white);
+            font-size: 1.8rem;
+            margin: 0 10px;
+            transition: color 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: var(--samah-gold);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            padding-top: 20px;
+            margin-top: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .samah-slogan-main {
+                font-size: 3.5rem;
+            }
+            .samah-slogan-english {
+                font-size: 3rem;
+            }
+            .hero-description {
+                font-size: 1.2rem;
+            }
+            .trust-bar h2, .categories-slider h2, .how-it-works h2, .supplier-packages h2, .featured-suppliers h2, .success-stories h2 {
+                font-size: 2rem;
+            }
+            .stat-item .number {
+                font-size: 3rem;
+            }
+            .journey-item .icon {
+                font-size: 3rem;
+            }
+            .journey-item h4 {
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-nav {
+                display: none; /* Hide nav on small screens, can be replaced with a hamburger menu */
+            }
+            .header-actions {
+                gap: 10px;
+            }
+            .hero-section {
+                padding: 60px 0;
+            }
+            .samah-slogan-main {
+                font-size: 2.8rem;
+            }
+            .samah-slogan-english {
+                font-size: 2.4rem;
+            }
+            .hero-description {
+                font-size: 1rem;
+            }
+            .hero-buttons {
+                display: flex;
+                flex-direction: column;
+                gap: 15px;
+            }
+            .hero-buttons .btn {
+                margin: 0;
+            }
+            .journey-icons {
+                gap: 20px;
+                margin-top: 40px;
+            }
+            .journey-item .icon {
+                font-size: 2.5rem;
+            }
+            .journey-item h4 {
+                font-size: 1rem;
+            }
+            .trust-bar h2, .categories-slider h2, .how-it-works h2, .supplier-packages h2, .featured-suppliers h2, .success-stories h2 {
+                font-size: 1.8rem;
+            }
+            .stat-item .number {
+                font-size: 2.8rem;
+            }
+            .stat-item .label {
+                font-size: 1rem;
+            }
+            .steps-grid, .packages-grid, .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            .step-item h3 {
+                font-size: 1.5rem;
+            }
+            .step-item p {
+                font-size: 1rem;
+            }
+            .package-header h3 {
+                font-size: 1.8rem;
+            }
+            .package-header .price {
+                font-size: 2.2rem;
+            }
+            .package-features ul li {
+                font-size: 1rem;
+            }
+            .supplier-card-small, .story-card {
+                width: 100%; /* Full width for smaller screens */
+            }
+            .footer-grid {
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo .logo-text {
+                font-size: 1.5rem;
+            }
+            .logo .logo-icon {
+                width: 35px;
+                height: 35px;
+            }
+            .logo .logo-icon .ar {
+                font-size: 0.9rem;
+            }
+            .samah-slogan-main {
+                font-size: 2.2rem;
+            }
+            .samah-slogan-english {
+                font-size: 1.8rem;
+            }
+            .hero-description {
+                font-size: 0.9rem;
+            }
+            .btn {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+            .journey-icons {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .journey-item .icon {
+                font-size: 2rem;
+            }
+            .journey-item h4 {
+                font-size: 0.9rem;
+            }
+            .trust-bar h2, .categories-slider h2, .how-it-works h2, .supplier-packages h2, .featured-suppliers h2, .success-stories h2 {
+                font-size: 1.5rem;
+            }
+            .stat-item .number {
+                font-size: 2.5rem;
+            }
+            .stat-item .label {
+                font-size: 0.9rem;
+            }
+            .category-card h3 {
+                font-size: 1.2rem;
+            }
+            .step-item h3 {
+                font-size: 1.3rem;
+            }
+            .step-item p {
+                font-size: 0.9rem;
+            }
+            .package-header h3 {
+                font-size: 1.5rem;
+            }
+            .package-header .price {
+                font-size: 1.8rem;
+            }
+            .package-features ul li {
+                font-size: 0.9rem;
+            }
+            .supplier-card-small .info h3 {
+                font-size: 1.1rem;
+            }
+            .supplier-card-small .info .rating {
+                font-size: 1rem;
+            }
+            .story-card p {
+                font-size: 1rem;
+            }
+            .footer-column h4 {
+                font-size: 1.2rem;
+            }
+            .footer-column ul li a {
+                font-size: 0.9rem;
+            }
+            .social-icons a {
+                font-size: 1.5rem;
+            }
+            .footer-bottom {
+                font-size: 0.8rem;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <span class="ar">س</span>
+                </div>
+                <span class="logo-text">سمح</span>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#hero">الرئيسية</a></li>
+                    <li><a href="#categories">الفئات</a></li>
+                    <li><a href="#how-it-works">كيف نعمل</a></li>
+                    <li><a href="#packages">الباقات</a></li>
+                    <li><a href="#suppliers">الموردون</a></li>
+                    <li><a href="#stories">قصص النجاح</a></li>
+                    <li><a href="#contact">تواصل معنا</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <a href="#" class="btn btn-primary">سجّل كمورد</a>
+                <a href="#" class="btn btn-secondary">سجّل كتاجر</a>
+                <button class="btn lang-switcher">EN</button>
+                <button class="dark-mode-toggle" aria-label="Toggle dark mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero-section" id="hero">
+        <div class="container hero-content">
+            <h1 class="samah-slogan-main">
+                مع <span class="samah-slogan-highlight">سمح</span> <span class="samah-slogan-english">Generous</span>، التجارة صارت أسهل
+            </h1>
+            <p class="hero-description">
+                منصة رقمية تربط الموردين وتجار الجملة بقطاع التجزئة في المملكة العربية السعودية، لنجعل التجارة أكثر سلاسة وربحية.
+            </p>
+            <div class="hero-buttons">
+                <a href="#" class="btn btn-primary">ابدأ الآن</a>
+                <a href="#suppliers" class="btn btn-secondary">تصفح الموردين</a>
+            </div>
+            <div class="journey-icons">
+                <div class="journey-item">
+                    <i class="fas fa-industry icon"></i>
+                    <h4>موردون موثوقون</h4>
+                </div>
+                <div class="journey-item">
+                    <i class="fas fa-handshake icon"></i>
+                    <h4>تواصل مباشر</h4>
+                </div>
+                <div class="journey-item">
+                    <i class="fas fa-truck icon"></i>
+                    <h4>شحن سريع</h4>
+                </div>
+                <div class="journey-item">
+                    <i class="fas fa-shield-alt icon"></i>
+                    <h4>دفع آمن</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="trust-bar">
+        <div class="container">
+            <h2>أرقام تتحدث عن الثقة</h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="number" data-target="500">0</div>
+                    <div class="label">مورد موثّق</div>
+                </div>
+                <div class="stat-item">
+                    <div class="number" data-target="10000">0</div>
+                    <div class="label">تاجر مسجل</div>
+                </div>
+                <div class="stat-item">
+                    <div class="number" data-target="25000">0</div>
+                    <div class="label">عملية ناجحة</div>
+                </div>
+                <div class="stat-item">
+                    <div class="number" data-target="10">0</div>
+                    <div class="label">شركاء شحن</div>
+                </div>
+            </div>
+            <!-- Testimonials Carousel - Placeholder for now -->
+            <div class="testimonials-carousel">
+                <div class="testimonial-item">
+                    <p>"منصة سمح غيرت طريقة عملنا! سهولة في التواصل مع الموردين وتنوع في المنتجات."</p>
+                    <div class="testimonial-author">أحمد المحمدي، تاجر ملابس</div>
+                </div>
+                <div class="testimonial-item">
+                    <p>"زيادة ملحوظة في مبيعاتنا بعد الانضمام لسمح. الدعم الفني ممتاز."</p>
+                    <div class="testimonial-author">فاطمة الزهراء، موردة أزياء</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="categories-slider" id="categories">
+        <div class="container">
+            <h2>تصفح فئات المنتجات</h2>
+            <div class="category-carousel">
+                <div class="category-card">
+                    <img src="https://via.placeholder.com/300x200/01652f/c1a35f?text=رجالي" alt="ملابس رجالي">
+                    <h3>ملابس رجالي</h3>
+                </div>
+                <div class="category-card">
+                    <img src="https://via.placeholder.com/300x200/c1a35f/01652f?text=نسائي" alt="ملابس نسائي">
+                    <h3>ملابس نسائي</h3>
+                </div>
+                <div class="category-card">
+                    <img src="https://via.placeholder.com/300x200/01652f/c1a35f?text=ولادي" alt="ملابس ولادي">
+                    <h3>ملابس ولادي</h3>
+                </div>
+                <div class="category-card">
+                    <img src="https://via.placeholder.com/300x200/c1a35f/01652f?text=بناتي" alt="ملابس بناتي">
+                    <h3>ملابس بناتي</h3>
+                </div>
+                <div class="category-card">
+                    <img src="https://via.placeholder.com/300x200/01652f/c1a35f?text=مواليد" alt="ملابس مواليد">
+                    <h3>ملابس مواليد</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="how-it-works" id="how-it-works">
+        <div class="container">
+            <h2>كيف تعمل منصة سمح؟</h2>
+            <div class="steps-grid">
+                <div class="step-item">
+                    <div class="step-number">1</div>
+                    <i class="fas fa-user-plus step-icon"></i>
+                    <h3>سجّل حسابك</h3>
+                    <p>سواء كنت موردًا أو تاجرًا، أنشئ حسابك في دقائق وابدأ رحلتك.</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">2</div>
+                    <i class="fas fa-box-open step-icon"></i>
+                    <h3>تصفح أو اعرض المنتجات</h3>
+                    <p>كتجار، تصفحوا آلاف المنتجات. وكموردين، اعرضوا منتجاتكم بسهولة.</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">3</div>
+                    <i class="fas fa-comments step-icon"></i>
+                    <h3>تواصل وتفاوض</h3>
+                    <p>تواصلوا مباشرة مع الطرف الآخر وتفاوضوا على أفضل الأسعار.</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">4</div>
+                    <i class="fas fa-shopping-cart step-icon"></i>
+                    <h3>أتمم طلبك</h3>
+                    <p>أكمل عملية الشراء أو البيع بأمان وسهولة عبر المنصة.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="supplier-packages" id="packages">
+        <div class="container">
+            <h2>باقات الموردين</h2>
+            <div class="packages-grid">
+                <div class="package-card">
+                    <div class="package-header">
+                        <h3>الباقة الأساسية</h3>
+                        <div class="price">مجاني <span>/ شهري</span></div>
+                    </div>
+                    <div class="package-features">
+                        <ul>
+                            <li><i class="fas fa-check"></i> عرض 50 منتج</li>
+                            <li><i class="fas fa-check"></i> إدارة الطلبات الأساسية</li>
+                            <li><i class="fas fa-check"></i> دعم فني محدود</li>
+                            <li><i class="fas fa-times" style="color: var(--samah-error-text);"></i> تواصل مباشر مع التجار</li>
+                            <li><i class="fas fa-times" style="color: var(--samah-error-text);"></i> تقارير متقدمة</li>
+                        </ul>
+                    </div>
+                    <div class="package-footer">
+                        <a href="#" class="btn btn-primary">اشترك الآن</a>
+                    </div>
+                </div>
+                <div class="package-card">
+                    <div class="package-header" style="background-color: var(--samah-gold); color: var(--samah-green);">
+                        <h3>الباقة المتقدمة</h3>
+                        <div class="price">299 <span>ر.س / شهري</span></div>
+                    </div>
+                    <div class="package-features">
+                        <ul>
+                            <li><i class="fas fa-check"></i> عرض 500 منتج</li>
+                            <li><i class="fas fa-check"></i> إدارة الطلبات المتقدمة</li>
+                            <li><i class="fas fa-check"></i> دعم فني 24/7</li>
+                            <li><i class="fas fa-check"></i> تواصل مباشر مع التجار</li>
+                            <li><i class="fas fa-times" style="color: var(--samah-error-text);"></i> تقارير متقدمة</li>
+                        </ul>
+                    </div>
+                    <div class="package-footer">
+                        <a href="#" class="btn btn-primary" style="background-color: var(--samah-green);">اشترك الآن</a>
+                    </div>
+                </div>
+                <div class="package-card">
+                    <div class="package-header">
+                        <h3>الباقة المحترفة</h3>
+                        <div class="price">499 <span>ر.س / شهري</span></div>
+                    </div>
+                    <div class="package-features">
+                        <ul>
+                            <li><i class="fas fa-check"></i> عدد لا محدود من المنتجات</li>
+                            <li><i class="fas fa-check"></i> إدارة الطلبات الشاملة</li>
+                            <li><i class="fas fa-check"></i> دعم فني VIP</li>
+                            <li><i class="fas fa-check"></i> تواصل مباشر مع التجار</li>
+                            <li><i class="fas fa-check"></i> تقارير متقدمة وتحليلات</li>
+                        </ul>
+                    </div>
+                    <div class="package-footer">
+                        <a href="#" class="btn btn-primary">اشترك الآن</a>
+                    </div>
+                </div>
+            </div>
+            <p style="text-align: center; margin-top: 30px; font-size: 1.1rem; color: var(--samah-dark-gray);">
+                العمولة الافتراضية: 5%، لبعض الباقات قد تصل إلى 12%.
+            </p>
+        </div>
+    </section>
+
+    <section class="featured-suppliers" id="suppliers">
+        <div class="container">
+            <h2>موردون مميزون</h2>
+            <div class="supplier-carousel">
+                <div class="supplier-card-small">
+                    <img src="https://via.placeholder.com/280x180/01652f/c1a35f?text=مورد+أزياء+1" alt="مورد أزياء">
+                    <div class="info">
+                        <h3>أزياء العاصمة</h3>
+                        <div class="rating">
+                            <i class="fas fa-star"></i> 4.9 (250 طلب)
+                        </div>
+                    </div>
+                </div>
+                <div class="supplier-card-small">
+                    <img src="https://via.placeholder.com/280x180/c1a35f/01652f?text=مورد+ملابس+2" alt="مورد ملابس">
+                    <div class="info">
+                        <h3>الخياط الذهبي</h3>
+                        <div class="rating">
+                            <i class="fas fa-star"></i> 4.7 (180 طلب)
+                        </div>
+                    </div>
+                </div>
+                <div class="supplier-card-small">
+                    <img src="https://via.placeholder.com/280x180/01652f/c1a35f?text=مورد+أقمشة+3" alt="مورد أقمشة">
+                    <div class="info">
+                        <h3>نساجون الشرق</h3>
+                        <div class="rating">
+                            <i class="fas fa-star"></i> 4.8 (300 طلب)
+                        </div>
+                    </div>
+                </div>
+                <div class="supplier-card-small">
+                    <img src="https://via.placeholder.com/280x180/c1a35f/01652f?text=مورد+أزياء+4" alt="مورد أزياء">
+                    <div class="info">
+                        <h3>لمسة أناقة</h3>
+                        <div class="rating">
+                            <i class="fas fa-star"></i> 4.6 (210 طلب)
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="success-stories" id="stories">
+        <div class="container">
+            <h2>قصص نجاح من مجتمع سمح</h2>
+            <div class="story-carousel">
+                <div class="story-card">
+                    <p>"منصة سمح كانت نقطة تحول في عملي. سهولة الوصول للموردين الموثوقين جعلت عملية الشراء بالجملة أسرع وأكثر كفاءة."</p>
+                    <div class="story-author">محمد العلي، صاحب متجر أزياء</div>
+                </div>
+                <div class="story-card">
+                    <p>"بفضل سمح، تمكنت من توسيع قاعدة عملائي بشكل كبير. المنصة توفر لي أدوات رائعة لإدارة منتجاتي وطلباتي."</p>
+                    <div class="story-author">سارة خالد، موردة ملابس جاهزة</div>
+                </div>
+                <div class="story-card">
+                    <p>"الدعم الفني في سمح لا يصدق! دائمًا ما يكونون متواجدين لمساعدتنا في أي تحدي نواجهه."</p>
+                    <div class="story-author">فهد القحطاني، تاجر جملة</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer" id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="#">عن سمح</a></li>
+                        <li><a href="#">انضم كمورد</a></li>
+                        <li><a href="#">انضم كتاجر</a></li>
+                        <li><a href="#">الأسئلة الشائعة</a></li>
+                        <li><a href="#">مدونة سمح</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>الدعم والمساعدة</h4>
+                    <ul>
+                        <li><a href="#">مركز المساعدة</a></li>
+                        <li><a href="#">تواصل معنا</a></li>
+                        <li><a href="#">سياسة الخصوصية</a></li>
+                        <li><a href="#">شروط الاستخدام</a></li>
+                        <li><a href="#">سياسة الإرجاع</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>تابعنا</h4>
+                    <div class="social-icons">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2025 سمح. جميع الحقوق محفوظة.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Dark Mode Toggle
+        const darkModeToggle = document.querySelector('.dark-mode-toggle');
+        const body = document.body;
+
+        darkModeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            // Save preference to localStorage
+            if (body.classList.contains('dark-mode')) {
+                localStorage.setItem('darkMode', 'enabled');
+                darkModeToggle.querySelector('i').classList.replace('fa-moon', 'fa-sun');
+            } else {
+                localStorage.setItem('darkMode', 'disabled');
+                darkModeToggle.querySelector('i').classList.replace('fa-sun', 'fa-moon');
+            }
+        });
+
+        // Check for saved preference on load
+        if (localStorage.getItem('darkMode') === 'enabled') {
+            body.classList.add('dark-mode');
+            darkModeToggle.querySelector('i').classList.replace('fa-moon', 'fa-sun');
+        }
+
+        // Animated Stats
+        const stats = document.querySelectorAll('.stat-item .number');
+        const speed = 200; // The lower the speed, the faster the count
+
+        const animateCount = (element) => {
+            const target = +element.dataset.target;
+            let count = 0;
+            const increment = target / speed;
+
+            const updateCount = () => {
+                if (count < target) {
+                    count += increment;
+                    element.textContent = Math.ceil(count);
+                    setTimeout(updateCount, 1);
+                } else {
+                    element.textContent = target;
+                }
+            };
+            updateCount();
+        };
+
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.5 // Trigger when 50% of the element is visible
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCount(entry.target);
+                    observer.unobserve(entry.target); // Stop observing once animated
+                }
+            });
+        }, observerOptions);
+
+        stats.forEach(stat => {
+            observer.observe(stat);
+        });
+
+        // Simple Carousel for Categories, Suppliers, Stories (Placeholder - would use a library like Slick Carousel or Swiper.js in production)
+        const setupCarousel = (carouselSelector) => {
+            const carousel = document.querySelector(carouselSelector);
+            if (!carousel) return;
+
+            let isDown = false;
+            let startX;
+            let scrollLeft;
+
+            carousel.addEventListener('mousedown', (e) => {
+                isDown = true;
+                carousel.classList.add('active');
+                startX = e.pageX - carousel.offsetLeft;
+                scrollLeft = carousel.scrollLeft;
+            });
+            carousel.addEventListener('mouseleave', () => {
+                isDown = false;
+                carousel.classList.remove('active');
+            });
+            carousel.addEventListener('mouseup', () => {
+                isDown = false;
+                carousel.classList.remove('active');
+            });
+            carousel.addEventListener('mousemove', (e) => {
+                if (!isDown) return;
+                e.preventDefault();
+                const x = e.pageX - carousel.offsetLeft;
+                const walk = (x - startX) * 3; //scroll-fast
+                carousel.scrollLeft = scrollLeft - walk;
+            });
+        };
+
+        setupCarousel('.category-carousel');
+        setupCarousel('.supplier-carousel');
+        setupCarousel('.story-carousel');
+
+    </script>
+</body>
+</html>
+
+
+
+    <section class="supplier-packages" id="packages">
+        <div class="container">
+            <h2>باقات الموردين</h2>
+            <div class="packages-grid">
+                <div class="package-card">
+                    <div class="package-header">
+                        <h3>الباقة الأساسية</h3>
+                        <div class="price">مجاني <span>/ شهري</span></div>
+                    </div>
+                    <div class="package-features">
+                        <ul>
+                            <li><i class="fas fa-check"></i> عرض 50 منتج</li>
+                            <li><i class="fas fa-check"></i> إدارة الطلبات الأساسية</li>
+                            <li><i class="fas fa-check"></i> دعم فني محدود</li>
+                            <li><i class="fas fa-times" style="color: var(--samah-error-text);"></i> تواصل مباشر مع التجار</li>
+                            <li><i class="fas fa-times" style="color: var(--samah-error-text);"></i> تقارير متقدمة</li>
+                        </ul>
+                    </div>
+                    <div class="package-footer">
+                        <a href="#" class="btn btn-primary">اشترك الآن</a>
+                    </div>
+                </div>
+                <div class="package-card">
+                    <div class="package-header" style="background-color: var(--samah-gold); color: var(--samah-green);">
+                        <h3>الباقة المتقدمة</h3>
+                        <div class="price">299 <span>ر.س / شهري</span></div>
+                    </div>
+                    <div class="package-features">
+                        <ul>
+                            <li><i class="fas fa-check"></i> عرض 500 منتج</li>
+                            <li><i class="fas fa-check"></i> إدارة الطلبات المتقدمة</li>
+                            <li><i class="fas fa-check"></i> دعم فني 24/7</li>
+                            <li><i class="fas fa-check"></i> تواصل مباشر مع التجار</li>
+                            <li><i class="fas fa-times" style="color: var(--samah-error-text);"></i> تقارير متقدمة</li>
+                        </ul>
+                    </div>
+                    <div class="package-footer">
+                        <a href="#" class="btn btn-primary" style="background-color: var(--samah-green);">اشترك الآن</a>
+                    </div>
+                </div>
+                <div class="package-card">
+                    <div class="package-header">
+                        <h3>الباقة المحترفة</h3>
+                        <div class="price">499 <span>ر.س / شهري</span></div>
+                    </div>
+                    <div class="package-features">
+                        <ul>
+                            <li><i class="fas fa-check"></i> عدد لا محدود من المنتجات</li>
+                            <li><i class="fas fa-check"></i> إدارة الطلبات الشاملة</li>
+                            <li><i class="fas fa-check"></i> دعم فني VIP</li>
+                            <li><i class="fas fa-check"></i> تواصل مباشر مع التجار</li>
+                            <li><i class="fas fa-check"></i> تقارير متقدمة وتحليلات</li>
+                        </ul>
+                    </div>
+                    <div class="package-footer">
+                        <a href="#" class="btn btn-primary">اشترك الآن</a>
+                    </div>
+                </div>
+            </div>
+            <p style="text-align: center; margin-top: 30px; font-size: 1.1rem; color: var(--samah-dark-gray);">
+                العمولة الافتراضية: 5%، لبعض الباقات قد تصل إلى 12%.
+            </p>
+        </div>
+    </section>
+
+    <section class="featured-suppliers" id="suppliers">
+        <div class="container">
+            <h2>موردون مميزون</h2>
+            <div class="supplier-carousel">
+                <div class="supplier-card-small">
+                    <img src="https://via.placeholder.com/280x180/01652f/c1a35f?text=مورد+أزياء+1" alt="مورد أزياء">
+                    <div class="info">
+                        <h3>أزياء العاصمة</h3>
+                        <div class="rating">
+                            <i class="fas fa-star"></i> 4.9 (250 طلب)
+                        </div>
+                    </div>
+                </div>
+                <div class="supplier-card-small">
+                    <img src="https://via.placeholder.com/280x180/c1a35f/01652f?text=مورد+ملابس+2" alt="مورد ملابس">
+                    <div class="info">
+                        <h3>الخياط الذهبي</h3>
+                        <div class="rating">
+                            <i class="fas fa-star"></i> 4.7 (180 طلب)
+                        </div>
+                    </div>
+                </div>
+                <div class="supplier-card-small">
+                    <img src="https://via.placeholder.com/280x180/01652f/c1a35f?text=مورد+أقمشة+3" alt="مورد أقمشة">
+                    <div class="info">
+                        <h3>نساجون الشرق</h3>
+                        <div class="rating">
+                            <i class="fas fa-star"></i> 4.8 (300 طلب)
+                        </div>
+                    </div>
+                </div>
+                <div class="supplier-card-small">
+                    <img src="https://via.placeholder.com/280x180/c1a35f/01652f?text=مورد+أزياء+4" alt="مورد أزياء">
+                    <div class="info">
+                        <h3>لمسة أناقة</h3>
+                        <div class="rating">
+                            <i class="fas fa-star"></i> 4.6 (210 طلب)
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="success-stories" id="stories">
+        <div class="container">
+            <h2>قصص نجاح من مجتمع سمح</h2>
+            <div class="story-carousel">
+                <div class="story-card">
+                    <p>"منصة سمح كانت نقطة تحول في عملي. سهولة الوصول للموردين الموثوقين جعلت عملية الشراء بالجملة أسرع وأكثر كفاءة."</p>
+                    <div class="story-author">محمد العلي، صاحب متجر أزياء</div>
+                </div>
+                <div class="story-card">
+                    <p>"بفضل سمح، تمكنت من توسيع قاعدة عملائي بشكل كبير. المنصة توفر لي أدوات رائعة لإدارة منتجاتي وطلباتي."</p>
+                    <div class="story-author">سارة خالد، موردة ملابس جاهزة</div>
+                </div>
+                <div class="story-card">
+                    <p>"الدعم الفني في سمح لا يصدق! دائمًا ما يكونون متواجدين لمساعدتنا في أي تحدي نواجهه."</p>
+                    <div class="story-author">فهد القحطاني، تاجر جملة</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer" id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="#">عن سمح</a></li>
+                        <li><a href="#">انضم كمورد</a></li>
+                        <li><a href="#">انضم كتاجر</a></li>
+                        <li><a href="#">الأسئلة الشائعة</a></li>
+                        <li><a href="#">مدونة سمح</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>الدعم والمساعدة</h4>
+                    <ul>
+                        <li><a href="#">مركز المساعدة</a></li>
+                        <li><a href="#">تواصل معنا</a></li>
+                        <li><a href="#">سياسة الخصوصية</a></li>
+                        <li><a href="#">شروط الاستخدام</a></li>
+                        <li><a href="#">سياسة الإرجاع</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>تابعنا</h4>
+                    <div class="social-icons">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2025 سمح. جميع الحقوق محفوظة.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Dark Mode Toggle
+        const darkModeToggle = document.querySelector(".dark-mode-toggle");
+        const body = document.body;
+
+        darkModeToggle.addEventListener("click", () => {
+            body.classList.toggle("dark-mode");
+            // Save preference to localStorage
+            if (body.classList.contains("dark-mode")) {
+                localStorage.setItem("darkMode", "enabled");
+                darkModeToggle.querySelector("i").classList.replace("fa-moon", "fa-sun");
+            } else {
+                localStorage.setItem("darkMode", "disabled");
+                darkModeToggle.querySelector("i").classList.replace("fa-sun", "fa-moon");
+            }
+        });
+
+        // Check for saved preference on load
+        if (localStorage.getItem("darkMode") === "enabled") {
+            body.classList.add("dark-mode");
+            darkModeToggle.querySelector("i").classList.replace("fa-moon", "fa-sun");
+        }
+
+        // Animated Stats
+        const stats = document.querySelectorAll(".stat-item .number");
+        const speed = 200; // The lower the speed, the faster the count
+
+        const animateCount = (element) => {
+            const target = +element.dataset.target;
+            let count = 0;
+            const increment = target / speed;
+
+            const updateCount = () => {
+                if (count < target) {
+                    count += increment;
+                    element.textContent = Math.ceil(count);
+                    setTimeout(updateCount, 1);
+                } else {
+                    element.textContent = target;
+                }
+            };
+            updateCount();
+        };
+
+        const observerOptions = {
+            root: null,
+            rootMargin: "0px",
+            threshold: 0.5 // Trigger when 50% of the element is visible
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCount(entry.target);
+                    observer.unobserve(entry.target); // Stop observing once animated
+                }
+            });
+        }, observerOptions);
+
+        stats.forEach(stat => {
+            observer.observe(stat);
+        });
+
+        // Simple Carousel for Categories, Suppliers, Stories (Placeholder - would use a library like Slick Carousel or Swiper.js in production)
+        const setupCarousel = (carouselSelector) => {
+            const carousel = document.querySelector(carouselSelector);
+            if (!carousel) return;
+
+            let isDown = false;
+            let startX;
+            let scrollLeft;
+
+            carousel.addEventListener("mousedown", (e) => {
+                isDown = true;
+                carousel.classList.add("active");
+                startX = e.pageX - carousel.offsetLeft;
+                scrollLeft = carousel.scrollLeft;
+            });
+            carousel.addEventListener("mouseleave", () => {
+                isDown = false;
+                carousel.classList.remove("active");
+            });
+            carousel.addEventListener("mouseup", () => {
+                isDown = false;
+                carousel.classList.remove("active");
+            });
+            carousel.addEventListener("mousemove", (e) => {
+                if (!isDown) return;
+                e.preventDefault();
+                const x = e.pageX - carousel.offsetLeft;
+                const walk = (x - startX) * 3; //scroll-fast
+                carousel.scrollLeft = scrollLeft - walk;
+            });
+        };
+
+        setupCarousel(".category-carousel");
+        setupCarousel(".supplier-carousel");
+        setupCarousel(".story-carousel");
+
+    </script>
+</body>
+</html>
+
+
+
+
+    <section class="how-it-works" id="how-it-works">
+        <div class="container">
+            <h2>كيف تعمل منصة سمح؟</h2>
+            <div class="steps-grid">
+                <div class="step-item">
+                    <div class="step-number">1</div>
+                    <i class="fas fa-user-plus step-icon"></i>
+                    <h3>سجّل حسابك</h3>
+                    <p>سواء كنت موردًا أو تاجرًا، أنشئ حسابك في دقائق وابدأ رحلتك.</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">2</div>
+                    <i class="fas fa-box-open step-icon"></i>
+                    <h3>تصفح أو اعرض المنتجات</h3>
+                    <p>كتجار، تصفحوا آلاف المنتجات. وكموردين، اعرضوا منتجاتكم بسهولة.</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">3</div>
+                    <i class="fas fa-comments step-icon"></i>
+                    <h3>تواصل وتفاوض</h3>
+                    <p>تواصلوا مباشرة مع الطرف الآخر وتفاوضوا على أفضل الأسعار.</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">4</div>
+                    <i class="fas fa-shopping-cart step-icon"></i>
+                    <h3>أتمم طلبك</h3>
+                    <p>أكمل عملية الشراء أو البيع بأمان وسهولة عبر المنصة.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+
+    <section class="categories-slider" id="categories">
+        <div class="container">
+            <h2>تصفح فئات المنتجات</h2>
+            <div class="category-carousel">
+                <div class="category-card">
+                    <img src="https://via.placeholder.com/300x200/01652f/c1a35f?text=رجالي" alt="ملابس رجالي">
+                    <h3>ملابس رجالي</h3>
+                </div>
+                <div class="category-card">
+                    <img src="https://via.placeholder.com/300x200/c1a35f/01652f?text=نسائي" alt="ملابس نسائي">
+                    <h3>ملابس نسائي</h3>
+                </div>
+                <div class="category-card">
+                    <img src="https://via.placeholder.com/300x200/01652f/c1a35f?text=ولادي" alt="ملابس ولادي">
+                    <h3>ملابس ولادي</h3>
+                </div>
+                <div class="category-card">
+                    <img src="https://via.placeholder.com/300x200/c1a35f/01652f?text=بناتي" alt="ملابس بناتي">
+                    <h3>ملابس بناتي</h3>
+                </div>
+                <div class="category-card">
+                    <img src="https://via.placeholder.com/300x200/01652f/c1a35f?text=مواليد" alt="ملابس مواليد">
+                    <h3>ملابس مواليد</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+

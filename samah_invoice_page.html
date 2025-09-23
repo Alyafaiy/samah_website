@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الفاتورة - منصة سمح</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --samah-green: #01652f;
+            --samah-gold: #c1a35f;
+            --samah-white: #ffffff;
+            --samah-light-gray: #f8f8f8;
+            --samah-dark-gray: #4a4a4a;
+            --samah-bg-dark: #1a1a1a;
+            --samah-card-dark: #2a2a2a;
+            --samah-text-light: #f0f0f0;
+            --samah-error-text: #a11b1b;
+            --samah-success-text: #27ae60;
+            --samah-info-text: #3498db;
+            --samah-warning-text: #f39c12;
+
+            /* Spacing */
+            --space-xs: 4px;
+            --space-sm: 8px;
+            --space-md: 16px;
+            --space-lg: 24px;
+            --space-xl: 32px;
+            --space-xxl: 48px;
+
+            /* Border Radius */
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --radius-full: 9999px;
+
+            /* Shadows */
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
+            --shadow-md: 0 3px 6px rgba(0, 0, 0, 0.16), 0 3px 6px rgba(0, 0, 0, 0.23);
+            --shadow-lg: 0 10px 20px rgba(0, 0, 0, 0.19), 0 6px 6px rgba(0, 0, 0, 0.23);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: var(--samah-light-gray);
+            color: var(--samah-dark-gray);
+            line-height: 1.6;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        body.dark-mode {
+            background: var(--samah-bg-dark);
+            color: var(--samah-text-light);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 50px auto;
+            padding: var(--space-xl);
+            background: var(--samah-white);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            transition: background-color 0.3s;
+        }
+
+        body.dark-mode .container {
+            background: var(--samah-card-dark);
+        }
+
+        .invoice-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-xl);
+            border-bottom: 2px solid var(--samah-gold);
+            padding-bottom: var(--space-md);
+        }
+
+        .invoice-header h1 {
+            font-size: 2.5rem;
+            color: var(--samah-green);
+        }
+
+        .invoice-header .logo {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--samah-green);
+        }
+
+        .invoice-details {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: var(--space-xl);
+            flex-wrap: wrap;
+            gap: var(--space-md);
+        }
+
+        .invoice-details div {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .invoice-details h2 {
+            font-size: 1.2rem;
+            color: var(--samah-gold);
+            margin-bottom: var(--space-sm);
+        }
+
+        .invoice-details p {
+            font-size: 0.95rem;
+            margin-bottom: var(--space-xs);
+        }
+
+        .invoice-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: var(--space-xl);
+        }
+
+        .invoice-table th,
+        .invoice-table td {
+            border: 1px solid #eee;
+            padding: var(--space-md);
+            text-align: right;
+        }
+
+        body.dark-mode .invoice-table th,
+        body.dark-mode .invoice-table td {
+            border-color: #333;
+        }
+
+        .invoice-table th {
+            background: var(--samah-green);
+            color: var(--samah-white);
+            font-weight: 600;
+        }
+
+        .invoice-table tr:nth-child(even) {
+            background: var(--samah-light-gray);
+        }
+
+        body.dark-mode .invoice-table tr:nth-child(even) {
+            background: var(--samah-bg-dark);
+        }
+
+        .invoice-table .total-row td {
+            font-weight: 700;
+            color: var(--samah-green);
+        }
+
+        .invoice-table .grand-total-row td {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--samah-gold);
+            background: var(--samah-light-gray);
+        }
+
+        body.dark-mode .invoice-table .grand-total-row td {
+            background: var(--samah-bg-dark);
+        }
+
+        .payment-info {
+            margin-bottom: var(--space-xl);
+        }
+
+        .payment-info h2 {
+            font-size: 1.2rem;
+            color: var(--samah-gold);
+            margin-bottom: var(--space-sm);
+        }
+
+        .notes {
+            margin-bottom: var(--space-xl);
+        }
+
+        .notes h2 {
+            font-size: 1.2rem;
+            color: var(--samah-gold);
+            margin-bottom: var(--space-sm);
+        }
+
+        .download-btn {
+            background: linear-gradient(135deg, var(--samah-green) 0%, #01652f 100%);
+            color: var(--samah-white);
+            border: none;
+            padding: 15px 30px;
+            border-radius: var(--radius-full);
+            font-family: 'Tajawal', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: block;
+            width: fit-content;
+            margin: 0 auto;
+            box-shadow: var(--shadow-md);
+        }
+
+        .download-btn:hover {
+            background: linear-gradient(135deg, var(--samah-gold) 0%, #d4af37 100%);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Dark Mode Toggle */
+        .dark-mode-toggle {
+            position: fixed;
+            bottom: var(--space-xl);
+            left: var(--space-xl);
+            background: var(--samah-green);
+            color: var(--samah-white);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: var(--shadow-md);
+            transition: background-color 0.3s, transform 0.3s;
+            z-index: 1000;
+        }
+
+        .dark-mode-toggle:hover {
+            background: var(--samah-gold);
+            transform: scale(1.05);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                margin: 20px auto;
+                padding: var(--space-lg);
+            }
+            .invoice-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: var(--space-md);
+            }
+            .invoice-header h1 {
+                font-size: 2rem;
+            }
+            .invoice-details {
+                flex-direction: column;
+            }
+            .invoice-table th,
+            .invoice-table td {
+                padding: var(--space-sm);
+                font-size: 0.9rem;
+            }
+            .download-btn {
+                width: 100%;
+            }
+            .dark-mode-toggle {
+                bottom: var(--space-lg);
+                left: var(--space-lg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="invoice-header">
+            <h1>فاتورة</h1>
+            <div class="logo">سمح</div>
+        </div>
+
+        <div class="invoice-details">
+            <div>
+                <h2>معلومات المورد:</h2>
+                <p><strong>اسم الشركة:</strong> متجر الأناقة للملابس الجاهزة</p>
+                <p><strong>العنوان:</strong> شارع الملك فهد، الرياض، السعودية</p>
+                <p><strong>البريد الإلكتروني:</strong> supplier@samah.com</p>
+                <p><strong>رقم الهاتف:</strong> +966 50 123 4567</p>
+            </div>
+            <div>
+                <h2>معلومات التاجر:</h2>
+                <p><strong>اسم الشركة:</strong> شركة الأزياء الحديثة</p>
+                <p><strong>العنوان:</strong> طريق مكة المكرمة، جدة، السعودية</p>
+                <p><strong>البريد الإلكتروني:</strong> merchant@example.com</p>
+                <p><strong>رقم الهاتف:</strong> +966 55 765 4321</p>
+            </div>
+            <div>
+                <h2>تفاصيل الفاتورة:</h2>
+                <p><strong>رقم الفاتورة:</strong> INV-2025-00123</p>
+                <p><strong>تاريخ الفاتورة:</strong> 21 أغسطس 2025</p>
+                <p><strong>تاريخ الاستحقاق:</strong> 28 أغسطس 2025</p>
+                <p><strong>رقم الطلب:</strong> #SAMAH-ORD-2025-00123</p>
+            </div>
+        </div>
+
+        <table class="invoice-table">
+            <thead>
+                <tr>
+                    <th>الوصف</th>
+                    <th>الكمية</th>
+                    <th>سعر الوحدة (ر.س)</th>
+                    <th>الإجمالي (ر.س)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>قميص رجالي أنيق - أبيض، مقاس M</td>
+                    <td>10</td>
+                    <td>150.00</td>
+                    <td>1500.00</td>
+                </tr>
+                <tr>
+                    <td>فستان نسائي سهرة - أسود، مقاس L</td>
+                    <td>5</td>
+                    <td>220.00</td>
+                    <td>1100.00</td>
+                </tr>
+                <tr>
+                    <td>جاكيت رجالي كاجوال - رمادي، مقاس XL</td>
+                    <td>3</td>
+                    <td>99.00</td>
+                    <td>297.00</td>
+                </tr>
+                <tr class="total-row">
+                    <td colspan="3">المجموع الفرعي:</td>
+                    <td>2897.00</td>
+                </tr>
+                <tr class="total-row">
+                    <td colspan="3">الضريبة (15%):</td>
+                    <td>434.55</td>
+                </tr>
+                <tr class="grand-total-row">
+                    <td colspan="3">الإجمالي الكلي المستحق:</td>
+                    <td>3331.55</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="payment-info">
+            <h2>معلومات الدفع:</h2>
+            <p><strong>طريقة الدفع:</strong> تحويل بنكي</p>
+            <p><strong>اسم البنك:</strong> بنك الرياض</p>
+            <p><strong>رقم الحساب:</strong> SA12 3456 7890 1234 5678 9012</p>
+            <p><strong>اسم المستفيد:</strong> متجر الأناقة للملابس الجاهزة</p>
+        </div>
+
+        <div class="notes">
+            <h2>ملاحظات:</h2>
+            <p>يرجى إتمام عملية الدفع قبل تاريخ الاستحقاق لتجنب أي رسوم تأخير. شكرًا لتعاونكم.</p>
+        </div>
+
+        <button class="download-btn" onclick="downloadInvoice()">
+            <i class="fas fa-download"></i> تحميل الفاتورة (PDF)
+        </button>
+    </div>
+
+    <button class="dark-mode-toggle" aria-label="Toggle dark mode">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <script>
+        // Dark Mode Toggle
+        const darkModeToggle = document.querySelector(".dark-mode-toggle");
+        const body = document.body;
+
+        darkModeToggle.addEventListener("click", () => {
+            body.classList.toggle("dark-mode");
+            if (body.classList.contains("dark-mode")) {
+                localStorage.setItem("darkMode", "enabled");
+                darkModeToggle.querySelector("i").classList.replace("fa-moon", "fa-sun");
+            } else {
+                localStorage.setItem("darkMode", "disabled");
+                darkModeToggle.querySelector("i").classList.replace("fa-sun", "fa-moon");
+            }
+        });
+
+        // Apply dark mode on load if enabled previously
+        if (localStorage.getItem("darkMode") === "enabled") {
+            body.classList.add("dark-mode");
+            darkModeToggle.querySelector("i").classList.replace("fa-moon", "fa-sun");
+        }
+
+        function downloadInvoice() {
+            alert("جاري تحضير الفاتورة للتحميل بصيغة PDF...");
+            // In a real application, this would trigger a backend process to generate and download the PDF
+        }
+    </script>
+</body>
+</html>
+
+

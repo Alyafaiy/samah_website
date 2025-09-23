@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الإعدادات والملف الشخصي - لوحة تحكم المورد</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --samah-green: #01652f;
+            --samah-gold: #c1a35f;
+            --samah-white: #ffffff;
+            --samah-light-gray: #f8f8f8;
+            --samah-dark-gray: #4a4a4a;
+            --samah-bg-dark: #1a1a1a;
+            --samah-card-dark: #2a2a2a;
+            --samah-text-light: #f0f0f0;
+            --samah-error: #e74c3c;
+            --samah-success: #27ae60;
+            --samah-warning: #f39c12;
+            --samah-info: #3498db;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, var(--samah-light-gray) 0%, #e8e8e8 100%);
+            color: var(--samah-dark-gray);
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+
+        body.dark-mode {
+            background: linear-gradient(135deg, var(--samah-bg-dark) 0%, #0f0f0f 100%);
+            color: var(--samah-text-light);
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 20px;
+            background: var(--samah-white);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        body.dark-mode .container {
+            background: var(--samah-card-dark);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--samah-light-gray);
+        }
+
+        body.dark-mode .header {
+            border-bottom-color: #444;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            color: var(--samah-green);
+            font-weight: 900;
+        }
+
+        body.dark-mode .header h1 {
+            color: var(--samah-gold);
+        }
+
+        .dark-mode-toggle {
+            background: var(--samah-light-gray);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.1rem;
+            cursor: pointer;
+            color: var(--samah-dark-gray);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        body.dark-mode .dark-mode-toggle {
+            background: var(--samah-bg-dark);
+            color: var(--samah-text-light);
+        }
+
+        .dark-mode-toggle:hover {
+            transform: scale(1.1);
+            color: var(--samah-gold);
+        }
+
+        /* Settings Layout */
+        .settings-layout {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 30px;
+        }
+
+        .settings-sidebar {
+            background: var(--samah-light-gray);
+            padding: 20px;
+            border-radius: 12px;
+            height: fit-content;
+        }
+
+        body.dark-mode .settings-sidebar {
+            background: var(--samah-bg-dark);
+        }
+
+        .settings-nav {
+            list-style: none;
+        }
+
+        .settings-nav li {
+            margin-bottom: 10px;
+        }
+
+        .settings-nav a {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            color: var(--samah-dark-gray);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        body.dark-mode .settings-nav a {
+            color: var(--samah-text-light);
+        }
+
+        .settings-nav a:hover,
+        .settings-nav a.active {
+            background: var(--samah-green);
+            color: white;
+        }
+
+        body.dark-mode .settings-nav a:hover,
+        body.dark-mode .settings-nav a.active {
+            background: var(--samah-gold);
+            color: var(--samah-dark-gray);
+        }
+
+        .settings-nav a i {
+            margin-left: 10px;
+            font-size: 1.1rem;
+        }
+
+        .settings-content {
+            background: var(--samah-white);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+        }
+
+        body.dark-mode .settings-content {
+            background: var(--samah-card-dark);
+        }
+
+        .settings-section {
+            display: none;
+        }
+
+        .settings-section.active {
+            display: block;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--samah-green);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        body.dark-mode .section-title {
+            color: var(--samah-gold);
+        }
+
+        /* Smart Microcopy Styles */
+        .smart-info-box {
+            background: linear-gradient(135deg, #e8f5e8 0%, #f0f8f0 100%);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            border-right: 4px solid var(--samah-green);
+            transition: all 0.3s ease;
+        }
+
+        body.dark-mode .smart-info-box {
+            background: linear-gradient(135deg, #1a2f1a 0%, #0f1f0f 100%);
+            border-right-color: var(--samah-gold);
+        }
+
+        .smart-info-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .smart-info-header i {
+            color: var(--samah-green);
+            font-size: 1.5rem;
+            margin-left: 10px;
+        }
+
+        body.dark-mode .smart-info-header i {
+            color: var(--samah-gold);
+        }
+
+        .smart-info-header h4 {
+            color: var(--samah-green);
+            margin: 0;
+            font-size: 1.2rem;
+        }
+
+        body.dark-mode .smart-info-header h4 {
+            color: var(--samah-gold);
+        }
+
+        .smart-info-text {
+            color: var(--samah-dark-gray);
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        body.dark-mode .smart-info-text {
+            color: var(--samah-text-light);
+        }
+
+        /* Form Styles */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--samah-dark-gray);
+        }
+
+        body.dark-mode .form-group label {
+            color: var(--samah-text-light);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: var(--samah-white);
+            color: var(--samah-dark-gray);
+            font-size: 0.9rem;
+            transition: border-color 0.3s ease;
+        }
+
+        body.dark-mode .form-group input,
+        body.dark-mode .form-group select,
+        body.dark-mode .form-group textarea {
+            background: var(--samah-card-dark);
+            border-color: #555;
+            color: var(--samah-text-light);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--samah-green);
+        }
+
+        body.dark-mode .form-group input:focus,
+        body.dark-mode .form-group select:focus,
+        body.dark-mode .form-group textarea:focus {
+            border-color: var(--samah-gold);
+        }
+
+        .btn {
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--samah-green);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #024a23;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--samah-gold);
+            color: var(--samah-dark-gray);
+        }
+
+        .btn-secondary:hover {
+            background: #a88b4f;
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background: var(--samah-error);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+        }
+
+        /* Profile Picture Upload */
+        .profile-picture-section {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: var(--samah-light-gray);
+            border-radius: 12px;
+        }
+
+        body.dark-mode .profile-picture-section {
+            background: var(--samah-bg-dark);
+        }
+
+        .profile-picture {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--samah-green);
+        }
+
+        body.dark-mode .profile-picture {
+            border-color: var(--samah-gold);
+        }
+
+        .profile-picture-info h3 {
+            color: var(--samah-green);
+            margin-bottom: 10px;
+        }
+
+        body.dark-mode .profile-picture-info h3 {
+            color: var(--samah-gold);
+        }
+
+        .profile-picture-info p {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+
+        body.dark-mode .profile-picture-info p {
+            color: #bbb;
+        }
+
+        /* Toggle Switch */
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 24px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: var(--samah-green);
+        }
+
+        body.dark-mode input:checked + .slider {
+            background-color: var(--samah-gold);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+
+        .notification-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        body.dark-mode .notification-item {
+            border-bottom-color: #444;
+        }
+
+        .notification-item:last-child {
+            border-bottom: none;
+        }
+
+        .notification-info h4 {
+            color: var(--samah-dark-gray);
+            margin-bottom: 5px;
+        }
+
+        body.dark-mode .notification-info h4 {
+            color: var(--samah-text-light);
+        }
+
+        .notification-info p {
+            color: #666;
+            font-size: 0.85rem;
+        }
+
+        body.dark-mode .notification-info p {
+            color: #bbb;
+        }
+
+        /* Security Section */
+        .security-item {
+            background: var(--samah-light-gray);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        body.dark-mode .security-item {
+            background: var(--samah-bg-dark);
+        }
+
+        .security-item h4 {
+            color: var(--samah-green);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        body.dark-mode .security-item h4 {
+            color: var(--samah-gold);
+        }
+
+        .security-item p {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+
+        body.dark-mode .security-item p {
+            color: #bbb;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .settings-layout {
+                grid-template-columns: 1fr;
+            }
+            .settings-sidebar {
+                order: 2;
+            }
+            .settings-content {
+                order: 1;
+            }
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .profile-picture-section {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+            .container {
+                padding: 15px;
+            }
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            .settings-content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>الإعدادات والملف الشخصي</h1>
+            <button class="dark-mode-toggle" id="darkModeToggle" aria-label="تبديل الوضع الليلي">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+
+        <!-- Smart Microcopy Section -->
+        <div class="smart-info-box">
+            <div class="smart-info-header">
+                <i class="fas fa-user-cog"></i>
+                <h4>إدارة حسابك بأمان</h4>
+            </div>
+            <p class="smart-info-text">
+                <strong>حافظ على معلوماتك محدثة وآمنة</strong> لضمان أفضل تجربة في منصة سمح. جميع التغييرات محمية بأعلى معايير الأمان.
+            </p>
+        </div>
+
+        <div class="settings-layout">
+            <!-- Settings Sidebar -->
+            <div class="settings-sidebar">
+                <ul class="settings-nav">
+                    <li><a href="#profile" class="nav-link active" data-section="profile">
+                        <i class="fas fa-user"></i>
+                        الملف الشخصي
+                    </a></li>
+                    <li><a href="#company" class="nav-link" data-section="company">
+                        <i class="fas fa-building"></i>
+                        معلومات الشركة
+                    </a></li>
+                    <li><a href="#notifications" class="nav-link" data-section="notifications">
+                        <i class="fas fa-bell"></i>
+                        الإشعارات
+                    </a></li>
+                    <li><a href="#security" class="nav-link" data-section="security">
+                        <i class="fas fa-shield-alt"></i>
+                        الأمان والخصوصية
+                    </a></li>
+                    <li><a href="#preferences" class="nav-link" data-section="preferences">
+                        <i class="fas fa-cog"></i>
+                        التفضيلات
+                    </a></li>
+                </ul>
+            </div>
+
+            <!-- Settings Content -->
+            <div class="settings-content">
+                <!-- Profile Section -->
+                <div class="settings-section active" id="profile">
+                    <h2 class="section-title">
+                        <i class="fas fa-user"></i>
+                        الملف الشخصي
+                    </h2>
+
+                    <div class="profile-picture-section">
+                        <img src="https://via.placeholder.com/100" alt="صورة الملف الشخصي" class="profile-picture">
+                        <div class="profile-picture-info">
+                            <h3>صورة الملف الشخصي</h3>
+                            <p>اختر صورة واضحة ومهنية لتمثيل شركتك بأفضل شكل</p>
+                            <button class="btn btn-secondary">
+                                <i class="fas fa-camera"></i>
+                                تغيير الصورة
+                            </button>
+                        </div>
+                    </div>
+
+                    <form class="form-grid">
+                        <div class="form-group">
+                            <label for="firstName">الاسم الأول</label>
+                            <input type="text" id="firstName" value="أحمد" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">اسم العائلة</label>
+                            <input type="text" id="lastName" value="المحمد" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">البريد الإلكتروني</label>
+                            <input type="email" id="email" value="ahmed@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">رقم الهاتف</label>
+                            <input type="tel" id="phone" value="+966501234567" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="position">المنصب</label>
+                            <input type="text" id="position" value="مدير المبيعات">
+                        </div>
+                        <div class="form-group">
+                            <label for="language">اللغة المفضلة</label>
+                            <select id="language">
+                                <option value="ar" selected>العربية</option>
+                                <option value="en">English</option>
+                            </select>
+                        </div>
+                    </form>
+
+                    <button class="btn btn-primary">
+                        <i class="fas fa-save"></i>
+                        حفظ التغييرات
+                    </button>
+                </div>
+
+                <!-- Company Section -->
+                <div class="settings-section" id="company">
+                    <h2 class="section-title">
+                        <i class="fas fa-building"></i>
+                        معلومات الشركة
+                    </h2>
+
+                    <form class="form-grid">
+                        <div class="form-group">
+                            <label for="companyName">اسم الشركة</label>
+                            <input type="text" id="companyName" value="شركة الأناقة للأزياء" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="commercialRegister">السجل التجاري</label>
+                            <input type="text" id="commercialRegister" value="1010123456" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="taxNumber">الرقم الضريبي</label>
+                            <input type="text" id="taxNumber" value="300123456789003" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="industry">القطاع</label>
+                            <select id="industry">
+                                <option value="fashion" selected>الأزياء والملابس</option>
+                                <option value="electronics">الإلكترونيات</option>
+                                <option value="home">المنزل والحديقة</option>
+                                <option value="beauty">الجمال والعناية</option>
+                                <option value="sports">الرياضة واللياقة</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="website">موقع الشركة</label>
+                            <input type="url" id="website" value="https://elegance-fashion.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="city">المدينة</label>
+                            <select id="city">
+                                <option value="riyadh" selected>الرياض</option>
+                                <option value="jeddah">جدة</option>
+                                <option value="dammam">الدمام</option>
+                                <option value="mecca">مكة المكرمة</option>
+                                <option value="medina">المدينة المنورة</option>
+                            </select>
+                        </div>
+                    </form>
+
+                    <div class="form-group">
+                        <label for="companyDescription">وصف الشركة</label>
+                        <textarea id="companyDescription" rows="4" placeholder="اكتب وصفاً مختصراً عن شركتك وأنشطتها...">شركة رائدة في مجال الأزياء والملابس العصرية، نقدم أحدث صيحات الموضة بجودة عالية وأسعار منافسة.</textarea>
+                    </div>
+
+                    <button class="btn btn-primary">
+                        <i class="fas fa-save"></i>
+                        حفظ معلومات الشركة
+                    </button>
+                </div>
+
+                <!-- Notifications Section -->
+                <div class="settings-section" id="notifications">
+                    <h2 class="section-title">
+                        <i class="fas fa-bell"></i>
+                        إعدادات الإشعارات
+                    </h2>
+
+                    <div class="notification-item">
+                        <div class="notification-info">
+                            <h4>الطلبات الجديدة</h4>
+                            <p>احصل على إشعار فوري عند وصول طلب جديد</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="notification-item">
+                        <div class="notification-info">
+                            <h4>تحديثات الطلبات</h4>
+                            <p>إشعارات عند تغيير حالة الطلبات أو إلغاؤها</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="notification-item">
+                        <div class="notification-info">
+                            <h4>الرسائل الجديدة</h4>
+                            <p>إشعارات عند وصول رسائل من التجار</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="notification-item">
+                        <div class="notification-info">
+                            <h4>التقارير الأسبوعية</h4>
+                            <p>تقرير أسبوعي عن أداء المبيعات والإحصائيات</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="notification-item">
+                        <div class="notification-info">
+                            <h4>العروض والتحديثات</h4>
+                            <p>إشعارات حول العروض الجديدة وتحديثات المنصة</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <button class="btn btn-primary">
+                        <i class="fas fa-save"></i>
+                        حفظ إعدادات الإشعارات
+                    </button>
+                </div>
+
+                <!-- Security Section -->
+                <div class="settings-section" id="security">
+                    <h2 class="section-title">
+                        <i class="fas fa-shield-alt"></i>
+                        الأمان والخصوصية
+                    </h2>
+
+                    <div class="security-item">
+                        <h4>
+                            <i class="fas fa-key"></i>
+                            تغيير كلمة المرور
+                        </h4>
+                        <p>قم بتحديث كلمة المرور بانتظام لحماية حسابك</p>
+                        <button class="btn btn-secondary">
+                            <i class="fas fa-edit"></i>
+                            تغيير كلمة المرور
+                        </button>
+                    </div>
+
+                    <div class="security-item">
+                        <h4>
+                            <i class="fas fa-mobile-alt"></i>
+                            المصادقة الثنائية
+                        </h4>
+                        <p>أضف طبقة حماية إضافية لحسابك باستخدام رقم هاتفك</p>
+                        <button class="btn btn-primary">
+                            <i class="fas fa-plus"></i>
+                            تفعيل المصادقة الثنائية
+                        </button>
+                    </div>
+
+                    <div class="security-item">
+                        <h4>
+                            <i class="fas fa-history"></i>
+                            سجل تسجيل الدخول
+                        </h4>
+                        <p>راجع آخر عمليات تسجيل الدخول لحسابك</p>
+                        <button class="btn btn-secondary">
+                            <i class="fas fa-eye"></i>
+                            عرض السجل
+                        </button>
+                    </div>
+
+                    <div class="security-item">
+                        <h4>
+                            <i class="fas fa-download"></i>
+                            تصدير البيانات
+                        </h4>
+                        <p>احصل على نسخة من جميع بياناتك المحفوظة في المنصة</p>
+                        <button class="btn btn-secondary">
+                            <i class="fas fa-download"></i>
+                            تصدير البيانات
+                        </button>
+                    </div>
+
+                    <div class="security-item" style="border: 2px solid var(--samah-error); background: rgba(231, 76, 60, 0.1);">
+                        <h4 style="color: var(--samah-error);">
+                            <i class="fas fa-trash-alt"></i>
+                            حذف الحساب
+                        </h4>
+                        <p style="color: var(--samah-error);">حذف نهائي للحساب وجميع البيانات المرتبطة به</p>
+                        <button class="btn btn-danger">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            حذف الحساب نهائياً
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Preferences Section -->
+                <div class="settings-section" id="preferences">
+                    <h2 class="section-title">
+                        <i class="fas fa-cog"></i>
+                        التفضيلات العامة
+                    </h2>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="timezone">المنطقة الزمنية</label>
+                            <select id="timezone">
+                                <option value="asia/riyadh" selected>توقيت الرياض (GMT+3)</option>
+                                <option value="asia/dubai">توقيت دبي (GMT+4)</option>
+                                <option value="europe/london">توقيت لندن (GMT+0)</option>
+                                <option value="america/new_york">توقيت نيويورك (GMT-5)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="currency">العملة المفضلة</label>
+                            <select id="currency">
+                                <option value="sar" selected>ريال سعودي (ر.س)</option>
+                                <option value="aed">درهم إماراتي (د.إ)</option>
+                                <option value="usd">دولار أمريكي ($)</option>
+                                <option value="eur">يورو (€)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="dateFormat">تنسيق التاريخ</label>
+                            <select id="dateFormat">
+                                <option value="dd/mm/yyyy" selected>يوم/شهر/سنة</option>
+                                <option value="mm/dd/yyyy">شهر/يوم/سنة</option>
+                                <option value="yyyy-mm-dd">سنة-شهر-يوم</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="pageSize">عدد العناصر في الصفحة</label>
+                            <select id="pageSize">
+                                <option value="10">10 عناصر</option>
+                                <option value="25" selected>25 عنصر</option>
+                                <option value="50">50 عنصر</option>
+                                <option value="100">100 عنصر</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="notification-item">
+                        <div class="notification-info">
+                            <h4>الوضع الليلي التلقائي</h4>
+                            <p>تفعيل الوضع الليلي تلقائياً حسب توقيت النظام</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="notification-item">
+                        <div class="notification-info">
+                            <h4>حفظ المسودات تلقائياً</h4>
+                            <p>حفظ تلقائي للنماذج والبيانات أثناء الكتابة</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <button class="btn btn-primary">
+                        <i class="fas fa-save"></i>
+                        حفظ التفضيلات
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Dark Mode Toggle
+        const darkModeToggle = document.getElementById("darkModeToggle");
+        const body = document.body;
+
+        darkModeToggle.addEventListener("click", function() {
+            body.classList.toggle("dark-mode");
+            const isDarkMode = body.classList.contains("dark-mode");
+            
+            if (isDarkMode) {
+                localStorage.setItem("darkMode", "enabled");
+                darkModeToggle.querySelector("i").classList.replace("fa-moon", "fa-sun");
+            } else {
+                localStorage.setItem("darkMode", "disabled");
+                darkModeToggle.querySelector("i").classList.replace("fa-sun", "fa-moon");
+            }
+        });
+
+        // Check for saved dark mode preference
+        if (localStorage.getItem("darkMode") === "enabled") {
+            body.classList.add("dark-mode");
+            darkModeToggle.querySelector("i").classList.replace("fa-moon", "fa-sun");
+        }
+
+        // Settings Navigation
+        const navLinks = document.querySelectorAll('.nav-link');
+        const sections = document.querySelectorAll('.settings-section');
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Remove active class from all links and sections
+                navLinks.forEach(l => l.classList.remove('active'));
+                sections.forEach(s => s.classList.remove('active'));
+                
+                // Add active class to clicked link
+                this.classList.add('active');
+                
+                // Show corresponding section
+                const sectionId = this.getAttribute('data-section');
+                document.getElementById(sectionId).classList.add('active');
+            });
+        });
+
+        // Form submission handlers
+        document.querySelectorAll('.btn-primary').forEach(btn => {
+            if (btn.textContent.includes('حفظ')) {
+                btn.addEventListener('click', function() {
+                    alert('تم حفظ التغييرات بنجاح!');
+                });
+            }
+        });
+
+        // Security actions
+        document.querySelectorAll('.btn-secondary, .btn-danger').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const action = this.textContent.trim();
+                if (action.includes('حذف الحساب')) {
+                    const confirm = window.confirm('هل أنت متأكد من رغبتك في حذف الحساب نهائياً؟ هذا الإجراء لا يمكن التراجع عنه.');
+                    if (confirm) {
+                        alert('تم إرسال طلب حذف الحساب. سيتم التواصل معك خلال 24 ساعة.');
+                    }
+                } else {
+                    alert(`سيتم تطوير ميزة "${action}" قريباً`);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+

@@ -3,22 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>الرئيسية - منصة سمح B2B</title>
+    <title>منصة سمح - التجارة صارت أسهل</title>
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
     <header class="main-header">
         <div class="container">
             <div class="logo">
-                <div class="logo-container">
-                    <div class="brand-ar-en">
-                        <span class="brand-ar">سمح</span>
-                        <span class="brand-en">Generous</span>
-                    </div>
+                <div class="logo-icon">
+                    <span class="ar">س</span>
                 </div>
+                <div class="logo-text">سمح</div>
             </div>
+            
             <nav class="main-nav">
                 <ul>
                     <li><a href="index.html" class="active">الرئيسية</a></li>
@@ -33,7 +33,9 @@
                     <li><a href="register.html">التسجيل</a></li>
                 </ul>
             </nav>
-            <div class="header-controls">
+            
+            <div class="header-actions">
+                <button class="lang-switcher">EN</button>
                 <button class="dark-mode-toggle" title="تبديل الوضع الليلي">
                     <i class="fas fa-moon"></i>
                 </button>
@@ -47,106 +49,225 @@
     </header>
 
     <main>
+        <!-- Hero Section -->
         <section class="hero-section">
             <div class="container">
                 <div class="hero-content">
-                    <h1>منصة سمح B2B: بوابتك لتجارة الجملة الذكية</h1>
-                    <p class="smart-microcopy">اكتشف عالمًا جديدًا من الفرص التجارية. تواصل مع الموردين الموثوقين، وادِر طلباتك بكفاءة، ونمِ أعمالك بسهولة.</p>
+                    <h1 class="samah-slogan-main">
+                        التجارة صارت 
+                        <span class="samah-slogan-highlight">أسهل</span>
+                        <span class="samah-slogan-english">SAMAH</span>
+                    </h1>
+                    <p class="hero-description">
+                        اكتشف عالماً جديداً من الفرص التجارية. تواصل مع الموردين المؤهلين، وادر طلباتك بكفاءة، وتم أعمالك بسهولة.
+                    </p>
                     <div class="hero-buttons">
                         <a href="register.html" class="btn btn-primary">ابدأ الآن مجانًا</a>
                         <a href="products.html" class="btn btn-secondary">تصفح المنتجات</a>
                     </div>
+                    
+                    <div class="journey-icons">
+                        <div class="journey-item">
+                            <div class="icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <h4>أمان وموثوقية</h4>
+                        </div>
+                        <div class="journey-item">
+                            <div class="icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h4>تحليلات متقدمة</h4>
+                        </div>
+                        <div class="journey-item">
+                            <div class="icon">
+                                <i class="fas fa-handshake"></i>
+                            </div>
+                            <h4>تواصل فعال</h4>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <section class="features-section container">
-            <h2>لماذا تختار منصة سمح؟</h2>
-            <p class="smart-microcopy">نقدم لك حلولاً متكاملة لتبسيط عملياتك التجارية وزيادة أرباحك.</p>
-            <div class="features-grid">
-                <div class="feature-card">
-                    <i class="fas fa-handshake"></i>
-                    <h3>تواصل فعال</h3>
-                    <p>تواصل مباشر مع الموردين والتجار عبر نظام محادثة آمن وفعال.</p>
+        <!-- Trust Bar -->
+        <section class="trust-bar">
+            <div class="container">
+                <h2>لماذا تختار منصة سمح؟</h2>
+                
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="number">15,750</div>
+                        <div class="label">إجمالي المبيعات</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="number">14,175</div>
+                        <div class="label">صافي الأرباح</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="number">2,500+</div>
+                        <div class="label">مورد نشط</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="number">98%</div>
+                        <div class="label">رضا العملاء</div>
+                    </div>
                 </div>
-                <div class="feature-card">
-                    <i class="fas fa-chart-line"></i>
-                    <h3>تحليلات متقدمة</h3>
-                    <p>احصل على رؤى قيمة حول أداء عملك واتخذ قرارات مستنيرة.</p>
-                </div>
-                <div class="feature-card">
-                    <i class="fas fa-shield-alt"></i>
-                    <h3>أمان وموثوقية</h3>
-                    <p>نضمن لك بيئة تجارية آمنة وموثوقة لجميع معاملاتك.</p>
-                </div>
-                <div class="feature-card">
-                    <i class="fas fa-cogs"></i>
-                    <h3>إدارة شاملة</h3>
-                    <p>أدِر منتجاتك، طلباتك، وفواتيرك من لوحة تحكم واحدة سهلة الاستخدام.</p>
+
+                <div class="testimonials-carousel">
+                    <div class="testimonial-item">
+                        <p>"منصة سمح غيرت طريقة عملي تماماً. أصبح بإمكاني الوصول لموردين موثوقين بسهولة وإدارة طلباتي بكفاءة عالية."</p>
+                        <div class="testimonial-author">- أحمد المورد، مؤسس شركة النجاح التجارية</div>
+                    </div>
                 </div>
             </div>
         </section>
 
+        <!-- Categories Slider -->
+        <section class="categories-slider">
+            <div class="container">
+                <h2>تصفح حسب الفئات</h2>
+                
+                <div class="categories-grid">
+                    <div class="category-card">
+                        <img src="images/men_sportswear.jpg" alt="ملابس رجالية">
+                        <h3>ملابس رجالية</h3>
+                    </div>
+                    <div class="category-card">
+                        <img src="images/women_sportswear.jpg" alt="ملابس نسائية">
+                        <h3>ملابس نسائية</h3>
+                    </div>
+                    <div class="category-card">
+                        <img src="images/boys_sportswear.jpg" alt="ملابس أولاد">
+                        <h3>ملابس أولاد</h3>
+                    </div>
+                    <div class="category-card">
+                        <img src="images/girls_sportswear.jpg" alt="ملابس بنات">
+                        <h3>ملابس بنات</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section class="how-it-works">
+            <div class="container">
+                <h2>كيف تعمل منصة سمح؟</h2>
+                
+                <div class="steps-grid">
+                    <div class="step-item">
+                        <div class="step-number">1</div>
+                        <div class="step-icon">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                        <h3>سجل حسابك</h3>
+                        <p>أنشئ حساباً مجانياً واختر الباقة المناسبة لاحتياجاتك التجارية</p>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">2</div>
+                        <div class="step-icon">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <h3>ابحث عن المنتجات</h3>
+                        <p>تصفح آلاف المنتجات من موردين موثوقين واختر ما يناسب عملك</p>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">3</div>
+                        <div class="step-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <h3>تواصل وتفاوض</h3>
+                        <p>تواصل مباشرة مع الموردين وتفاوض على الأسعار والشروط</p>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">4</div>
+                        <div class="step-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <h3>اطلب واستلم</h3>
+                        <p>اطلب المنتجات بأمان واستلمها في الوقت المحدد</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Subscription Plans Preview -->
         <section class="subscription-preview-section">
             <div class="container">
-                <h2>باقات الاشتراك</h2>
-                <p class="smart-microcopy">اختر الباقة التي تناسب احتياجات عملك</p>
+                <h2>اختر الباقة المناسبة لك</h2>
+                
                 <div class="subscription-preview-grid">
                     <div class="subscription-card card">
                         <h3>الباقة التجريبية</h3>
-                        <div class="price">مجانية <span>12 يوم</span></div>
+                        <div class="price">مجانية <span>لمدة 12 يوم</span></div>
                         <ul>
                             <li><i class="fas fa-check"></i> عرض 20 منتج</li>
-                            <li><i class="fas fa-check"></i> طلبات محدودة</li>
+                            <li><i class="fas fa-check"></i> إستقبال طلبات محدودة</li>
                             <li><i class="fas fa-check"></i> دعم فني محدود</li>
+                            <li><i class="fas fa-times"></i> تقارير متقدمة</li>
+                            <li><i class="fas fa-times"></i> تواصل مباشر مع التجار</li>
                         </ul>
-                        <a href="subscription_plans.html" class="btn btn-secondary">ابدأ التجربة</a>
+                        <a href="subscription_plans.html" class="btn primary">ابدأ مجاناً</a>
                     </div>
+                    
                     <div class="subscription-card card featured">
                         <div class="popular-badge">الأكثر شعبية</div>
                         <h3>الباقة الأساسية</h3>
                         <div class="price">300 ر.س <span>/شهرياً</span></div>
                         <ul>
                             <li><i class="fas fa-check"></i> عرض 100 منتج</li>
-                            <li><i class="fas fa-check"></i> طلبات غير محدودة</li>
+                            <li><i class="fas fa-check"></i> إستقبال طلبات غير محدودة</li>
                             <li><i class="fas fa-check"></i> دعم فني سريع</li>
                             <li><i class="fas fa-check"></i> تقارير مبيعات أساسية</li>
+                            <li><i class="fas fa-times"></i> تواصل مباشر مع التجار</li>
                         </ul>
-                        <a href="subscription_plans.html" class="btn btn-primary">اشترك الآن</a>
+                        <a href="subscription_plans.html" class="btn primary">اشترك الآن</a>
                     </div>
+                    
                     <div class="subscription-card card">
                         <h3>الباقة المحترفة</h3>
                         <div class="price">800 ر.س <span>/شهرياً</span></div>
                         <ul>
                             <li><i class="fas fa-check"></i> منتجات غير محدودة</li>
-                            <li><i class="fas fa-check"></i> طلبات غير محدودة</li>
+                            <li><i class="fas fa-check"></i> إستقبال طلبات غير محدودة</li>
+                            <li><i class="fas fa-check"></i> تواصل مباشر مع التجار</li>
+                            <li><i class="fas fa-check"></i> تقارير وتحليلات متقدمة</li>
                             <li><i class="fas fa-check"></i> دعم فني 24/7</li>
-                            <li><i class="fas fa-check"></i> حساب مدير مخصص</li>
                         </ul>
-                        <a href="subscription_plans.html" class="btn btn-secondary">اشترك الآن</a>
+                        <a href="subscription_plans.html" class="btn primary">اشترك الآن</a>
                     </div>
                 </div>
-                <div class="view-all-plans">
-                    <a href="subscription_plans.html" class="btn btn-outline">عرض جميع الباقات</a>
-                </div>
-            </div>
-        </section>
-
-        <section class="cta-section">
-            <div class="container">
-                <h2>هل أنت مستعد لتنمية أعمالك؟</h2>
-                <p class="smart-microcopy">انضم إلى مجتمع سمح اليوم واستفد من جميع الميزات التي نقدمها.</p>
-                <a href="register.html" class="btn btn-primary">سجل الآن</a>
             </div>
         </section>
     </main>
 
     <footer class="main-footer">
         <div class="container">
-            <p>&copy; 2025 منصة سمح B2B. جميع الحقوق محفوظة.</p>
-            <div class="footer-links">
-                <a href="terms_conditions.html">الشروط والأحكام</a>
-                <a href="support_complaints.html">الدعم والشكاوى</a>
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>منصة سمح</h3>
+                    <p>نحن نقدم لك حلول متكاملة لتبسيط عملياتك التجارية وزيادة أرباحك.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>روابط سريعة</h3>
+                    <ul>
+                        <li><a href="index.html">الرئيسية</a></li>
+                        <li><a href="products.html">المنتجات</a></li>
+                        <li><a href="subscription_plans.html">باقات الاشتراك</a></li>
+                        <li><a href="support_complaints.html">الدعم</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>تواصل معنا</h3>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> info@samah.com</li>
+                        <li><i class="fas fa-phone"></i> +966 11 123 4567</li>
+                        <li><i class="fas fa-map-marker-alt"></i> الرياض، المملكة العربية السعودية</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 منصة سمح. جميع الحقوق محفوظة.</p>
             </div>
         </div>
     </footer>
@@ -154,4 +275,3 @@
     <script src="js/script.js"></script>
 </body>
 </html>
-

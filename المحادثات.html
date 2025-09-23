@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المحادثات - لوحة تحكم المورد</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --samah-green: #01652f;
+            --samah-gold: #c1a35f;
+            --samah-white: #ffffff;
+            --samah-light-gray: #f8f8f8;
+            --samah-dark-gray: #4a4a4a;
+            --samah-bg-dark: #1a1a1a;
+            --samah-card-dark: #2a2a2a;
+            --samah-text-light: #f0f0f0;
+            --samah-error: #e74c3c;
+            --samah-success: #27ae60;
+            --samah-warning: #f39c12;
+            --samah-info: #3498db;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, var(--samah-light-gray) 0%, #e8e8e8 100%);
+            color: var(--samah-dark-gray);
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+
+        body.dark-mode {
+            background: linear-gradient(135deg, var(--samah-bg-dark) 0%, #0f0f0f 100%);
+            color: var(--samah-text-light);
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 20px;
+            background: var(--samah-white);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            display: flex;
+            height: calc(100vh - 40px); /* Adjust height for full view */
+        }
+
+        body.dark-mode .container {
+            background: var(--samah-card-dark);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--samah-light-gray);
+        }
+
+        body.dark-mode .header {
+            border-bottom-color: #444;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            color: var(--samah-green);
+            font-weight: 900;
+        }
+
+        body.dark-mode .header h1 {
+            color: var(--samah-gold);
+        }
+
+        .dark-mode-toggle {
+            background: var(--samah-light-gray);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.1rem;
+            cursor: pointer;
+            color: var(--samah-dark-gray);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        body.dark-mode .dark-mode-toggle {
+            background: var(--samah-bg-dark);
+            color: var(--samah-text-light);
+        }
+
+        .dark-mode-toggle:hover {
+            transform: scale(1.1);
+            color: var(--samah-gold);
+        }
+
+        .chat-sidebar {
+            width: 300px;
+            border-left: 1px solid var(--samah-light-gray);
+            padding: 20px;
+            overflow-y: auto;
+            flex-shrink: 0;
+        }
+
+        body.dark-mode .chat-sidebar {
+            border-left-color: #444;
+        }
+
+        .chat-sidebar h2 {
+            font-size: 1.5rem;
+            color: var(--samah-green);
+            margin-bottom: 20px;
+        }
+
+        body.dark-mode .chat-sidebar h2 {
+            color: var(--samah-gold);
+        }
+
+        .chat-list .chat-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            background: var(--samah-light-gray);
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        body.dark-mode .chat-list .chat-item {
+            background: var(--samah-bg-dark);
+        }
+
+        .chat-list .chat-item:hover,
+        .chat-list .chat-item.active {
+            background: var(--samah-green);
+            color: white;
+        }
+
+        body.dark-mode .chat-list .chat-item:hover,
+        body.dark-mode .chat-list .chat-item.active {
+            background: var(--samah-gold);
+            color: var(--samah-dark-gray);
+        }
+
+        .chat-list .chat-item.active .chat-name,
+        .chat-list .chat-item.active .last-message {
+            color: white;
+        }
+
+        body.dark-mode .chat-list .chat-item.active .chat-name,
+        body.dark-mode .chat-list .chat-item.active .last-message {
+            color: var(--samah-dark-gray);
+        }
+
+        .chat-item .avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-left: 15px;
+        }
+
+        .chat-info {
+            flex-grow: 1;
+        }
+
+        .chat-name {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .last-message {
+            font-size: 0.9rem;
+            color: #777;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        body.dark-mode .last-message {
+            color: #bbb;
+        }
+
+        .chat-main {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+        }
+
+        .chat-header {
+            display: flex;
+            align-items: center;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--samah-light-gray);
+            margin-bottom: 20px;
+        }
+
+        body.dark-mode .chat-header {
+            border-bottom-color: #444;
+        }
+
+        .chat-header .avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-left: 15px;
+        }
+
+        .chat-header h3 {
+            font-size: 1.8rem;
+            color: var(--samah-green);
+        }
+
+        body.dark-mode .chat-header h3 {
+            color: var(--samah-gold);
+        }
+
+        .chat-messages {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding-right: 10px;
+            margin-bottom: 20px;
+        }
+
+        .message-bubble {
+            display: flex;
+            margin-bottom: 15px;
+        }
+
+        .message-bubble.sent {
+            justify-content: flex-end;
+        }
+
+        .message-bubble.received {
+            justify-content: flex-start;
+        }
+
+        .message-content {
+            max-width: 70%;
+            padding: 12px 18px;
+            border-radius: 20px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            position: relative;
+        }
+
+        .message-bubble.sent .message-content {
+            background: var(--samah-green);
+            color: white;
+            border-bottom-left-radius: 5px;
+        }
+
+        .message-bubble.received .message-content {
+            background: var(--samah-light-gray);
+            color: var(--samah-dark-gray);
+            border-bottom-right-radius: 5px;
+        }
+
+        body.dark-mode .message-bubble.received .message-content {
+            background: var(--samah-bg-dark);
+            color: var(--samah-text-light);
+        }
+
+        .message-time {
+            font-size: 0.75rem;
+            color: #999;
+            margin-top: 5px;
+            text-align: left;
+        }
+
+        .message-bubble.sent .message-time {
+            text-align: right;
+        }
+
+        body.dark-mode .message-time {
+            color: #ccc;
+        }
+
+        .chat-input-area {
+            display: flex;
+            align-items: center;
+            border-top: 1px solid var(--samah-light-gray);
+            padding-top: 20px;
+        }
+
+        body.dark-mode .chat-input-area {
+            border-top-color: #444;
+        }
+
+        .chat-input-area textarea {
+            flex-grow: 1;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            font-family: inherit;
+            font-size: 1rem;
+            resize: none;
+            overflow: hidden;
+            min-height: 45px;
+            max-height: 150px; /* Limit height for long messages */
+            margin-left: 10px;
+        }
+
+        body.dark-mode .chat-input-area textarea {
+            background: var(--samah-bg-dark);
+            border-color: #555;
+            color: var(--samah-text-light);
+        }
+
+        .chat-input-area button {
+            background: var(--samah-green);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .chat-input-area button:hover {
+            background: #024a23;
+        }
+
+        .forbidden-word-alert {
+            background-color: var(--samah-error);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-size: 0.9rem;
+            display: none; /* Hidden by default */
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .container {
+                flex-direction: column;
+                height: auto;
+            }
+            .chat-sidebar {
+                width: 100%;
+                border-left: none;
+                border-bottom: 1px solid var(--samah-light-gray);
+                margin-bottom: 20px;
+            }
+            .chat-main {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            .container {
+                padding: 10px;
+            }
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            .chat-sidebar h2 {
+                font-size: 1.3rem;
+            }
+            .chat-item .avatar {
+                width: 40px;
+                height: 40px;
+                margin-left: 10px;
+            }
+            .chat-name {
+                font-size: 1rem;
+            }
+            .last-message {
+                font-size: 0.8rem;
+            }
+            .chat-header .avatar {
+                width: 50px;
+                height: 50px;
+            }
+            .chat-header h3 {
+                font-size: 1.5rem;
+            }
+            .message-content {
+                padding: 10px 15px;
+                font-size: 0.9rem;
+            }
+            .chat-input-area textarea {
+                padding: 10px 12px;
+                font-size: 0.9rem;
+                min-height: 40px;
+                max-height: 120px;
+            }
+            .chat-input-area button {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .chat-sidebar {
+                padding: 10px;
+            }
+            .chat-main {
+                padding: 10px;
+            }
+            .message-content {
+                max-width: 85%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="chat-sidebar">
+            <h2>المحادثات</h2>
+            
+            <!-- Smart Microcopy Section for Chat -->
+            <div style="background: linear-gradient(135deg, #e8f5e8 0%, #f0f8f0 100%); padding: 15px; border-radius: 8px; margin-bottom: 20px; border-right: 3px solid var(--samah-green);">
+                <div style="display: flex; align-items: center; margin-bottom: 10px;">
+                    <i class="fas fa-shield-check" style="color: var(--samah-green); font-size: 1.2rem; margin-left: 8px;"></i>
+                    <h4 style="color: var(--samah-green); margin: 0; font-size: 1rem;">محادثات آمنة</h4>
+                </div>
+                <p style="color: var(--samah-dark-gray); margin: 0; line-height: 1.5; font-size: 0.85rem;">
+                    <strong>تجنب مشاركة المعلومات الشخصية</strong> مثل أرقام الهواتف أو الحسابات البنكية. النظام يراقب الكلمات المحظورة تلقائياً.
+                </p>
+            </div>
+            
+            <div class="chat-list">
+                <div class="chat-item active" data-chat-id="merchant1">
+                    <img src="https://via.placeholder.com/50" alt="Avatar" class="avatar">
+                    <div class="chat-info">
+                        <div class="chat-name">متجر الأناقة</div>
+                        <div class="last-message">مرحباً، هل المنتج متوفر؟</div>
+                    </div>
+                </div>
+                <div class="chat-item" data-chat-id="merchant2">
+                    <img src="https://via.placeholder.com/50" alt="Avatar" class="avatar">
+                    <div class="chat-info">
+                        <div class="chat-name">بوتيك الجمال</div>
+                        <div class="last-message">متى سيتم شحن الطلب؟</div>
+                    </div>
+                </div>
+                <div class="chat-item" data-chat-id="merchant3">
+                    <img src="https://via.placeholder.com/50" alt="Avatar" class="avatar">
+                    <div class="chat-info">
+                        <div class="chat-name">مؤسسة الرجل الأنيق</div>
+                        <div class="last-message">شكراً لكم على الخدمة الرائعة!</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="chat-main">
+            <div class="chat-header">
+                <img src="https://via.placeholder.com/60" alt="Avatar" class="avatar">
+                <h3>متجر الأناقة</h3>
+            </div>
+
+            <div class="chat-messages" id="chatMessages">
+                <div class="message-bubble received">
+                    <div class="message-content">
+                        مرحباً، هل المنتج متوفر حالياً؟
+                        <div class="message-time">10:00 ص</div>
+                    </div>
+                </div>
+                <div class="message-bubble sent">
+                    <div class="message-content">
+                        أهلاً بك! نعم، المنتج متوفر بكميات كافية.
+                        <div class="message-time">10:05 ص</div>
+                    </div>
+                </div>
+                <div class="message-bubble received">
+                    <div class="message-content">
+                        رائع! هل يمكنني الحصول على خصم خاص للكميات الكبيرة؟
+                        <div class="message-time">10:10 ص</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-input-area">
+                <textarea id="messageInput" placeholder="اكتب رسالتك هنا..."></textarea>
+                <button id="sendMessageBtn"><i class="fas fa-paper-plane"></i></button>
+            </div>
+            <div class="forbidden-word-alert" id="forbiddenWordAlert">
+                تنبيه: تم اكتشاف كلمة محظورة. يرجى تجنب مشاركة معلومات شخصية مثل أرقام الهواتف أو الحسابات البنكية.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Dark Mode Toggle
+        const darkModeToggle = document.getElementById("darkModeToggle");
+        const body = document.body;
+
+        darkModeToggle.addEventListener("click", function() {
+            body.classList.toggle("dark-mode");
+            const isDarkMode = body.classList.contains("dark-mode");
+            
+            if (isDarkMode) {
+                localStorage.setItem("darkMode", "enabled");
+                darkModeToggle.querySelector("i").classList.replace("fa-moon", "fa-sun");
+            } else {
+                localStorage.setItem("darkMode", "disabled");
+                darkModeToggle.querySelector("i").classList.replace("fa-sun", "fa-moon");
+            }
+        });
+
+        // Check for saved dark mode preference
+        if (localStorage.getItem("darkMode") === "enabled") {
+            body.classList.add("dark-mode");
+            darkModeToggle.querySelector("i").classList.replace("fa-moon", "fa-sun");
+        }
+
+        // Chat functionality
+        const messageInput = document.getElementById('messageInput');
+        const sendMessageBtn = document.getElementById('sendMessageBtn');
+        const chatMessages = document.getElementById('chatMessages');
+        const forbiddenWordAlert = document.getElementById('forbiddenWordAlert');
+
+        const forbiddenWords = ['رقم هاتف', 'حساب بنكي', 'عنوان', 'واتساب', 'تحويل بنكي']; // Example forbidden words
+
+        sendMessageBtn.addEventListener('click', sendMessage);
+        messageInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage();
+            }
+        });
+
+        function sendMessage() {
+            const messageText = messageInput.value.trim();
+            if (messageText === '') return;
+
+            let containsForbiddenWord = false;
+            for (const word of forbiddenWords) {
+                if (messageText.toLowerCase().includes(word.toLowerCase())) {
+                    containsForbiddenWord = true;
+                    break;
+                }
+            }
+
+            if (containsForbiddenWord) {
+                forbiddenWordAlert.style.display = 'block';
+                setTimeout(() => {
+                    forbiddenWordAlert.style.display = 'none';
+                }, 5000); // Hide after 5 seconds
+                return;
+            }
+
+            forbiddenWordAlert.style.display = 'none'; // Hide if previously shown
+
+            const messageBubble = document.createElement('div');
+            messageBubble.classList.add('message-bubble', 'sent');
+            messageBubble.innerHTML = `
+                <div class="message-content">
+                    ${messageText}
+                    <div class="message-time">${new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })}</div>
+                </div>
+            `;
+            chatMessages.appendChild(messageBubble);
+            messageInput.value = '';
+            chatMessages.scrollTop = chatMessages.scrollHeight; // Scroll to bottom
+        }
+
+        // Auto-resize textarea
+        messageInput.addEventListener('input', function() {
+            this.style.height = 'auto';
+            this.style.height = (this.scrollHeight) + 'px';
+        });
+
+        // Simulate receiving a message after sending
+        // This is for demonstration purposes only
+        // setInterval(() => {
+        //     const receivedMessageBubble = document.createElement('div');
+        //     receivedMessageBubble.classList.add('message-bubble', 'received');
+        //     receivedMessageBubble.innerHTML = `
+        //         <div class="message-content">
+        //             رسالة تجريبية من التاجر.
+        //             <div class="message-time">${new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })}</div>
+        //         </div>
+        //     `;
+        //     chatMessages.appendChild(receivedMessageBubble);
+        //     chatMessages.scrollTop = chatMessages.scrollHeight;
+        // }, 10000);
+
+    </script>
+</body>
+</html>
+

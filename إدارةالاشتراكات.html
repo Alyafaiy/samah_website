@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة الاشتراكات - لوحة تحكم سمح</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --samah-green: #01652f;
+            --samah-gold: #c1a35f;
+            --samah-white: #ffffff;
+            --samah-light-gray: #f8f8f8;
+            --samah-dark-gray: #4a4a4a;
+            --samah-bg-dark: #1a1a1a;
+            --samah-card-dark: #2a2a2a;
+            --samah-text-light: #f0f0f0;
+            --samah-error: #e74c3c;
+            --samah-success: #27ae60;
+            --samah-warning: #f39c12;
+            --samah-info: #3498db;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, var(--samah-light-gray) 0%, #e8e8e8 100%);
+            color: var(--samah-dark-gray);
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+
+        body.dark-mode {
+            background: linear-gradient(135deg, var(--samah-bg-dark) 0%, #0f0f0f 100%);
+            color: var(--samah-text-light);
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 20px;
+            background: var(--samah-white);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        body.dark-mode .container {
+            background: var(--samah-card-dark);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--samah-light-gray);
+        }
+
+        body.dark-mode .header {
+            border-bottom-color: #444;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            color: var(--samah-green);
+            font-weight: 900;
+        }
+
+        body.dark-mode .header h1 {
+            color: var(--samah-gold);
+        }
+
+        .dark-mode-toggle {
+            background: var(--samah-light-gray);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.1rem;
+            cursor: pointer;
+            color: var(--samah-dark-gray);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        body.dark-mode .dark-mode-toggle {
+            background: var(--samah-bg-dark);
+            color: var(--samah-text-light);
+        }
+
+        .dark-mode-toggle:hover {
+            transform: scale(1.1);
+            color: var(--samah-gold);
+        }
+
+        .filters-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding: 15px;
+            background: var(--samah-light-gray);
+            border-radius: 12px;
+        }
+
+        body.dark-mode .filters-section {
+            background: var(--samah-bg-dark);
+        }
+
+        .filter-group {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .filter-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--samah-dark-gray);
+        }
+
+        body.dark-mode .filter-group label {
+            color: var(--samah-text-light);
+        }
+
+        .filter-group select,
+        .filter-group input[type="text"],
+        .filter-group input[type="date"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: var(--samah-white);
+            color: var(--samah-dark-gray);
+            font-size: 0.9rem;
+            transition: border-color 0.3s ease;
+        }
+
+        body.dark-mode .filter-group select,
+        body.dark-mode .filter-group input[type="text"],
+        body.dark-mode .filter-group input[type="date"] {
+            background: var(--samah-card-dark);
+            border-color: #555;
+            color: var(--samah-text-light);
+        }
+
+        .filter-group select:focus,
+        .filter-group input[type="text"]:focus,
+        .filter-group input[type="date"]:focus {
+            outline: none;
+            border-color: var(--samah-green);
+        }
+
+        body.dark-mode .filter-group select:focus,
+        body.dark-mode .filter-group input[type="text"]:focus,
+        body.dark-mode .filter-group input[type="date"]:focus {
+            border-color: var(--samah-gold);
+        }
+
+        .btn-apply-filters {
+            padding: 10px 20px;
+            background: var(--samah-green);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            align-self: flex-end;
+        }
+
+        .btn-apply-filters:hover {
+            background: #024a23;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 15px;
+            text-align: right;
+            border-bottom: 1px solid var(--samah-light-gray);
+        }
+
+        body.dark-mode .data-table th,
+        body.dark-mode .data-table td {
+            border-bottom-color: #444;
+        }
+
+        .data-table th {
+            background: var(--samah-green);
+            color: white;
+            font-weight: 700;
+            font-size: 0.95rem;
+            white-space: nowrap;
+        }
+
+        body.dark-mode .data-table th {
+            background: var(--samah-gold);
+            color: var(--samah-green);
+        }
+
+        .data-table td {
+            background: var(--samah-white);
+            color: var(--samah-dark-gray);
+            font-size: 0.9rem;
+        }
+
+        body.dark-mode .data-table td {
+            background: var(--samah-card-dark);
+            color: var(--samah-text-light);
+        }
+
+        .data-table tr:hover td {
+            background: var(--samah-light-gray);
+        }
+
+        body.dark-mode .data-table tr:hover td {
+            background: #3a3a3a;
+        }
+
+        .status-badge {
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-align: center;
+            display: inline-block;
+        }
+
+        .status-badge.active {
+            background: var(--samah-success);
+            color: white;
+        }
+
+        .status-badge.expired {
+            background: var(--samah-error);
+            color: white;
+        }
+
+        .status-badge.expiring {
+            background: var(--samah-warning);
+            color: var(--samah-dark-gray);
+        }
+
+        .action-buttons .btn {
+            padding: 8px 12px;
+            font-size: 0.85rem;
+            margin-left: 5px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .action-buttons .btn-view {
+            background: var(--samah-info);
+            color: white;
+            border: none;
+        }
+
+        .action-buttons .btn-view:hover {
+            background: #2980b9;
+        }
+
+        .action-buttons .btn-renew {
+            background: var(--samah-green);
+            color: white;
+            border: none;
+        }
+
+        .action-buttons .btn-renew:hover {
+            background: #024a23;
+        }
+
+        .action-buttons .btn-cancel {
+            background: var(--samah-error);
+            color: white;
+            border: none;
+        }
+
+        .action-buttons .btn-cancel:hover {
+            background: #c0392b;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .pagination button {
+            padding: 8px 15px;
+            border: 1px solid var(--samah-green);
+            background: var(--samah-white);
+            color: var(--samah-green);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        body.dark-mode .pagination button {
+            background: var(--samah-card-dark);
+            border-color: var(--samah-gold);
+            color: var(--samah-gold);
+        }
+
+        .pagination button:hover:not(:disabled) {
+            background: var(--samah-green);
+            color: white;
+        }
+
+        body.dark-mode .pagination button:hover:not(:disabled) {
+            background: var(--samah-gold);
+            color: var(--samah-green);
+        }
+
+        .pagination button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .pagination span {
+            font-weight: 600;
+            color: var(--samah-dark-gray);
+        }
+
+        body.dark-mode .pagination span {
+            color: var(--samah-text-light);
+        }
+
+        /* Alerts Section */
+        .alerts-section {
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid var(--samah-light-gray);
+        }
+
+        body.dark-mode .alerts-section {
+            border-top-color: #444;
+        }
+
+        .alerts-section h2 {
+            font-size: 1.8rem;
+            color: var(--samah-green);
+            margin-bottom: 20px;
+        }
+
+        body.dark-mode .alerts-section h2 {
+            color: var(--samah-gold);
+        }
+
+        .alert-card {
+            background: var(--samah-white);
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        body.dark-mode .alert-card {
+            background: var(--samah-bg-dark);
+        }
+
+        .alert-card.warning {
+            border-right: 5px solid var(--samah-warning);
+        }
+
+        .alert-card.error {
+            border-right: 5px solid var(--samah-error);
+        }
+
+        .alert-card i {
+            font-size: 1.5rem;
+            color: var(--samah-warning);
+        }
+
+        .alert-card.error i {
+            color: var(--samah-error);
+        }
+
+        .alert-card .alert-content {
+            flex-grow: 1;
+        }
+
+        .alert-card .alert-title {
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: var(--samah-dark-gray);
+        }
+
+        body.dark-mode .alert-card .alert-title {
+            color: var(--samah-text-light);
+        }
+
+        .alert-card .alert-message {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        body.dark-mode .alert-card .alert-message {
+            color: #aaa;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .container {
+                padding: 15px;
+            }
+            .data-table th,
+            .data-table td {
+                padding: 12px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .header h1 {
+                margin-bottom: 15px;
+            }
+            .filters-section {
+                flex-direction: column;
+            }
+            .filter-group {
+                min-width: unset;
+                width: 100%;
+            }
+            .data-table th,
+            .data-table td {
+                font-size: 0.8rem;
+                padding: 10px;
+            }
+            .action-buttons .btn {
+                font-size: 0.75rem;
+                padding: 6px 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+            .container {
+                padding: 10px;
+            }
+            .header h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>إدارة الاشتراكات</h1>
+            <button class="dark-mode-toggle" id="darkModeToggle" aria-label="تبديل الوضع الليلي">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+
+        <div class="filters-section">
+            <div class="filter-group">
+                <label for="supplier-name">اسم المورد:</label>
+                <input type="text" id="supplier-name" placeholder="ابحث بالاسم">
+            </div>
+            <div class="filter-group">
+                <label for="subscription-status">الحالة:</label>
+                <select id="subscription-status">
+                    <option value="all">الكل</option>
+                    <option value="active">نشط</option>
+                    <option value="expiring">قارب على الانتهاء</option>
+                    <option value="expired">منتهي</option>
+                    <option value="canceled">ملغى</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="subscription-package">الباقة:</label>
+                <select id="subscription-package">
+                    <option value="all">الكل</option>
+                    <option value="trial">تجريبية</option>
+                    <option value="basic">أساسية</option>
+                    <option value="advanced">متقدمة</option>
+                    <option value="professional">احترافية</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="end-date">تاريخ الانتهاء قبل:</label>
+                <input type="date" id="end-date">
+            </div>
+            <button class="btn-apply-filters">تطبيق الفلاتر</button>
+        </div>
+
+        <div class="table-responsive">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>اسم المورد</th>
+                        <th>الباقة</th>
+                        <th>تاريخ البدء</th>
+                        <th>تاريخ الانتهاء</th>
+                        <th>الحالة</th>
+                        <th>الدفع</th>
+                        <th>الإجراءات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>S001</td>
+                        <td>مصنع الأناقة للملابس</td>
+                        <td>احترافية</td>
+                        <td>2024-01-01</td>
+                        <td>2025-01-01</td>
+                        <td><span class="status-badge active">نشط</span></td>
+                        <td>مدفوع</td>
+                        <td class="action-buttons">
+                            <button class="btn btn-view">عرض</button>
+                            <button class="btn btn-renew">تجديد يدوي</button>
+                            <button class="btn btn-cancel">إلغاء</button>
+                            <button class="btn btn-auto-renew" data-status="disabled">تجديد آلي (معطل)</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>S002</td>
+                        <td>دار الأزياء الراقية</td>
+                        <td>متقدمة</td>
+                        <td>2024-03-15</td>
+                        <td>2025-03-15</td>
+                        <td><span class="status-badge active">نشط</span></td>
+                        <td>مدفوع</td>
+                        <td class="action-buttons">
+                            <button class="btn btn-view">عرض</button>
+                            <button class="btn btn-renew">تجديد يدوي</button>
+                            <button class="btn btn-cancel">إلغاء</button>
+                            <button class="btn btn-auto-renew" data-status="enabled">تجديد آلي (مفعل)</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>S003</td>
+                        <td>مؤسسة الدفء للملابس الشتوية</td>
+                        <td>أساسية</td>
+                        <td>2023-11-01</td>
+                        <td>2024-11-01</td>
+                        <td><span class="status-badge expiring">قارب على الانتهاء</span></td>
+                        <td>مدفوع</td>
+                        <td class="action-buttons">
+                            <button class="btn btn-view">عرض</button>
+                            <button class="btn btn-renew">تجديد يدوي</button>
+                            <button class="btn btn-cancel">إلغاء</button>
+                            <button class="btn btn-auto-renew" data-status="disabled">تجديد آلي (معطل)</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>S004</td>
+                        <td>عالم الطفولة للملابس</td>
+                        <td>تجريبية</td>
+                        <td>2024-08-20</td>
+                        <td>2024-09-01</td>
+                        <td><span class="status-badge expired">منتهي</span></td>
+                        <td>مجاني</td>
+                        <td class="action-buttons">
+                            <button class="btn btn-view">عرض</button>
+                            <button class="btn btn-renew">تجديد يدوي</button>
+                            <button class="btn btn-cancel">إلغاء</button>
+                            <button class="btn btn-auto-renew" data-status="disabled">تجديد آلي (معطل)</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="pagination">
+            <button disabled>&laquo; السابق</button>
+            <span>الصفحة 1 من 2</span>
+            <button>التالي &raquo;</button>
+        </div>
+
+        <div class="alerts-section">
+            <h2>تنبيهات الاشتراكات</h2>
+            <div class="alert-card warning">
+                <i class="fas fa-exclamation-triangle"></i>
+                <div class="alert-content">
+                    <div class="alert-title">اشتراك على وشك الانتهاء</div>
+                    <div class="alert-message">اشتراك المورد مصنع الأناقة للملابس سينتهي في 2024-12-31. يرجى التجديد.</div>
+                </div>
+            </div>
+            <div class="alert-card error">
+                <i class="fas fa-times-circle"></i>
+                <div class="alert-content">
+                    <div class="alert-title">اشتراك منتهي</div>
+                    <div class="alert-message">اشتراك المورد عالم الطفولة للملابس انتهى في 2024-09-01. يرجى التواصل معه.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Dark Mode Toggle
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const body = document.body;
+
+        darkModeToggle.addEventListener('click', function() {
+            body.classList.toggle('dark-mode');
+            const isDarkMode = body.classList.contains('dark-mode');
+            
+            if (isDarkMode) {
+                localStorage.setItem('darkMode', 'enabled');
+                darkModeToggle.querySelector('i').classList.replace('fa-moon', 'fa-sun');
+            } else {
+                localStorage.setItem('darkMode', 'disabled');
+                darkModeToggle.querySelector('i').classList.replace('fa-sun', 'fa-moon');
+            }
+        });
+
+        // Check for saved dark mode preference
+        if (localStorage.getItem('darkMode') === 'enabled') {
+            body.classList.add('dark-mode');
+            darkModeToggle.querySelector('i').classList.replace('fa-moon', 'fa-sun');
+        }
+
+        // Action buttons (for demonstration)
+        document.querySelectorAll('.btn-view').forEach(button => {
+            button.addEventListener('click', function() {
+                alert('عرض تفاصيل الاشتراك!');
+            });
+        });
+
+        document.querySelectorAll('.btn-renew').forEach(button => {
+            button.addEventListener('click', function() {
+                alert('تجديد الاشتراك يدوياً!');
+            });
+        });
+
+        document.querySelectorAll('.btn-cancel').forEach(button => {
+            button.addEventListener('click', function() {
+                alert('إلغاء الاشتراك!');
+            });
+        });
+
+        document.querySelectorAll('.btn-auto-renew').forEach(button => {
+            button.addEventListener('click', function() {
+                const currentStatus = this.dataset.status;
+                if (currentStatus === 'enabled') {
+                    this.dataset.status = 'disabled';
+                    this.textContent = 'تجديد آلي (معطل)';
+                    alert('تم تعطيل التجديد الآلي!');
+                } else {
+                    this.dataset.status = 'enabled';
+                    this.textContent = 'تجديد آلي (مفعل)';
+                    alert('تم تفعيل التجديد الآلي!');
+                }
+            });
+        });
+
+        document.querySelectorAll('.btn-apply-filters').forEach(button => {
+            button.addEventListener('click', function() {
+                alert('تطبيق الفلاتر!');
+            });
+        });
+
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة الشكاوى والمخالفات - لوحة تحكم سمح</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --samah-green: #01652f;
+            --samah-gold: #c1a35f;
+            --samah-white: #ffffff;
+            --samah-light-gray: #f8f8f8;
+            --samah-dark-gray: #4a4a4a;
+            --samah-bg-dark: #1a1a1a;
+            --samah-card-dark: #2a2a2a;
+            --samah-text-light: #f0f0f0;
+            --samah-error: #e74c3c;
+            --samah-success: #27ae60;
+            --samah-warning: #f39c12;
+            --samah-info: #3498db;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, var(--samah-light-gray) 0%, #e8e8e8 100%);
+            color: var(--samah-dark-gray);
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+
+        body.dark-mode {
+            background: linear-gradient(135deg, var(--samah-bg-dark) 0%, #0f0f0f 100%);
+            color: var(--samah-text-light);
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 20px;
+            background: var(--samah-white);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        body.dark-mode .container {
+            background: var(--samah-card-dark);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--samah-light-gray);
+        }
+
+        body.dark-mode .header {
+            border-bottom-color: #444;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            color: var(--samah-green);
+            font-weight: 900;
+        }
+
+        body.dark-mode .header h1 {
+            color: var(--samah-gold);
+        }
+
+        .dark-mode-toggle {
+            background: var(--samah-light-gray);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.1rem;
+            cursor: pointer;
+            color: var(--samah-dark-gray);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        body.dark-mode .dark-mode-toggle {
+            background: var(--samah-bg-dark);
+            color: var(--samah-text-light);
+        }
+
+        .dark-mode-toggle:hover {
+            transform: scale(1.1);
+            color: var(--samah-gold);
+        }
+
+        .tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--samah-light-gray);
+        }
+
+        body.dark-mode .tabs {
+            border-bottom-color: #444;
+        }
+
+        .tab-btn {
+            padding: 12px 20px;
+            border: none;
+            background: transparent;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--samah-dark-gray);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-bottom: 2px solid transparent;
+        }
+
+        body.dark-mode .tab-btn {
+            color: var(--samah-text-light);
+        }
+
+        .tab-btn:hover {
+            color: var(--samah-green);
+        }
+
+        .tab-btn.active {
+            color: var(--samah-green);
+            border-bottom-color: var(--samah-green);
+        }
+
+        body.dark-mode .tab-btn.active {
+            color: var(--samah-gold);
+            border-bottom-color: var(--samah-gold);
+        }
+
+        .filters-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding: 15px;
+            background: var(--samah-light-gray);
+            border-radius: 12px;
+        }
+
+        body.dark-mode .filters-section {
+            background: var(--samah-bg-dark);
+        }
+
+        .filter-group {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .filter-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--samah-dark-gray);
+        }
+
+        body.dark-mode .filter-group label {
+            color: var(--samah-text-light);
+        }
+
+        .filter-group select,
+        .filter-group input[type="text"],
+        .filter-group input[type="date"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: var(--samah-white);
+            color: var(--samah-dark-gray);
+            font-size: 0.9rem;
+            transition: border-color 0.3s ease;
+        }
+
+        body.dark-mode .filter-group select,
+        body.dark-mode .filter-group input[type="text"],
+        body.dark-mode .filter-group input[type="date"] {
+            background: var(--samah-card-dark);
+            border-color: #555;
+            color: var(--samah-text-light);
+        }
+
+        .filter-group select:focus,
+        .filter-group input[type="text"]:focus,
+        .filter-group input[type="date"]:focus {
+            outline: none;
+            border-color: var(--samah-green);
+        }
+
+        body.dark-mode .filter-group select:focus,
+        body.dark-mode .filter-group input[type="text"]:focus,
+        body.dark-mode .filter-group input[type="date"]:focus {
+            border-color: var(--samah-gold);
+        }
+
+        .btn-apply-filters {
+            padding: 10px 20px;
+            background: var(--samah-green);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            align-self: flex-end;
+        }
+
+        .btn-apply-filters:hover {
+            background: #024a23;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 15px;
+            text-align: right;
+            border-bottom: 1px solid var(--samah-light-gray);
+        }
+
+        body.dark-mode .data-table th,
+        body.dark-mode .data-table td {
+            border-bottom-color: #444;
+        }
+
+        .data-table th {
+            background: var(--samah-green);
+            color: white;
+            font-weight: 700;
+            font-size: 0.95rem;
+            white-space: nowrap;
+        }
+
+        body.dark-mode .data-table th {
+            background: var(--samah-gold);
+            color: var(--samah-green);
+        }
+
+        .data-table td {
+            background: var(--samah-white);
+            color: var(--samah-dark-gray);
+            font-size: 0.9rem;
+        }
+
+        body.dark-mode .data-table td {
+            background: var(--samah-card-dark);
+            color: var(--samah-text-light);
+        }
+
+        .data-table tr:hover td {
+            background: var(--samah-light-gray);
+        }
+
+        body.dark-mode .data-table tr:hover td {
+            background: #3a3a3a;
+        }
+
+        .status-badge {
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-align: center;
+            display: inline-block;
+        }
+
+        .status-badge.new {
+            background: var(--samah-info);
+            color: white;
+        }
+
+        .status-badge.in-progress {
+            background: var(--samah-warning);
+            color: var(--samah-dark-gray);
+        }
+
+        .status-badge.resolved {
+            background: var(--samah-success);
+            color: white;
+        }
+
+        .status-badge.closed {
+            background: var(--samah-dark-gray);
+            color: white;
+        }
+
+        .priority-badge {
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-align: center;
+            display: inline-block;
+        }
+
+        .priority-badge.high {
+            background: var(--samah-error);
+            color: white;
+        }
+
+        .priority-badge.medium {
+            background: var(--samah-warning);
+            color: var(--samah-dark-gray);
+        }
+
+        .priority-badge.low {
+            background: var(--samah-success);
+            color: white;
+        }
+
+        .action-buttons .btn {
+            padding: 8px 12px;
+            font-size: 0.85rem;
+            margin-left: 5px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .action-buttons .btn-view {
+            background: var(--samah-info);
+            color: white;
+            border: none;
+        }
+
+        .action-buttons .btn-view:hover {
+            background: #2980b9;
+        }
+
+        .action-buttons .btn-respond {
+            background: var(--samah-green);
+            color: white;
+            border: none;
+        }
+
+        .action-buttons .btn-respond:hover {
+            background: #024a23;
+        }
+
+        .action-buttons .btn-close {
+            background: var(--samah-dark-gray);
+            color: white;
+            border: none;
+        }
+
+        .action-buttons .btn-close:hover {
+            background: #333;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .pagination button {
+            padding: 8px 15px;
+            border: 1px solid var(--samah-green);
+            background: var(--samah-white);
+            color: var(--samah-green);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        body.dark-mode .pagination button {
+            background: var(--samah-card-dark);
+            border-color: var(--samah-gold);
+            color: var(--samah-gold);
+        }
+
+        .pagination button:hover:not(:disabled) {
+            background: var(--samah-green);
+            color: white;
+        }
+
+        body.dark-mode .pagination button:hover:not(:disabled) {
+            background: var(--samah-gold);
+            color: var(--samah-green);
+        }
+
+        .pagination button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .pagination span {
+            font-weight: 600;
+            color: var(--samah-dark-gray);
+        }
+
+        body.dark-mode .pagination span {
+            color: var(--samah-text-light);
+        }
+
+        /* Case Details Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-content {
+            background-color: var(--samah-white);
+            margin: 5% auto;
+            padding: 20px;
+            border-radius: 12px;
+            width: 80%;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        body.dark-mode .modal-content {
+            background-color: var(--samah-card-dark);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--samah-light-gray);
+        }
+
+        body.dark-mode .modal-header {
+            border-bottom-color: #444;
+        }
+
+        .modal-header h2 {
+            color: var(--samah-green);
+            font-size: 1.5rem;
+        }
+
+        body.dark-mode .modal-header h2 {
+            color: var(--samah-gold);
+        }
+
+        .close {
+            color: var(--samah-dark-gray);
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        body.dark-mode .close {
+            color: var(--samah-text-light);
+        }
+
+        .close:hover {
+            color: var(--samah-error);
+        }
+
+        .case-details {
+            margin-bottom: 20px;
+        }
+
+        .case-details h3 {
+            color: var(--samah-green);
+            margin-bottom: 10px;
+        }
+
+        body.dark-mode .case-details h3 {
+            color: var(--samah-gold);
+        }
+
+        .case-details p {
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+
+        .response-form {
+            margin-top: 20px;
+        }
+
+        .response-form textarea {
+            width: 100%;
+            min-height: 120px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: var(--samah-white);
+            color: var(--samah-dark-gray);
+            font-family: inherit;
+            font-size: 0.9rem;
+            resize: vertical;
+        }
+
+        body.dark-mode .response-form textarea {
+            background: var(--samah-bg-dark);
+            border-color: #555;
+            color: var(--samah-text-light);
+        }
+
+        .response-form textarea:focus {
+            outline: none;
+            border-color: var(--samah-green);
+        }
+
+        body.dark-mode .response-form textarea:focus {
+            border-color: var(--samah-gold);
+        }
+
+        .response-form .form-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .response-form .btn-submit {
+            background: var(--samah-green);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .response-form .btn-submit:hover {
+            background: #024a23;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .container {
+                padding: 15px;
+            }
+            .data-table th,
+            .data-table td {
+                padding: 12px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .header h1 {
+                margin-bottom: 15px;
+            }
+            .filters-section {
+                flex-direction: column;
+            }
+            .filter-group {
+                min-width: unset;
+                width: 100%;
+            }
+            .data-table th,
+            .data-table td {
+                font-size: 0.8rem;
+                padding: 10px;
+            }
+            .action-buttons .btn {
+                font-size: 0.75rem;
+                padding: 6px 10px;
+            }
+            .modal-content {
+                width: 95%;
+                margin: 10% auto;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+            .container {
+                padding: 10px;
+            }
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            .tab-btn {
+                padding: 10px 15px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>إدارة الشكاوى والمخالفات</h1>
+            <button class="dark-mode-toggle" id="darkModeToggle" aria-label="تبديل الوضع الليلي">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="complaints">الشكاوى</button>
+            <button class="tab-btn" data-tab="violations">المخالفات</button>
+        </div>
+
+        <div id="complaints" class="tab-content active">
+            <div class="filters-section">
+                <div class="filter-group">
+                    <label for="complaint-id">رقم الشكوى:</label>
+                    <input type="text" id="complaint-id" placeholder="ابحث برقم الشكوى">
+                </div>
+                <div class="filter-group">
+                    <label for="complaint-status">الحالة:</label>
+                    <select id="complaint-status">
+                        <option value="all">الكل</option>
+                        <option value="new">جديد</option>
+                        <option value="in-progress">قيد المراجعة</option>
+                        <option value="resolved">تم الحل</option>
+                        <option value="closed">مغلق</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="complaint-priority">الأولوية:</label>
+                    <select id="complaint-priority">
+                        <option value="all">الكل</option>
+                        <option value="high">عالية</option>
+                        <option value="medium">متوسطة</option>
+                        <option value="low">منخفضة</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="complaint-date">تاريخ الشكوى:</label>
+                    <input type="date" id="complaint-date">
+                </div>
+                <button class="btn-apply-filters">تطبيق الفلاتر</button>
+            </div>
+
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>رقم الشكوى</th>
+                            <th>المشتكي</th>
+                            <th>المشتكى عليه</th>
+                            <th>نوع الشكوى</th>
+                            <th>الأولوية</th>
+                            <th>الحالة</th>
+                            <th>تاريخ الإنشاء</th>
+                            <th>الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>C001</td>
+                            <td>متجر الأقمشة الحديث</td>
+                            <td>مصنع الأناقة للملابس</td>
+                            <td>تأخير في التسليم</td>
+                            <td><span class="priority-badge high">عالية</span></td>
+                            <td><span class="status-badge new">جديد</span></td>
+                            <td>2024-10-15</td>
+                            <td class="action-buttons">
+                                <button class="btn btn-view" onclick="openCaseModal('C001')">عرض</button>
+                                <button class="btn btn-respond">رد</button>
+                                <button class="btn btn-close">إغلاق</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>C002</td>
+                            <td>بوتيك الموضة</td>
+                            <td>دار الأزياء الراقية</td>
+                            <td>جودة المنتج</td>
+                            <td><span class="priority-badge medium">متوسطة</span></td>
+                            <td><span class="status-badge in-progress">قيد المراجعة</span></td>
+                            <td>2024-10-12</td>
+                            <td class="action-buttons">
+                                <button class="btn btn-view" onclick="openCaseModal('C002')">عرض</button>
+                                <button class="btn btn-respond">رد</button>
+                                <button class="btn btn-close">إغلاق</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>C003</td>
+                            <td>تاجر الجملة للملابس</td>
+                            <td>مؤسسة الدفء للملابس الشتوية</td>
+                            <td>عدم مطابقة المواصفات</td>
+                            <td><span class="priority-badge low">منخفضة</span></td>
+                            <td><span class="status-badge resolved">تم الحل</span></td>
+                            <td>2024-10-08</td>
+                            <td class="action-buttons">
+                                <button class="btn btn-view" onclick="openCaseModal('C003')">عرض</button>
+                                <button class="btn btn-respond">رد</button>
+                                <button class="btn btn-close">إغلاق</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="pagination">
+                <button disabled>&laquo; السابق</button>
+                <span>الصفحة 1 من 2</span>
+                <button>التالي &raquo;</button>
+            </div>
+        </div>
+
+        <div id="violations" class="tab-content" style="display:none;">
+            <div class="filters-section">
+                <div class="filter-group">
+                    <label for="violation-id">رقم المخالفة:</label>
+                    <input type="text" id="violation-id" placeholder="ابحث برقم المخالفة">
+                </div>
+                <div class="filter-group">
+                    <label for="violation-status">الحالة:</label>
+                    <select id="violation-status">
+                        <option value="all">الكل</option>
+                        <option value="new">جديد</option>
+                        <option value="in-progress">قيد المراجعة</option>
+                        <option value="resolved">تم الحل</option>
+                        <option value="closed">مغلق</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="violation-type">نوع المخالفة:</label>
+                    <select id="violation-type">
+                        <option value="all">الكل</option>
+                        <option value="terms">مخالفة الشروط</option>
+                        <option value="fraud">احتيال</option>
+                        <option value="spam">إرسال رسائل مزعجة</option>
+                        <option value="fake">منتجات مزيفة</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="violation-date">تاريخ المخالفة:</label>
+                    <input type="date" id="violation-date">
+                </div>
+                <button class="btn-apply-filters">تطبيق الفلاتر</button>
+            </div>
+
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>رقم المخالفة</th>
+                            <th>المخالف</th>
+                            <th>نوع المخالفة</th>
+                            <th>الأولوية</th>
+                            <th>الحالة</th>
+                            <th>تاريخ الإنشاء</th>
+                            <th>الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>V001</td>
+                            <td>عالم الطفولة للملابس</td>
+                            <td>مخالفة الشروط</td>
+                            <td><span class="priority-badge high">عالية</span></td>
+                            <td><span class="status-badge new">جديد</span></td>
+                            <td>2024-10-14</td>
+                            <td class="action-buttons">
+                                <button class="btn btn-view" onclick="openCaseModal('V001')">عرض</button>
+                                <button class="btn btn-respond">رد</button>
+                                <button class="btn btn-close">إغلاق</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>V002</td>
+                            <td>مصنع الأناقة للملابس</td>
+                            <td>إرسال رسائل مزعجة</td>
+                            <td><span class="priority-badge medium">متوسطة</span></td>
+                            <td><span class="status-badge in-progress">قيد المراجعة</span></td>
+                            <td>2024-10-10</td>
+                            <td class="action-buttons">
+                                <button class="btn btn-view" onclick="openCaseModal('V002')">عرض</button>
+                                <button class="btn btn-respond">رد</button>
+                                <button class="btn btn-close">إغلاق</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="pagination">
+                <button disabled>&laquo; السابق</button>
+                <span>الصفحة 1 من 1</span>
+                <button disabled>التالي &raquo;</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Case Details Modal -->
+    <div id="caseModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">تفاصيل الحالة</h2>
+                <span class="close" onclick="closeCaseModal()">&times;</span>
+            </div>
+            <div class="case-details" id="caseDetails">
+                <!-- Case details will be populated here -->
+            </div>
+            <div class="response-form">
+                <h3>إضافة رد أو إجراء:</h3>
+                <textarea placeholder="اكتب ردك أو الإجراء المتخذ هنا..."></textarea>
+                <div class="form-actions">
+                    <button class="btn-submit">إرسال الرد</button>
+                    <button class="btn-submit" style="background: var(--samah-warning);">تحديث الحالة</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Dark Mode Toggle
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const body = document.body;
+
+        darkModeToggle.addEventListener('click', function() {
+            body.classList.toggle('dark-mode');
+            const isDarkMode = body.classList.contains('dark-mode');
+            
+            if (isDarkMode) {
+                localStorage.setItem('darkMode', 'enabled');
+                darkModeToggle.querySelector('i').classList.replace('fa-moon', 'fa-sun');
+            } else {
+                localStorage.setItem('darkMode', 'disabled');
+                darkModeToggle.querySelector('i').classList.replace('fa-sun', 'fa-moon');
+            }
+        });
+
+        // Check for saved dark mode preference
+        if (localStorage.getItem('darkMode') === 'enabled') {
+            body.classList.add('dark-mode');
+            darkModeToggle.querySelector('i').classList.replace('fa-moon', 'fa-sun');
+        }
+
+        // Tabs functionality
+        document.querySelectorAll('.tab-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(content => content.style.display = 'none');
+
+                this.classList.add('active');
+                document.getElementById(this.dataset.tab).style.display = 'block';
+            });
+        });
+
+        // Case Modal Functions
+        function openCaseModal(caseId) {
+            const modal = document.getElementById('caseModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const caseDetails = document.getElementById('caseDetails');
+            
+            // Sample case data (in real implementation, this would come from API)
+            const caseData = {
+                'C001': {
+                    title: 'شكوى رقم C001 - تأخير في التسليم',
+                    details: `
+                        <h3>تفاصيل الشكوى:</h3>
+                        <p><strong>المشتكي:</strong> متجر الأقمشة الحديث</p>
+                        <p><strong>المشتكى عليه:</strong> مصنع الأناقة للملابس</p>
+                        <p><strong>نوع الشكوى:</strong> تأخير في التسليم</p>
+                        <p><strong>الأولوية:</strong> عالية</p>
+                        <p><strong>تاريخ الإنشاء:</strong> 2024-10-15</p>
+                        <p><strong>الوصف:</strong> تم طلب شحنة من الملابس بتاريخ 2024-10-01 مع موعد تسليم محدد في 2024-10-10، ولكن لم يتم التسليم حتى الآن مما تسبب في خسائر للتاجر.</p>
+                        <p><strong>المرفقات:</strong> صورة من الطلب، رسائل التواصل</p>
+                    `
+                },
+                'C002': {
+                    title: 'شكوى رقم C002 - جودة المنتج',
+                    details: `
+                        <h3>تفاصيل الشكوى:</h3>
+                        <p><strong>المشتكي:</strong> بوتيك الموضة</p>
+                        <p><strong>المشتكى عليه:</strong> دار الأزياء الراقية</p>
+                        <p><strong>نوع الشكوى:</strong> جودة المنتج</p>
+                        <p><strong>الأولوية:</strong> متوسطة</p>
+                        <p><strong>تاريخ الإنشاء:</strong> 2024-10-12</p>
+                        <p><strong>الوصف:</strong> المنتجات المستلمة لا تطابق الجودة المتفق عليها في العينات.</p>
+                    `
+                },
+                'V001': {
+                    title: 'مخالفة رقم V001 - مخالفة الشروط',
+                    details: `
+                        <h3>تفاصيل المخالفة:</h3>
+                        <p><strong>المخالف:</strong> عالم الطفولة للملابس</p>
+                        <p><strong>نوع المخالفة:</strong> مخالفة الشروط</p>
+                        <p><strong>الأولوية:</strong> عالية</p>
+                        <p><strong>تاريخ الإنشاء:</strong> 2024-10-14</p>
+                        <p><strong>الوصف:</strong> تم رصد مخالفة لشروط الاستخدام من خلال نشر منتجات غير مطابقة للمعايير المحددة.</p>
+                    `
+                }
+            };
+            
+            modalTitle.textContent = caseData[caseId]?.title || 'تفاصيل الحالة';
+            caseDetails.innerHTML = caseData[caseId]?.details || '<p>لا توجد تفاصيل متاحة.</p>';
+            
+            modal.style.display = 'block';
+        }
+
+        function closeCaseModal() {
+            document.getElementById('caseModal').style.display = 'none';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('caseModal');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+
+        // Action buttons (for demonstration)
+        document.querySelectorAll('.btn-respond').forEach(button => {
+            button.addEventListener('click', function() {
+                alert('فتح نموذج الرد على الحالة!');
+            });
+        });
+
+        document.querySelectorAll('.btn-close').forEach(button => {
+            button.addEventListener('click', function() {
+                const statusBadge = this.closest('tr').querySelector('.status-badge');
+                statusBadge.classList.remove('new', 'in-progress', 'resolved');
+                statusBadge.classList.add('closed');
+                statusBadge.textContent = 'مغلق';
+                alert('تم إغلاق الحالة!');
+            });
+        });
+
+        document.querySelectorAll('.btn-apply-filters').forEach(button => {
+            button.addEventListener('click', function() {
+                alert('تطبيق الفلاتر!');
+            });
+        });
+
+    </script>
+</body>
+</html>
+

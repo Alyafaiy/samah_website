@@ -55,7 +55,7 @@ html {
 
 body {
     font-family: 'Tajawal', sans-serif;
-    background: var(--samah-light-gray);
+    background: var(--samah-white);
     color: var(--samah-dark-gray);
     line-height: 1.6;
     direction: rtl;
@@ -73,94 +73,96 @@ body.dark-mode {
 .container {
     max-width: 1200px;
     margin: 0 auto;
-    padding: 0 var(--space-md);
-}
-
-/* الشعار والهوية البصرية */
-.logo-container {
-    display: flex;
-    align-items: center;
-    gap: var(--space-sm);
-}
-
-.brand-ar-en {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    line-height: 1;
-}
-
-.brand-ar {
-    font-family: 'Tajawal', sans-serif;
-    font-size: 1.8rem;
-    font-weight: 900;
-    color: var(--samah-green);
-    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
-}
-
-.brand-en {
-    font-family: 'Tajawal', sans-serif;
-    font-size: 0.9rem;
-    font-weight: 500;
-    color: var(--samah-gold);
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    margin-top: -2px;
+    padding: 0 20px;
 }
 
 /* الرأس الرئيسي */
 .main-header {
-    background: var(--samah-white);
-    box-shadow: var(--shadow-md);
+    background-color: var(--samah-white);
+    padding: 15px 0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
     position: sticky;
     top: 0;
     z-index: 1000;
     transition: background-color var(--transition-speed);
-    border-bottom: 2px solid var(--samah-gold);
 }
 
 body.dark-mode .main-header {
-    background: var(--samah-card-dark);
+    background-color: var(--samah-card-dark);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
 }
 
 .main-header .container {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: var(--space-lg);
+}
+
+/* الشعار */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo .logo-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--samah-white);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--samah-gold);
+}
+
+.logo .logo-icon .ar {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 900;
+    color: var(--samah-green);
+}
+
+.logo .logo-text {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--samah-green);
+}
+
+body.dark-mode .logo .logo-text {
+    color: var(--samah-text-light);
 }
 
 /* التنقل الرئيسي */
 .main-nav ul {
-    display: flex;
     list-style: none;
-    gap: var(--space-lg);
-    margin: 0;
-    padding: 0;
+    display: flex;
+    gap: 25px;
 }
 
-.main-nav a {
+.main-nav ul li a {
     text-decoration: none;
     color: var(--samah-dark-gray);
     font-weight: 500;
+    transition: color var(--transition-speed);
     padding: var(--space-sm) var(--space-md);
     border-radius: var(--radius-md);
-    transition: all var(--transition-speed);
     position: relative;
 }
 
-body.dark-mode .main-nav a {
+body.dark-mode .main-nav ul li a {
     color: var(--samah-text-light);
 }
 
-.main-nav a:hover,
-.main-nav a.active {
+.main-nav ul li a:hover,
+.main-nav ul li a.active {
     color: var(--samah-green);
     background-color: rgba(1, 101, 47, 0.1);
-    transform: translateY(-2px);
 }
 
-.main-nav a.active::after {
+.main-nav ul li a.active::after {
     content: '';
     position: absolute;
     bottom: -2px;
@@ -173,41 +175,44 @@ body.dark-mode .main-nav a {
 }
 
 /* عناصر التحكم في الرأس */
-.header-controls {
+.header-actions {
     display: flex;
+    gap: 15px;
     align-items: center;
-    gap: var(--space-md);
+}
+
+.lang-switcher {
+    background: none;
+    border: none;
+    color: var(--samah-dark-gray);
+    font-weight: 500;
+    cursor: pointer;
+    transition: color var(--transition-speed);
+}
+
+body.dark-mode .lang-switcher {
+    color: var(--samah-text-light);
+}
+
+.lang-switcher:hover {
+    color: var(--samah-green);
 }
 
 .dark-mode-toggle {
     background: none;
-    border: 2px solid var(--samah-green);
-    color: var(--samah-green);
-    padding: var(--space-sm);
-    border-radius: 50%;
+    border: none;
+    font-size: 1.2rem;
     cursor: pointer;
-    transition: all var(--transition-speed);
-    width: 40px;
-    height: 40px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.dark-mode-toggle:hover {
-    background: var(--samah-green);
-    color: var(--samah-white);
-    transform: rotate(180deg);
+    color: var(--samah-dark-gray);
+    transition: color var(--transition-speed);
 }
 
 body.dark-mode .dark-mode-toggle {
-    border-color: var(--samah-gold);
-    color: var(--samah-gold);
+    color: var(--samah-text-light);
 }
 
-body.dark-mode .dark-mode-toggle:hover {
-    background: var(--samah-gold);
-    color: var(--samah-bg-dark);
+.dark-mode-toggle:hover {
+    color: var(--samah-gold);
 }
 
 /* القائمة المحمولة */
@@ -230,89 +235,37 @@ body.dark-mode .mobile-menu-toggle span {
     background: var(--samah-gold);
 }
 
-/* الأزرار - نظام التصميم الرسمي */
+/* الأزرار */
 .btn {
-    padding: 10px 20px;
-    border-radius: var(--radius-full);
-    font-family: 'Tajawal', sans-serif;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all var(--transition-speed);
-    font-size: 1rem;
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-sm);
+    display: inline-block;
+    padding: 12px 25px;
+    border-radius: var(--radius-md);
+    font-weight: 700;
     text-decoration: none;
+    transition: all var(--transition-speed);
+    cursor: pointer;
     border: none;
-    position: relative;
-    overflow: hidden;
+    font-family: 'Tajawal', sans-serif;
 }
 
-.btn::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
-    transition: left var(--transition-speed);
-}
-
-.btn:hover::before {
-    left: 100%;
-}
-
-.btn.primary {
-    background: var(--samah-green);
+.btn-primary, .btn.primary {
+    background-color: var(--samah-green);
     color: var(--samah-white);
-    box-shadow: var(--shadow-sm);
 }
 
-.btn.primary:hover {
-    background: var(--samah-gold);
+.btn-primary:hover, .btn.primary:hover {
+    background-color: #024a23;
     transform: translateY(-2px);
-    box-shadow: var(--shadow-md);
 }
 
-.btn.secondary {
-    background: var(--samah-white);
+.btn-secondary, .btn.secondary {
+    background-color: var(--samah-gold);
     color: var(--samah-green);
-    border: 2px solid var(--samah-green);
-    box-shadow: var(--shadow-sm);
 }
 
-body.dark-mode .btn.secondary {
-    background: var(--samah-card-dark);
-    color: var(--samah-text-light);
-    border-color: var(--samah-text-light);
-}
-
-.btn.secondary:hover {
-    background: var(--samah-green);
-    color: var(--samah-white);
-    box-shadow: var(--shadow-md);
-}
-
-.btn.outline {
-    background: transparent;
-    color: var(--samah-green);
-    border: 2px solid var(--samah-green);
-}
-
-body.dark-mode .btn.outline {
-    color: var(--samah-text-light);
-    border-color: var(--samah-text-light);
-}
-
-.btn.outline:hover {
-    background: var(--samah-green);
-    color: var(--samah-white);
-}
-
-.btn.disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
+.btn-secondary:hover, .btn.secondary:hover {
+    background-color: #d4b76a;
+    transform: translateY(-2px);
 }
 
 /* البطاقات */
@@ -337,9 +290,9 @@ body.dark-mode .card {
 
 /* القسم الرئيسي */
 .hero-section {
-    background: linear-gradient(135deg, var(--samah-green) 0%, #2d8f5a 50%, var(--samah-gold) 100%);
+    background: linear-gradient(135deg, var(--samah-green) 0%, #024a23 100%);
     color: var(--samah-white);
-    padding: var(--space-xxl) 0;
+    padding: 80px 0;
     text-align: center;
     position: relative;
     overflow: hidden;
@@ -350,10 +303,12 @@ body.dark-mode .card {
     position: absolute;
     top: 0;
     left: 0;
-    right: 0;
-    bottom: 0;
-    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="50" cy="10" r="0.5" fill="rgba(255,255,255,0.05)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
-    opacity: 0.3;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(circle at 30% 30%, rgba(193, 163, 95, 0.2) 0%, transparent 50%),
+        radial-gradient(circle at 70% 70%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+    z-index: 1;
 }
 
 .hero-content {
@@ -361,73 +316,323 @@ body.dark-mode .card {
     z-index: 2;
 }
 
-.hero-content h1 {
-    font-size: 3rem;
+.samah-slogan-main {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 4.5rem;
     font-weight: 900;
-    margin-bottom: var(--space-lg);
-    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    color: var(--samah-white);
+    margin-bottom: 20px;
+    direction: rtl;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.4);
 }
 
-.hero-buttons {
+.samah-slogan-highlight {
+    color: var(--samah-gold);
+}
+
+.samah-slogan-english {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 3.8rem;
+    font-weight: 900;
+    color: var(--samah-gold);
+    display: inline-block;
+    margin: 0 10px;
+}
+
+.hero-description {
+    font-size: 1.4rem;
+    margin-bottom: 40px;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    font-weight: 400;
+}
+
+.hero-buttons .btn {
+    margin: 0 10px;
+}
+
+.journey-icons {
     display: flex;
-    gap: var(--space-lg);
     justify-content: center;
-    margin-top: var(--space-xl);
+    gap: 40px;
+    margin-top: 60px;
     flex-wrap: wrap;
 }
 
-/* قسم المميزات */
-.features-section {
-    padding: var(--space-xxl) 0;
+.journey-item {
     text-align: center;
+    color: var(--samah-white);
 }
 
-.features-section h2 {
-    font-size: 2.5rem;
-    color: var(--samah-green);
-    margin-bottom: var(--space-lg);
+.journey-item .icon {
+    font-size: 3.5rem;
+    color: var(--samah-gold);
+    margin-bottom: 15px;
+    text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.3);
+}
+
+.journey-item h4 {
+    font-size: 1.2rem;
     font-weight: 700;
 }
 
-.features-grid {
+/* شريط الثقة */
+.trust-bar {
+    background-color: var(--samah-light-gray);
+    padding: 40px 0;
+    text-align: center;
+    box-shadow: inset 0 5px 15px rgba(0, 0, 0, 0.05);
+    transition: background-color var(--transition-speed);
+}
+
+body.dark-mode .trust-bar {
+    background-color: var(--samah-card-dark);
+}
+
+.trust-bar h2 {
+    font-size: 2.5rem;
+    color: var(--samah-green);
+    margin-bottom: 40px;
+    font-weight: 900;
+}
+
+body.dark-mode .trust-bar h2 {
+    color: var(--samah-gold);
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+    margin-bottom: 50px;
+}
+
+.stat-item {
+    background-color: var(--samah-white);
+    padding: 30px 20px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    transition: transform var(--transition-speed), background-color var(--transition-speed);
+}
+
+body.dark-mode .stat-item {
+    background-color: var(--samah-bg-dark);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+.stat-item:hover {
+    transform: translateY(-5px);
+}
+
+.stat-item .number {
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: var(--samah-gold);
+    margin-bottom: 10px;
+}
+
+.stat-item .label {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--samah-dark-gray);
+}
+
+body.dark-mode .stat-item .label {
+    color: var(--samah-text-light);
+}
+
+.testimonials-carousel {
+    margin-top: 50px;
+}
+
+.testimonial-item {
+    background-color: var(--samah-white);
+    padding: 30px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    margin: 0 15px;
+    transition: background-color var(--transition-speed);
+}
+
+body.dark-mode .testimonial-item {
+    background-color: var(--samah-bg-dark);
+}
+
+.testimonial-item p {
+    font-size: 1.1rem;
+    font-style: italic;
+    margin-bottom: 20px;
+    color: var(--samah-dark-gray);
+}
+
+body.dark-mode .testimonial-item p {
+    color: var(--samah-text-light);
+}
+
+.testimonial-author {
+    font-weight: 700;
+    color: var(--samah-green);
+}
+
+/* قسم الفئات */
+.categories-slider {
+    padding: 60px 0;
+    background-color: var(--samah-white);
+    transition: background-color var(--transition-speed);
+}
+
+body.dark-mode .categories-slider {
+    background-color: var(--samah-card-dark);
+}
+
+.categories-slider h2 {
+    font-size: 2.5rem;
+    color: var(--samah-green);
+    text-align: center;
+    margin-bottom: 40px;
+    font-weight: 900;
+}
+
+body.dark-mode .categories-slider h2 {
+    color: var(--samah-gold);
+}
+
+.categories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.category-card {
+    background-color: var(--samah-light-gray);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    text-align: center;
+    padding-bottom: 20px;
+    transition: transform var(--transition-speed), background-color var(--transition-speed);
+}
+
+body.dark-mode .category-card {
+    background-color: var(--samah-bg-dark);
+}
+
+.category-card:hover {
+    transform: translateY(-5px);
+}
+
+.category-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-bottom: 5px solid var(--samah-gold);
+    margin-bottom: 15px;
+}
+
+.category-card h3 {
+    font-size: 1.5rem;
+    color: var(--samah-green);
+    font-weight: 700;
+}
+
+body.dark-mode .category-card h3 {
+    color: var(--samah-text-light);
+}
+
+/* قسم كيف تعمل */
+.how-it-works {
+    padding: 60px 0;
+    background-color: var(--samah-light-gray);
+    transition: background-color var(--transition-speed);
+}
+
+body.dark-mode .how-it-works {
+    background-color: var(--samah-card-dark);
+}
+
+.how-it-works h2 {
+    font-size: 2.5rem;
+    color: var(--samah-green);
+    text-align: center;
+    margin-bottom: 50px;
+    font-weight: 900;
+}
+
+body.dark-mode .how-it-works h2 {
+    color: var(--samah-gold);
+}
+
+.steps-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: var(--space-xl);
-    margin-top: var(--space-xxl);
+    gap: 40px;
 }
 
-.feature-card {
+.step-item {
     text-align: center;
-    transition: all var(--transition-speed);
+    position: relative;
+    padding: 20px;
+    background-color: var(--samah-white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    transition: transform var(--transition-speed), background-color var(--transition-speed);
 }
 
-.feature-card i {
-    font-size: 3rem;
-    color: var(--samah-green);
-    margin-bottom: var(--space-lg);
-    transition: all var(--transition-speed);
+body.dark-mode .step-item {
+    background-color: var(--samah-bg-dark);
 }
 
-.feature-card:hover i {
-    color: var(--samah-gold);
-    transform: scale(1.1);
+.step-item:hover {
+    transform: translateY(-5px);
 }
 
-.feature-card h3 {
+.step-item .step-number {
+    width: 60px;
+    height: 60px;
+    background: var(--samah-green);
+    color: var(--samah-white);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     font-size: 1.5rem;
-    color: var(--samah-dark-gray);
-    margin-bottom: var(--space-md);
-    font-weight: 600;
+    font-weight: 900;
+    margin: 0 auto 20px;
 }
 
-body.dark-mode .feature-card h3 {
+.step-item .step-icon {
+    font-size: 3rem;
+    color: var(--samah-gold);
+    margin-bottom: 20px;
+}
+
+.step-item h3 {
+    font-size: 1.3rem;
+    color: var(--samah-green);
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+body.dark-mode .step-item h3 {
+    color: var(--samah-text-light);
+}
+
+.step-item p {
+    color: var(--samah-dark-gray);
+    line-height: 1.6;
+}
+
+body.dark-mode .step-item p {
     color: var(--samah-text-light);
 }
 
 /* قسم باقات الاشتراك المعاينة */
 .subscription-preview-section {
-    background: var(--samah-light-gray);
+    background: var(--samah-white);
     padding: var(--space-xxl) 0;
+    transition: background-color var(--transition-speed);
 }
 
 body.dark-mode .subscription-preview-section {
@@ -440,6 +645,10 @@ body.dark-mode .subscription-preview-section {
     color: var(--samah-green);
     margin-bottom: var(--space-lg);
     font-weight: 700;
+}
+
+body.dark-mode .subscription-preview-section h2 {
+    color: var(--samah-gold);
 }
 
 .subscription-preview-grid {
@@ -498,127 +707,33 @@ body.dark-mode .subscription-card .price {
 
 .subscription-card ul {
     list-style: none;
-    margin-bottom: var(--space-xl);
     text-align: right;
+    margin-bottom: var(--space-lg);
 }
 
 .subscription-card li {
     padding: var(--space-sm) 0;
-    display: flex;
-    align-items: center;
-    gap: var(--space-sm);
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+}
+
+body.dark-mode .subscription-card li {
+    border-bottom-color: rgba(255,255,255,0.1);
+}
+
+.subscription-card li:last-child {
+    border-bottom: none;
 }
 
 .subscription-card li i {
-    color: var(--samah-green);
-    font-size: 1.1rem;
+    color: var(--samah-success-text);
+    margin-left: var(--space-sm);
 }
 
-.view-all-plans {
-    text-align: center;
-    margin-top: var(--space-xxl);
+.subscription-card li i.fa-times {
+    color: var(--samah-error-text);
 }
 
-/* قسم الدعوة للعمل */
-.cta-section {
-    background: linear-gradient(135deg, var(--samah-dark-gray) 0%, var(--samah-green) 100%);
-    color: var(--samah-white);
-    padding: var(--space-xxl) 0;
-    text-align: center;
-}
-
-.cta-section h2 {
-    font-size: 2.5rem;
-    margin-bottom: var(--space-lg);
-    font-weight: 700;
-}
-
-.cta-buttons {
-    display: flex;
-    gap: var(--space-lg);
-    justify-content: center;
-    margin-top: var(--space-xl);
-    flex-wrap: wrap;
-}
-
-/* التذييل */
-.main-footer {
-    background: var(--samah-dark-gray);
-    color: var(--samah-white);
-    padding: var(--space-xl) 0;
-    text-align: center;
-}
-
-body.dark-mode .main-footer {
-    background: var(--samah-bg-dark);
-}
-
-.main-footer .container {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: var(--space-md);
-}
-
-.footer-links {
-    display: flex;
-    gap: var(--space-lg);
-}
-
-.footer-links a {
-    color: var(--samah-white);
-    text-decoration: none;
-    transition: color var(--transition-speed);
-}
-
-.footer-links a:hover {
-    color: var(--samah-gold);
-}
-
-/* النص الذكي */
-.smart-microcopy {
-    font-size: 1.1rem;
-    color: rgba(255,255,255,0.9);
-    margin-bottom: var(--space-lg);
-    line-height: 1.7;
-}
-
-.features-section .smart-microcopy,
-.subscription-preview-section .smart-microcopy {
-    color: var(--samah-dark-gray);
-}
-
-body.dark-mode .features-section .smart-microcopy,
-body.dark-mode .subscription-preview-section .smart-microcopy {
-    color: var(--samah-text-light);
-}
-
-/* التقييمات */
-.rating {
-    display: flex;
-    align-items: center;
-    gap: var(--space-xs);
-    margin: var(--space-sm) 0;
-    justify-content: center;
-}
-
-.rating i {
-    color: var(--samah-gold);
-    font-size: 1rem;
-}
-
-.rating span {
-    margin-right: var(--space-sm);
-    color: var(--samah-dark-gray);
-    font-weight: 500;
-}
-
-body.dark-mode .rating span {
-    color: var(--samah-text-light);
-}
-
-/* حقول الإدخال - نظام التصميم الرسمي */
+/* حقول الإدخال */
 .form-group {
     margin-bottom: var(--space-md);
     width: 100%;
@@ -668,49 +783,54 @@ body.dark-mode .form-group select {
     box-shadow: 0 0 0 3px rgba(1, 101, 47, 0.2);
 }
 
-.form-group.error input,
-.form-group.error textarea,
-.form-group.error select {
-    border-color: var(--samah-error-text);
+/* التذييل */
+.main-footer {
+    background: var(--samah-dark-gray);
+    color: var(--samah-white);
+    padding: var(--space-xxl) 0 var(--space-lg);
+    margin-top: var(--space-xxl);
 }
 
-.form-group .error-message {
-    color: var(--samah-error-text);
-    font-size: 0.85rem;
-    margin-top: var(--space-sm);
+body.dark-mode .main-footer {
+    background: var(--samah-card-dark);
 }
 
-/* تحسينات الصور */
-img {
-    max-width: 100%;
-    height: auto;
-    border-radius: var(--radius-md);
-    transition: transform var(--transition-speed);
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--space-xl);
+    margin-bottom: var(--space-xl);
 }
 
-img:hover {
-    transform: scale(1.02);
+.footer-section h3 {
+    color: var(--samah-gold);
+    margin-bottom: var(--space-md);
+    font-size: 1.2rem;
 }
 
-/* تأثيرات التمرير */
-@keyframes fadeInUp {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+.footer-section ul {
+    list-style: none;
 }
 
-.fade-in-up {
-    animation: fadeInUp 0.6s ease-out;
+.footer-section ul li {
+    margin-bottom: var(--space-sm);
 }
 
-.animate-in {
-    opacity: 1;
-    transform: translateY(0);
+.footer-section ul li a {
+    color: var(--samah-white);
+    text-decoration: none;
+    transition: color var(--transition-speed);
+}
+
+.footer-section ul li a:hover {
+    color: var(--samah-gold);
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.2);
+    padding-top: var(--space-lg);
+    text-align: center;
+    color: rgba(255,255,255,0.7);
 }
 
 /* التصميم المتجاوب */
@@ -723,16 +843,34 @@ img:hover {
         display: flex;
     }
     
-    .hero-content h1 {
+    .samah-slogan-main {
+        font-size: 2.5rem;
+    }
+    
+    .samah-slogan-english {
         font-size: 2rem;
     }
     
     .hero-buttons {
         flex-direction: column;
         align-items: center;
+        gap: 15px;
     }
     
-    .features-grid {
+    .journey-icons {
+        gap: 20px;
+    }
+    
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+    
+    .categories-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .steps-grid {
         grid-template-columns: 1fr;
     }
     
@@ -744,87 +882,45 @@ img:hover {
         transform: none;
     }
     
-    .main-footer .container {
-        flex-direction: column;
-        text-align: center;
+    .container {
+        padding: 0 15px;
     }
     
-    .cta-buttons {
-        flex-direction: column;
-        align-items: center;
-    }
-    
-    .brand-ar {
-        font-size: 1.5rem;
-    }
-    
-    .brand-en {
-        font-size: 0.8rem;
+    .trust-bar h2,
+    .categories-slider h2,
+    .how-it-works h2,
+    .subscription-preview-section h2 {
+        font-size: 2rem;
     }
 }
 
 @media (max-width: 480px) {
-    .container {
-        padding: 0 var(--space-sm);
-    }
-    
-    .hero-content h1 {
-        font-size: 1.8rem;
-    }
-    
-    .features-section h2,
-    .subscription-preview-section h2,
-    .cta-section h2 {
+    .samah-slogan-main {
         font-size: 2rem;
     }
     
+    .samah-slogan-english {
+        font-size: 1.5rem;
+    }
+    
+    .hero-description {
+        font-size: 1.1rem;
+    }
+    
+    .journey-item .icon {
+        font-size: 2.5rem;
+    }
+    
+    .stat-item .number {
+        font-size: 2.5rem;
+    }
+    
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+    
     .btn {
-        padding: 8px 15px;
         font-size: 0.9rem;
-    }
-    
-    .form-group input, 
-    .form-group textarea, 
-    .form-group select {
-        font-size: 0.9rem;
-        padding: 8px 12px;
-    }
-    
-    .dark-mode-toggle {
-        width: 35px;
-        height: 35px;
-        font-size: 1.2rem;
-    }
-}
-
-/* تحسينات إمكانية الوصول */
-.btn:focus,
-.dark-mode-toggle:focus {
-    outline: 2px solid var(--samah-gold);
-    outline-offset: 2px;
-}
-
-/* تحسينات الطباعة */
-@media print {
-    .main-header,
-    .main-footer,
-    .hero-section,
-    .cta-section,
-    .dark-mode-toggle,
-    .mobile-menu-toggle {
-        display: none;
-    }
-    
-    body {
-        font-size: 12pt;
-        line-height: 1.4;
-        color: black;
-        background: white;
-    }
-    
-    .card {
-        break-inside: avoid;
-        box-shadow: none;
-        border: 1px solid #ccc;
+        padding: 10px 20px;
     }
 }

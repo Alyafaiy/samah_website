@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام تصميم سمح - Samah Design System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --samah-green: #01652f;
+            --samah-gold: #c1a35f;
+            --samah-white: #ffffff;
+            --samah-light-gray: #f8f8f8;
+            --samah-dark-gray: #4a4a4a;
+            --samah-bg-dark: #1a1a1a;
+            --samah-card-dark: #2a2a2a;
+            --samah-text-light: #f0f0f0;
+            --samah-error-text: #a11b1b;
+            --samah-success-text: #27ae60;
+            --samah-info-text: #3498db;
+            --samah-warning-text: #f39c12;
+
+            /* Spacing */
+            --space-xs: 4px;
+            --space-sm: 8px;
+            --space-md: 16px;
+            --space-lg: 24px;
+            --space-xl: 32px;
+            --space-xxl: 48px;
+
+            /* Border Radius */
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --radius-full: 9999px;
+
+            /* Shadows */
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
+            --shadow-md: 0 3px 6px rgba(0, 0, 0, 0.16), 0 3px 6px rgba(0, 0, 0, 0.23);
+            --shadow-lg: 0 10px 20px rgba(0, 0, 0, 0.19), 0 6px 6px rgba(0, 0, 0, 0.23);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: var(--samah-light-gray);
+            color: var(--samah-dark-gray);
+            line-height: 1.6;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        body.dark-mode {
+            background: var(--samah-bg-dark);
+            color: var(--samah-text-light);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--space-xl);
+        }
+
+        header {
+            background: var(--samah-white);
+            padding: var(--space-lg) var(--space-xl);
+            border-bottom: 2px solid var(--samah-gold);
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            transition: background-color 0.3s;
+        }
+
+        body.dark-mode header {
+            background: var(--samah-card-dark);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            color: var(--samah-green);
+            margin-bottom: var(--space-sm);
+        }
+
+        header p {
+            font-size: 1.1rem;
+            color: var(--samah-dark-gray);
+        }
+
+        body.dark-mode header p {
+            color: var(--samah-text-light);
+        }
+
+        section {
+            background: var(--samah-white);
+            margin-top: var(--space-xl);
+            padding: var(--space-xl);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            transition: background-color 0.3s;
+        }
+
+        body.dark-mode section {
+            background: var(--samah-card-dark);
+        }
+
+        section h2 {
+            font-size: 2rem;
+            color: var(--samah-green);
+            margin-bottom: var(--space-lg);
+            border-bottom: 2px solid var(--samah-gold);
+            padding-bottom: var(--space-sm);
+        }
+
+        .subsection h3 {
+            font-size: 1.5rem;
+            color: var(--samah-gold);
+            margin-bottom: var(--space-md);
+        }
+
+        .color-palette {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-md);
+            margin-bottom: var(--space-lg);
+        }
+
+        .color-item {
+            width: 120px;
+            height: 120px;
+            border-radius: var(--radius-md);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: var(--space-sm);
+            font-size: 0.9rem;
+            color: var(--samah-white);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .color-item span {
+            display: block;
+            font-weight: 600;
+        }
+
+        .color-item.green {
+            background-color: var(--samah-green);
+        }
+
+        .color-item.gold {
+            background-color: var(--samah-gold);
+        }
+
+        .color-item.white {
+            background-color: var(--samah-white);
+            color: var(--samah-dark-gray);
+            text-shadow: none;
+            border: 1px solid #eee;
+        }
+
+        .color-item.light-gray {
+            background-color: var(--samah-light-gray);
+            color: var(--samah-dark-gray);
+            text-shadow: none;
+            border: 1px solid #ddd;
+        }
+
+        .color-item.dark-gray {
+            background-color: var(--samah-dark-gray);
+        }
+
+        .color-item.bg-dark {
+            background-color: var(--samah-bg-dark);
+        }
+
+        .color-item.card-dark {
+            background-color: var(--samah-card-dark);
+        }
+
+        .color-item.text-light {
+            background-color: var(--samah-text-light);
+            color: var(--samah-dark-gray);
+            text-shadow: none;
+            border: 1px solid #ddd;
+        }
+
+        .color-item.error {
+            background-color: var(--samah-error-text);
+        }
+
+        .color-item.success {
+            background-color: var(--samah-success-text);
+        }
+
+        .color-item.info {
+            background-color: var(--samah-info-text);
+        }
+
+        .color-item.warning {
+            background-color: var(--samah-warning-text);
+        }
+
+        .typography-example h4 {
+            font-size: 1.2rem;
+            margin-top: var(--space-md);
+            color: var(--samah-dark-gray);
+        }
+
+        body.dark-mode .typography-example h4 {
+            color: var(--samah-text-light);
+        }
+
+        .typography-example p {
+            margin-bottom: var(--space-sm);
+        }
+
+        .typography-example .font-weight {
+            font-weight: 700;
+            color: var(--samah-green);
+        }
+
+        .spacing-example {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-md);
+        }
+
+        .spacing-item {
+            background-color: var(--samah-light-gray);
+            border: 1px dashed var(--samah-dark-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            color: var(--samah-dark-gray);
+            border-radius: var(--radius-sm);
+        }
+
+        body.dark-mode .spacing-item {
+            background-color: var(--samah-bg-dark);
+            border-color: var(--samah-text-light);
+            color: var(--samah-text-light);
+        }
+
+        .spacing-item.xs { width: 40px; height: 40px; }
+        .spacing-item.sm { width: 50px; height: 50px; }
+        .spacing-item.md { width: 60px; height: 60px; }
+        .spacing-item.lg { width: 70px; height: 70px; }
+        .spacing-item.xl { width: 80px; height: 80px; }
+        .spacing-item.xxl { width: 90px; height: 90px; }
+
+        .component-section .component-preview {
+            border: 1px solid var(--samah-light-gray);
+            padding: var(--space-lg);
+            margin-bottom: var(--space-md);
+            border-radius: var(--radius-md);
+            background: var(--samah-light-gray);
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-md);
+            align-items: center;
+            justify-content: center;
+        }
+
+        body.dark-mode .component-section .component-preview {
+            background: var(--samah-bg-dark);
+            border-color: #333;
+        }
+
+        .component-section pre {
+            background: #eee;
+            padding: var(--space-md);
+            border-radius: var(--radius-sm);
+            overflow-x: auto;
+            font-size: 0.9rem;
+            direction: ltr;
+            text-align: left;
+        }
+
+        body.dark-mode .component-section pre {
+            background: #333;
+            color: var(--samah-text-light);
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 10px 20px;
+            border-radius: var(--radius-full);
+            font-family: 'Tajawal', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-sm);
+            text-decoration: none;
+        }
+
+        .btn.primary {
+            background: var(--samah-green);
+            color: var(--samah-white);
+            border: none;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn.primary:hover {
+            background: var(--samah-gold);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn.secondary {
+            background: var(--samah-white);
+            color: var(--samah-green);
+            border: 2px solid var(--samah-green);
+            box-shadow: var(--shadow-sm);
+        }
+
+        body.dark-mode .btn.secondary {
+            background: var(--samah-card-dark);
+            color: var(--samah-text-light);
+            border-color: var(--samah-text-light);
+        }
+
+        .btn.secondary:hover {
+            background: var(--samah-green);
+            color: var(--samah-white);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn.outline {
+            background: transparent;
+            color: var(--samah-green);
+            border: 2px solid var(--samah-green);
+        }
+
+        body.dark-mode .btn.outline {
+            color: var(--samah-text-light);
+            border-color: var(--samah-text-light);
+        }
+
+        .btn.outline:hover {
+            background: var(--samah-green);
+            color: var(--samah-white);
+        }
+
+        .btn.disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* Inputs */
+        .form-group {
+            margin-bottom: var(--space-md);
+            width: 100%;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: var(--space-sm);
+            font-weight: 500;
+            color: var(--samah-dark-gray);
+        }
+
+        body.dark-mode .form-group label {
+            color: var(--samah-text-light);
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="email"],
+        .form-group input[type="password"],
+        .form-group input[type="number"],
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: var(--radius-md);
+            font-size: 1rem;
+            font-family: 'Tajawal', sans-serif;
+            background: var(--samah-white);
+            color: var(--samah-dark-gray);
+            transition: border-color 0.3s, box-shadow 0.3s, background-color 0.3s;
+        }
+
+        body.dark-mode .form-group input,
+        body.dark-mode .form-group textarea,
+        body.dark-mode .form-group select {
+            background: var(--samah-bg-dark);
+            border-color: #444;
+            color: var(--samah-text-light);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--samah-green);
+            box-shadow: 0 0 0 3px rgba(1, 101, 47, 0.2);
+        }
+
+        .form-group.error input,
+        .form-group.error textarea,
+        .form-group.error select {
+            border-color: var(--samah-error-text);
+        }
+
+        .form-group .error-message {
+            color: var(--samah-error-text);
+            font-size: 0.85rem;
+            margin-top: var(--space-sm);
+        }
+
+        /* Dark Mode Toggle */
+        .dark-mode-toggle {
+            position: fixed;
+            bottom: var(--space-xl);
+            left: var(--space-xl);
+            background: var(--samah-green);
+            color: var(--samah-white);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: var(--shadow-md);
+            transition: background-color 0.3s, transform 0.3s;
+            z-index: 1000;
+        }
+
+        .dark-mode-toggle:hover {
+            background: var(--samah-gold);
+            transform: scale(1.05);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: var(--space-lg);
+            }
+            header h1 {
+                font-size: 2rem;
+            }
+            section {
+                padding: var(--space-lg);
+            }
+            section h2 {
+                font-size: 1.8rem;
+            }
+            .subsection h3 {
+                font-size: 1.3rem;
+            }
+            .color-item {
+                width: 100px;
+                height: 100px;
+                font-size: 0.8rem;
+            }
+            .spacing-item {
+                font-size: 0.8rem;
+            }
+            .spacing-item.xs { width: 30px; height: 30px; }
+            .spacing-item.sm { width: 40px; height: 40px; }
+            .spacing-item.md { width: 50px; height: 50px; }
+            .spacing-item.lg { width: 60px; height: 60px; }
+            .spacing-item.xl { width: 70px; height: 70px; }
+            .spacing-item.xxl { width: 80px; height: 80px; }
+            .btn {
+                font-size: 0.9rem;
+                padding: 8px 15px;
+            }
+            .form-group input, .form-group textarea, .form-group select {
+                font-size: 0.9rem;
+                padding: 8px 12px;
+            }
+            .dark-mode-toggle {
+                width: 45px;
+                height: 45px;
+                font-size: 1.3rem;
+                bottom: var(--space-lg);
+                left: var(--space-lg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>نظام تصميم سمح</h1>
+        <p>دليل شامل للهوية البصرية ومكونات واجهة المستخدم لمنصة سمح</p>
+    </header>
+
+    <div class="container">
+        <section id="design-tokens">
+            <h2>1. Design Tokens</h2>
+
+            <div class="subsection">
+                <h3>الألوان (Colors)</h3>
+                <div class="color-palette">
+                    <div class="color-item green"><span>Samah Green</span><span>#01652F</span></div>
+                    <div class="color-item gold"><span>Samah Gold</span><span>#C1A35F</span></div>
+                    <div class="color-item white"><span>White</span><span>#FFFFFF</span></div>
+                    <div class="color-item light-gray"><span>Light Gray</span><span>#F8F8F8</span></div>
+                    <div class="color-item dark-gray"><span>Dark Gray</span><span>#4A4A4A</span></div>
+                    <div class="color-item bg-dark"><span>BG Dark</span><span>#1A1A1A</span></div>
+                    <div class="color-item card-dark"><span>Card Dark</span><span>#2A2A2A</span></div>
+                    <div class="color-item text-light"><span>Text Light</span><span>#F0F0F0</span></div>
+                    <div class="color-item error"><span>Error</span><span>#A11B1B</span></div>
+                    <div class="color-item success"><span>Success</span><span>#27AE60</span></div>
+                    <div class="color-item info"><span>Info</span><span>#3498DB</span></div>
+                    <div class="color-item warning"><span>Warning</span><span>#F39C12</span></div>
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h3>الخطوط (Typography)</h3>
+                <div class="typography-example">
+                    <p style="font-weight: 300;">هذا نص بخط Tajawal - <span class="font-weight">خفيف (Light 300)</span></p>
+                    <p style="font-weight: 400;">هذا نص بخط Tajawal - <span class="font-weight">عادي (Regular 400)</span></p>
+                    <p style="font-weight: 500;">هذا نص بخط Tajawal - <span class="font-weight">متوسط (Medium 500)</span></p>
+                    <p style="font-weight: 600;">هذا نص بخط Tajawal - <span class="font-weight">شبه عريض (SemiBold 600)</span></p>
+                    <p style="font-weight: 700;">هذا نص بخط Tajawal - <span class="font-weight">عريض (Bold 700)</span></p>
+                    <p style="font-weight: 800;">هذا نص بخط Tajawal - <span class="font-weight">عريض جداً (ExtraBold 800)</span></p>
+                    <p style="font-weight: 900;">هذا نص بخط Tajawal - <span class="font-weight">أسود (Black 900)</span></p>
+                    <h4>أحجام الخطوط (Font Sizes)</h4>
+                    <p style="font-size: 0.75rem;">Smallest Text (12px)</p>
+                    <p style="font-size: 0.875rem;">Small Text (14px)</p>
+                    <p style="font-size: 1rem;">Base Text (16px)</p>
+                    <p style="font-size: 1.125rem;">Medium Text (18px)</p>
+                    <p style="font-size: 1.25rem;">Large Text (20px)</p>
+                    <p style="font-size: 1.5rem;">Heading 4 (24px)</p>
+                    <p style="font-size: 2rem;">Heading 3 (32px)</p>
+                    <p style="font-size: 2.5rem;">Heading 2 (40px)</p>
+                    <p style="font-size: 3rem;">Heading 1 (48px)</p>
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h3>المسافات (Spacing)</h3>
+                <div class="spacing-example">
+                    <div class="spacing-item xs">var(--space-xs) 4px</div>
+                    <div class="spacing-item sm">var(--space-sm) 8px</div>
+                    <div class="spacing-item md">var(--space-md) 16px</div>
+                    <div class="spacing-item lg">var(--space-lg) 24px</div>
+                    <div class="spacing-item xl">var(--space-xl) 32px</div>
+                    <div class="spacing-item xxl">var(--space-xxl) 48px</div>
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h3>نصف القطر (Border Radius)</h3>
+                <p><code>--radius-sm: 4px;</code> <span style="border-radius: var(--radius-sm); background: var(--samah-green); color: white; padding: 5px 10px;">مثال</span></p>
+                <p><code>--radius-md: 8px;</code> <span style="border-radius: var(--radius-md); background: var(--samah-green); color: white; padding: 5px 10px;">مثال</span></p>
+                <p><code>--radius-lg: 12px;</code> <span style="border-radius: var(--radius-lg); background: var(--samah-green); color: white; padding: 5px 10px;">مثال</span></p>
+                <p><code>--radius-full: 9999px;</code> <span style="border-radius: var(--radius-full); background: var(--samah-green); color: white; padding: 5px 10px;">مثال</span></p>
+            </div>
+
+            <div class="subsection">
+                <h3>الظلال (Shadows)</h3>
+                <p style="padding: 10px; background: var(--samah-white); box-shadow: var(--shadow-sm); margin-bottom: 10px; border-radius: var(--radius-md);"><code>--shadow-sm</code>: ظل خفيف للعناصر الصغيرة</p>
+                <p style="padding: 10px; background: var(--samah-white); box-shadow: var(--shadow-md); margin-bottom: 10px; border-radius: var(--radius-md);"><code>--shadow-md</code>: ظل متوسط للعناصر المتوسطة</p>
+                <p style="padding: 10px; background: var(--samah-white); box-shadow: var(--shadow-lg); margin-bottom: 10px; border-radius: var(--radius-md);"><code>--shadow-lg</code>: ظل كبير للعناصر البارزة</p>
+            </div>
+        </section>
+
+        <section id="components">
+            <h2>2. Components Gallery</h2>
+
+            <div class="subsection">
+                <h3>الأزرار (Buttons)</h3>
+                <div class="component-preview">
+                    <button class="btn primary">زر أساسي</button>
+                    <button class="btn secondary">زر ثانوي</button>
+                    <button class="btn outline">زر إطار</button>
+                    <button class="btn primary disabled">زر معطل</button>
+                    <a href="#" class="btn primary"><i class="fas fa-plus"></i> زر مع أيقونة</a>
+                </div>
+                <pre><code>&lt;button class="btn primary"&gt;زر أساسي&lt;/button&gt;
+&lt;button class="btn secondary"&gt;زر ثانوي&lt;/button&gt;
+&lt;button class="btn outline"&gt;زر إطار&lt;/button&gt;
+&lt;button class="btn primary disabled"&gt;زر معطل&lt;/button&gt;
+&lt;a href="#" class="btn primary"&gt;&lt;i class="fas fa-plus"&gt;&lt;/i&gt; زر مع أيقونة&lt;/a&gt;</code></pre>
+            </div>
+
+            <div class="subsection">
+                <h3>حقول الإدخال (Inputs)</h3>
+                <div class="component-preview" style="flex-direction: column; align-items: flex-start;">
+                    <div class="form-group">
+                        <label for="textInput">حقل نصي</label>
+                        <input type="text" id="textInput" placeholder="أدخل نص هنا">
+                    </div>
+                    <div class="form-group error">
+                        <label for="emailInput">حقل بريد إلكتروني (خطأ)</label>
+                        <input type="email" id="emailInput" value="invalid@example.com">
+                        <span class="error-message">صيغة البريد الإلكتروني غير صحيحة.</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="selectInput">قائمة منسدلة</label>
+                        <select id="selectInput">
+                            <option value="">اختر خياراً</option>
+                            <option value="option1">الخيار الأول</option>
+                            <option value="option2">الخيار الثاني</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="textareaInput">مربع نص كبير</label>
+                        <textarea id="textareaInput" rows="4" placeholder="اكتب رسالتك هنا..."></textarea>
+                    </div>
+                </div>
+                <pre><code>&lt;div class="form-group"&gt;
+    &lt;label for="textInput"&gt;حقل نصي&lt;/label&gt;
+    &lt;input type="text" id="textInput" placeholder="أدخل نص هنا"&gt;
+&lt;/div&gt;
+
+&lt;div class="form-group error"&gt;
+    &lt;label for="emailInput"&gt;حقل بريد إلكتروني (خطأ)&lt;/label&gt;
+    &lt;input type="email" id="emailInput" value="invalid@example.com"&gt;
+    &lt;span class="error-message"&gt;صيغة البريد الإلكتروني غير صحيحة.&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;div class="form-group"&gt;
+    &lt;label for="selectInput"&gt;قائمة منسدلة&lt;/label&gt;
+    &lt;select id="selectInput"&gt;
+        &lt;option value=""&gt;اختر خياراً&lt;/option&gt;
+        &lt;option value="option1"&gt;الخيار الأول&lt;/option&gt;
+        &lt;option value="option2"&gt;الخيار الثاني&lt;/option&gt;
+    &lt;/select&gt;
+&lt;/div&gt;
+
+&lt;div class="form-group"&gt;
+    &lt;label for="textareaInput"&gt;مربع نص كبير&lt;/label&gt;
+    &lt;textarea id="textareaInput" rows="4" placeholder="اكتب رسالتك هنا..."&gt;&lt;/textarea&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+
+            <!-- Add more components here as needed -->
+
+        </section>
+
+        <section id="accessibility">
+            <h2>3. إرشادات الوصولية (Accessibility Guidelines)</h2>
+            <div class="subsection">
+                <h3>اتجاه النص (RTL/LTR)</h3>
+                <p>المنصة تدعم اتجاه النص من اليمين لليسار (RTL) بشكل افتراضي للغة العربية. يجب التأكد من أن جميع المكونات تتكيف بشكل صحيح مع هذا الاتجاه.</p>
+                <pre><code>&lt;html lang="ar" dir="rtl"&gt;</code></pre>
+            </div>
+            <div class="subsection">
+                <h3>تباين الألوان (Color Contrast)</h3>
+                <p>يجب أن يكون تباين الألوان بين النص والخلفية كافياً لضمان سهولة القراءة لجميع المستخدمين، بما يتوافق مع معايير WCAG.</p>
+                <p style="background: var(--samah-green); color: var(--samah-white); padding: 10px; border-radius: var(--radius-sm);">مثال: نص أبيض على خلفية خضراء (تباين جيد)</p>
+                <p style="background: var(--samah-light-gray); color: var(--samah-dark-gray); padding: 10px; border-radius: var(--radius-sm);">مثال: نص رمادي داكن على خلفية رمادية فاتحة (تباين جيد)</p>
+            </div>
+            <div class="subsection">
+                <h3>التنقل بلوحة المفاتيح (Keyboard Navigation)</h3>
+                <p>يجب أن تكون جميع العناصر التفاعلية قابلة للوصول والتفاعل باستخدام لوحة المفاتيح فقط (باستخدام Tab، Enter، Space).</p>
+            </div>
+            <div class="subsection">
+                <h3>قارئات الشاشة (Screen Readers)</h3>
+                <p>استخدام سمات ARIA (Accessible Rich Internet Applications) المناسبة لضمان أن قارئات الشاشة يمكنها تفسير محتوى ووظائف الواجهة بشكل صحيح.</p>
+                <pre><code>&lt;button aria-label="إضافة منتج جديد"&gt;</code></pre>
+            </div>
+        </section>
+
+        <section id="usage-guidelines">
+            <h2>4. إرشادات الاستخدام (Usage Guidelines)</h2>
+            <div class="subsection">
+                <h3>التناسق (Consistency)</h3>
+                <p>يجب استخدام المكونات والأنماط المحددة في هذا النظام بشكل متناسق عبر جميع صفحات وتدفقات المنصة لضمان تجربة مستخدم موحدة.</p>
+            </div>
+            <div class="subsection">
+                <h3>المرونة (Flexibility)</h3>
+                <p>تم تصميم المكونات لتكون مرنة وقابلة للتكيف مع سيناريوهات مختلفة، ولكن يجب الالتزام بالمبادئ الأساسية لنظام التصميم.</p>
+            </div>
+            <div class="subsection">
+                <h3>الوضع الليلي (Dark Mode)</h3>
+                <p>جميع المكونات تدعم الوضع الليلي. يجب التأكد من اختبار الواجهات في كلا الوضعين لضمان أفضل تجربة بصرية.</p>
+            </div>
+        </section>
+    </div>
+
+    <button class="dark-mode-toggle" aria-label="Toggle dark mode">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <script>
+        // Dark Mode Toggle
+        const darkModeToggle = document.querySelector('.dark-mode-toggle');
+        const body = document.body;
+
+        darkModeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            if (body.classList.contains('dark-mode')) {
+                localStorage.setItem('darkMode', 'enabled');
+                darkModeToggle.querySelector('i').classList.replace('fa-moon', 'fa-sun');
+            } else {
+                localStorage.setItem('darkMode', 'disabled');
+                darkModeToggle.querySelector('i').classList.replace('fa-sun', 'fa-moon');
+            }
+        });
+
+        // Apply dark mode on load if enabled previously
+        if (localStorage.getItem('darkMode') === 'enabled') {
+            body.classList.add('dark-mode');
+            darkModeToggle.querySelector('i').classList.replace('fa-moon', 'fa-sun');
+        }
+    </script>
+</body>
+</html>
+
+

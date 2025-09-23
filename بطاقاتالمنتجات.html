@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بطاقات المنتجات المحسنة - منصة سمح</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --samah-green: #01652f;
+            --samah-gold: #c1a35f;
+            --samah-white: #ffffff;
+            --samah-light-gray: #f8f8f8;
+            --samah-dark-gray: #4a4a4a;
+            --samah-bg-dark: #1a1a1a;
+            --samah-card-dark: #2a2a2a;
+            --samah-text-light: #f0f0f0;
+            --samah-error: #e74c3c;
+            --samah-success: #27ae60;
+            --samah-warning: #f39c12;
+            --samah-info: #3498db;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, var(--samah-light-gray) 0%, #e8e8e8 100%);
+            color: var(--samah-dark-gray);
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+
+        body.dark-mode {
+            background: linear-gradient(135deg, var(--samah-bg-dark) 0%, #0f0f0f 100%);
+            color: var(--samah-text-light);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            color: var(--samah-green);
+            margin-bottom: 10px;
+            font-weight: 900;
+        }
+
+        body.dark-mode .header h1 {
+            color: var(--samah-gold);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            color: var(--samah-dark-gray);
+        }
+
+        body.dark-mode .header p {
+            color: var(--samah-text-light);
+        }
+
+        /* Dark Mode Toggle */
+        .dark-mode-toggle {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: var(--samah-white);
+            border: 2px solid var(--samah-light-gray);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.3rem;
+            cursor: pointer;
+            color: var(--samah-dark-gray);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+        }
+
+        body.dark-mode .dark-mode-toggle {
+            background: var(--samah-card-dark);
+            border-color: #444;
+            color: var(--samah-text-light);
+        }
+
+        .dark-mode-toggle:hover {
+            transform: scale(1.1) rotate(180deg);
+            color: var(--samah-gold);
+        }
+
+        /* Product Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        /* Enhanced Product Card */
+        .product-card {
+            background: var(--samah-white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            border: 1px solid rgba(193, 163, 95, 0.2);
+        }
+
+        body.dark-mode .product-card {
+            background: var(--samah-card-dark);
+            border-color: rgba(193, 163, 95, 0.3);
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Product Image Container */
+        .product-image-container {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.05);
+        }
+
+        /* Dynamic Badges */
+        .product-badges {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            z-index: 5;
+        }
+
+        .badge {
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: white;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .badge.new {
+            background: var(--samah-success);
+        }
+
+        .badge.trusted {
+            background: var(--samah-gold);
+            color: var(--samah-green);
+        }
+
+        .badge.sale {
+            background: var(--samah-error);
+        }
+
+        .badge.exclusive {
+            background: #8e44ad;
+        }
+
+        /* Favorite & Compare Buttons */
+        .product-actions {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            z-index: 5;
+        }
+
+        .action-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            color: var(--samah-dark-gray);
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        body.dark-mode .action-btn {
+            background: rgba(42, 42, 42, 0.9);
+            color: var(--samah-text-light);
+        }
+
+        .action-btn:hover {
+            transform: scale(1.1);
+            background: var(--samah-gold);
+            color: var(--samah-green);
+        }
+
+        .action-btn.active {
+            background: var(--samah-error);
+            color: white;
+        }
+
+        /* Product Details */
+        .product-details {
+            padding: 20px;
+        }
+
+        .product-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--samah-dark-gray);
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+
+        body.dark-mode .product-name {
+            color: var(--samah-text-light);
+        }
+
+        /* Price Container */
+        .price-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .current-price {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--samah-gold);
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        .original-price {
+            font-size: 1.2rem;
+            color: #999;
+            text-decoration: line-through;
+        }
+
+        .discount-percent {
+            background: var(--samah-error);
+            color: white;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .min-order {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 12px;
+        }
+
+        body.dark-mode .min-order {
+            color: #aaa;
+        }
+
+        /* Availability Status */
+        .availability-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .availability-status.available {
+            color: var(--samah-success);
+        }
+
+        .availability-status.low-stock {
+            color: var(--samah-warning);
+        }
+
+        .availability-status.out-of-stock {
+            color: var(--samah-error);
+        }
+
+        .availability-icon {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: currentColor;
+        }
+
+        /* Colors & Sizes */
+        .product-options {
+            margin-bottom: 15px;
+        }
+
+        .option-group {
+            margin-bottom: 10px;
+        }
+
+        .option-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--samah-dark-gray);
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        body.dark-mode .option-label {
+            color: var(--samah-text-light);
+        }
+
+        .color-options {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .color-option {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid #ddd;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+
+        .color-option:hover,
+        .color-option.selected {
+            transform: scale(1.2);
+            border-color: var(--samah-green);
+        }
+
+        .color-option.selected::after {
+            content: '✓';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 0.7rem;
+            font-weight: bold;
+            text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.5);
+        }
+
+        .size-options {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .size-option {
+            padding: 4px 8px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            background: var(--samah-white);
+        }
+
+        body.dark-mode .size-option {
+            background: var(--samah-bg-dark);
+            border-color: #444;
+            color: var(--samah-text-light);
+        }
+
+        .size-option:hover,
+        .size-option.selected {
+            border-color: var(--samah-green);
+            background: var(--samah-green);
+            color: white;
+        }
+
+        /* Supplier Info */
+        .supplier-info {
+            background: var(--samah-light-gray);
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        body.dark-mode .supplier-info {
+            background: var(--samah-bg-dark);
+        }
+
+        .supplier-name {
+            font-weight: 700;
+            color: var(--samah-green);
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        body.dark-mode .supplier-name {
+            color: var(--samah-gold);
+        }
+
+        .supplier-name:hover {
+            color: var(--samah-gold);
+        }
+
+        .supplier-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            font-size: 0.8rem;
+        }
+
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .stat-label {
+            color: #666;
+        }
+
+        body.dark-mode .stat-label {
+            color: #aaa;
+        }
+
+        .stat-value {
+            font-weight: 700;
+            color: var(--samah-green);
+        }
+
+        body.dark-mode .stat-value {
+            color: var(--samah-gold);
+        }
+
+        /* Product Rating */
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .rating-stars {
+            display: flex;
+            gap: 2px;
+        }
+
+        .rating-stars .fas {
+            color: var(--samah-gold);
+            font-size: 0.9rem;
+        }
+
+        .rating-text {
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        body.dark-mode .rating-text {
+            color: #aaa;
+        }
+
+        /* Action Buttons */
+        .product-actions-bottom {
+            display: flex;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .btn {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--samah-green);
+            color: white;
+            flex: 1;
+        }
+
+        .btn-primary:hover {
+            background: #024a23;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--samah-gold);
+            color: var(--samah-green);
+            flex: 1;
+        }
+
+        .btn-secondary:hover {
+            background: #d4b76a;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--samah-green);
+            border: 2px solid var(--samah-green);
+        }
+
+        body.dark-mode .btn-outline {
+            color: var(--samah-gold);
+            border-color: var(--samah-gold);
+        }
+
+        .btn-outline:hover {
+            background: var(--samah-green);
+            color: white;
+        }
+
+        body.dark-mode .btn-outline:hover {
+            background: var(--samah-gold);
+            color: var(--samah-bg-dark);
+        }
+
+        /* Quantity Selector */
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .quantity-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--samah-dark-gray);
+        }
+
+        body.dark-mode .quantity-label {
+            color: var(--samah-text-light);
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            border: 2px solid var(--samah-light-gray);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        body.dark-mode .quantity-controls {
+            border-color: #444;
+        }
+
+        .quantity-btn {
+            width: 32px;
+            height: 32px;
+            border: none;
+            background: var(--samah-light-gray);
+            color: var(--samah-dark-gray);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        body.dark-mode .quantity-btn {
+            background: var(--samah-bg-dark);
+            color: var(--samah-text-light);
+        }
+
+        .quantity-btn:hover {
+            background: var(--samah-gold);
+            color: var(--samah-green);
+        }
+
+        .quantity-input {
+            width: 50px;
+            height: 32px;
+            border: none;
+            text-align: center;
+            font-weight: 600;
+            background: var(--samah-white);
+            color: var(--samah-dark-gray);
+        }
+
+        body.dark-mode .quantity-input {
+            background: var(--samah-card-dark);
+            color: var(--samah-text-light);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .product-card {
+                margin: 0 10px;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .header p {
+                font-size: 1rem;
+            }
+
+            .supplier-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .product-actions-bottom {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+
+            .product-details {
+                padding: 15px;
+            }
+
+            .current-price {
+                font-size: 1.5rem;
+            }
+
+            .dark-mode-toggle {
+                width: 45px;
+                height: 45px;
+                font-size: 1.1rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .product-card {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .product-card:nth-child(1) { animation-delay: 0.1s; }
+        .product-card:nth-child(2) { animation-delay: 0.2s; }
+        .product-card:nth-child(3) { animation-delay: 0.3s; }
+        .product-card:nth-child(4) { animation-delay: 0.4s; }
+
+        /* Accessibility */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        /* Focus styles */
+        .btn:focus,
+        .action-btn:focus,
+        .color-option:focus,
+        .size-option:focus {
+            outline: 2px solid var(--samah-gold);
+            outline-offset: 2px;
+        }
+
+        /* Reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Dark Mode Toggle -->
+    <button class="dark-mode-toggle" id="darkModeToggle" aria-label="تبديل الوضع الليلي">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <div class="container">
+        <div class="header">
+            <h1>بطاقات المنتجات المحسنة</h1>
+            <p>تصميم متطور لعرض المنتجات مع جميع المعلومات المطلوبة</p>
+        </div>
+
+        <div class="products-grid">
+            <!-- Product Card 1: قميص رجالي -->
+            <div class="product-card">
+                <div class="product-image-container">
+                    <img src="/home/ubuntu/images/product1_shirt.png" alt="قميص رجالي أبيض" class="product-image">
+                    
+                    <!-- Dynamic Badges -->
+                    <div class="product-badges">
+                        <span class="badge new">جديد</span>
+                        <span class="badge trusted">موثوق</span>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="product-actions">
+                        <button class="action-btn favorite-btn" aria-label="إضافة للمفضلة">
+                            <i class="far fa-heart"></i>
+                        </button>
+                        <button class="action-btn compare-btn" aria-label="إضافة للمقارنة">
+                            <i class="fas fa-balance-scale"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="product-details">
+                    <h3 class="product-name">قميص رجالي كلاسيكي أبيض</h3>
+                    
+                    <!-- Price -->
+                    <div class="price-container">
+                        <span class="current-price">85 ريال</span>
+                        <span class="original-price">100 ريال</span>
+                        <span class="discount-percent">15% خصم</span>
+                    </div>
+
+                    <div class="min-order">الحد الأدنى: 10 قطع</div>
+
+                    <!-- Availability -->
+                    <div class="availability-status available">
+                        <div class="availability-icon"></div>
+                        <span>متوفر الآن</span>
+                    </div>
+
+                    <!-- Product Rating -->
+                    <div class="product-rating">
+                        <div class="rating-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <span class="rating-text">4.8 (124 تقييم)</span>
+                    </div>
+
+                    <!-- Product Options -->
+                    <div class="product-options">
+                        <div class="option-group">
+                            <label class="option-label">الألوان المتاحة:</label>
+                            <div class="color-options">
+                                <div class="color-option selected" style="background-color: #ffffff; border-color: #ddd;" title="أبيض"></div>
+                                <div class="color-option" style="background-color: #000000;" title="أسود"></div>
+                                <div class="color-option" style="background-color: #4169E1;" title="أزرق"></div>
+                                <div class="color-option" style="background-color: #808080;" title="رمادي"></div>
+                            </div>
+                        </div>
+
+                        <div class="option-group">
+                            <label class="option-label">المقاسات المتاحة:</label>
+                            <div class="size-options">
+                                <div class="size-option">S</div>
+                                <div class="size-option selected">M</div>
+                                <div class="size-option">L</div>
+                                <div class="size-option">XL</div>
+                                <div class="size-option">XXL</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Supplier Info -->
+                    <div class="supplier-info">
+                        <div class="supplier-name">مصنع الأناقة للملابس</div>
+                        <div class="supplier-stats">
+                            <div class="stat-item">
+                                <span class="stat-label">التجاوب:</span>
+                                <span class="stat-value">4.9/5</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">الطلبات:</span>
+                                <span class="stat-value">1,250</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">الإلغاء:</span>
+                                <span class="stat-value">1.2%</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">التقييم:</span>
+                                <span class="stat-value">4.8/5</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quantity Selector -->
+                    <div class="quantity-selector">
+                        <span class="quantity-label">الكمية:</span>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn" onclick="decreaseQuantity(this)">-</button>
+                            <input type="number" class="quantity-input" value="10" min="10">
+                            <button class="quantity-btn" onclick="increaseQuantity(this)">+</button>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="product-actions-bottom">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-shopping-cart"></i>
+                            إضافة للسلة
+                        </button>
+                        <button class="btn btn-secondary">
+                            <i class="fas fa-store"></i>
+                            زيارة المورد
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Card 2: فستان نسائي -->
+            <div class="product-card">
+                <div class="product-image-container">
+                    <img src="/home/ubuntu/images/product2_dress.png" alt="فستان نسائي أخضر" class="product-image">
+                    
+                    <!-- Dynamic Badges -->
+                    <div class="product-badges">
+                        <span class="badge sale">خصم</span>
+                        <span class="badge exclusive">حصري</span>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="product-actions">
+                        <button class="action-btn favorite-btn active" aria-label="إضافة للمفضلة">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                        <button class="action-btn compare-btn" aria-label="إضافة للمقارنة">
+                            <i class="fas fa-balance-scale"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="product-details">
+                    <h3 class="product-name">فستان نسائي أنيق للمناسبات</h3>
+                    
+                    <!-- Price -->
+                    <div class="price-container">
+                        <span class="current-price">150 ريال</span>
+                        <span class="original-price">200 ريال</span>
+                        <span class="discount-percent">25% خصم</span>
+                    </div>
+
+                    <div class="min-order">الحد الأدنى: 5 قطع</div>
+
+                    <!-- Availability -->
+                    <div class="availability-status low-stock">
+                        <div class="availability-icon"></div>
+                        <span>شبه نفاد (3 قطع متبقية)</span>
+                    </div>
+
+                    <!-- Product Rating -->
+                    <div class="product-rating">
+                        <div class="rating-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                        </div>
+                        <span class="rating-text">4.2 (89 تقييم)</span>
+                    </div>
+
+                    <!-- Product Options -->
+                    <div class="product-options">
+                        <div class="option-group">
+                            <label class="option-label">الألوان المتاحة:</label>
+                            <div class="color-options">
+                                <div class="color-option selected" style="background-color: #228B22;" title="أخضر"></div>
+                                <div class="color-option" style="background-color: #000080;" title="أزرق داكن"></div>
+                                <div class="color-option" style="background-color: #8B0000;" title="أحمر داكن"></div>
+                            </div>
+                        </div>
+
+                        <div class="option-group">
+                            <label class="option-label">المقاسات المتاحة:</label>
+                            <div class="size-options">
+                                <div class="size-option">XS</div>
+                                <div class="size-option selected">S</div>
+                                <div class="size-option">M</div>
+                                <div class="size-option">L</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Supplier Info -->
+                    <div class="supplier-info">
+                        <div class="supplier-name">دار الأزياء الراقية</div>
+                        <div class="supplier-stats">
+                            <div class="stat-item">
+                                <span class="stat-label">التجاوب:</span>
+                                <span class="stat-value">4.7/5</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">الطلبات:</span>
+                                <span class="stat-value">890</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">الإلغاء:</span>
+                                <span class="stat-value">2.1%</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">التقييم:</span>
+                                <span class="stat-value">4.6/5</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quantity Selector -->
+                    <div class="quantity-selector">
+                        <span class="quantity-label">الكمية:</span>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn" onclick="decreaseQuantity(this)">-</button>
+                            <input type="number" class="quantity-input" value="5" min="5">
+                            <button class="quantity-btn" onclick="increaseQuantity(this)">+</button>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="product-actions-bottom">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-shopping-cart"></i>
+                            إضافة للسلة
+                        </button>
+                        <button class="btn btn-secondary">
+                            <i class="fas fa-store"></i>
+                            زيارة المورد
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Card 3: جاكيت شتوي -->
+            <div class="product-card">
+                <div class="product-image-container">
+                    <img src="/home/ubuntu/images/product3_jacket.png" alt="جاكيت شتوي رمادي" class="product-image">
+                    
+                    <!-- Dynamic Badges -->
+                    <div class="product-badges">
+                        <span class="badge trusted">موثوق</span>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="product-actions">
+                        <button class="action-btn favorite-btn" aria-label="إضافة للمفضلة">
+                            <i class="far fa-heart"></i>
+                        </button>
+                        <button class="action-btn compare-btn" aria-label="إضافة للمقارنة">
+                            <i class="fas fa-balance-scale"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="product-details">
+                    <h3 class="product-name">جاكيت شتوي مبطن للرجال</h3>
+                    
+                    <!-- Price -->
+                    <div class="price-container">
+                        <span class="current-price">220 ريال</span>
+                    </div>
+
+                    <div class="min-order">الحد الأدنى: 8 قطع</div>
+
+                    <!-- Availability -->
+                    <div class="availability-status out-of-stock">
+                        <div class="availability-icon"></div>
+                        <span>غير متوفر مؤقتاً</span>
+                    </div>
+
+                    <!-- Product Rating -->
+                    <div class="product-rating">
+                        <div class="rating-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <span class="rating-text">4.9 (156 تقييم)</span>
+                    </div>
+
+                    <!-- Product Options -->
+                    <div class="product-options">
+                        <div class="option-group">
+                            <label class="option-label">الألوان المتاحة:</label>
+                            <div class="color-options">
+                                <div class="color-option selected" style="background-color: #696969;" title="رمادي"></div>
+                                <div class="color-option" style="background-color: #000000;" title="أسود"></div>
+                                <div class="color-option" style="background-color: #8B4513;" title="بني"></div>
+                            </div>
+                        </div>
+
+                        <div class="option-group">
+                            <label class="option-label">المقاسات المتاحة:</label>
+                            <div class="size-options">
+                                <div class="size-option">M</div>
+                                <div class="size-option selected">L</div>
+                                <div class="size-option">XL</div>
+                                <div class="size-option">XXL</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Supplier Info -->
+                    <div class="supplier-info">
+                        <div class="supplier-name">مؤسسة الدفء للملابس الشتوية</div>
+                        <div class="supplier-stats">
+                            <div class="stat-item">
+                                <span class="stat-label">التجاوب:</span>
+                                <span class="stat-value">4.8/5</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">الطلبات:</span>
+                                <span class="stat-value">2,100</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">الإلغاء:</span>
+                                <span class="stat-value">0.8%</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">التقييم:</span>
+                                <span class="stat-value">4.9/5</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="product-actions-bottom">
+                        <button class="btn btn-outline">
+                            <i class="fas fa-bell"></i>
+                            تنبيه عند التوفر
+                        </button>
+                        <button class="btn btn-secondary">
+                            <i class="fas fa-store"></i>
+                            زيارة المورد
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Card 4: مجموعة ملابس أطفال -->
+            <div class="product-card">
+                <div class="product-image-container">
+                    <img src="/home/ubuntu/upload/تنزيل.jpg" alt="مجموعة ملابس أطفال" class="product-image">
+                    
+                    <!-- Dynamic Badges -->
+                    <div class="product-badges">
+                        <span class="badge new">جديد</span>
+                        <span class="badge sale">خصم</span>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="product-actions">
+                        <button class="action-btn favorite-btn" aria-label="إضافة للمفضلة">
+                            <i class="far fa-heart"></i>
+                        </button>
+                        <button class="action-btn compare-btn" aria-label="إضافة للمقارنة">
+                            <i class="fas fa-balance-scale"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="product-details">
+                    <h3 class="product-name">مجموعة ملابس أطفال صيفية</h3>
+                    
+                    <!-- Price -->
+                    <div class="price-container">
+                        <span class="current-price">65 ريال</span>
+                        <span class="original-price">80 ريال</span>
+                        <span class="discount-percent">19% خصم</span>
+                    </div>
+
+                    <div class="min-order">الحد الأدنى: 12 قطعة</div>
+
+                    <!-- Availability -->
+                    <div class="availability-status available">
+                        <div class="availability-icon"></div>
+                        <span>متوفر الآن</span>
+                    </div>
+
+                    <!-- Product Rating -->
+                    <div class="product-rating">
+                        <div class="rating-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                        </div>
+                        <span class="rating-text">4.3 (67 تقييم)</span>
+                    </div>
+
+                    <!-- Product Options -->
+                    <div class="product-options">
+                        <div class="option-group">
+                            <label class="option-label">الألوان المتاحة:</label>
+                            <div class="color-options">
+                                <div class="color-option selected" style="background-color: #87CEEB;" title="أزرق فاتح"></div>
+                                <div class="color-option" style="background-color: #FFB6C1;" title="وردي فاتح"></div>
+                                <div class="color-option" style="background-color: #98FB98;" title="أخضر فاتح"></div>
+                                <div class="color-option" style="background-color: #F0E68C;" title="أصفر فاتح"></div>
+                            </div>
+                        </div>
+
+                        <div class="option-group">
+                            <label class="option-label">المقاسات المتاحة:</label>
+                            <div class="size-options">
+                                <div class="size-option">6M</div>
+                                <div class="size-option selected">12M</div>
+                                <div class="size-option">18M</div>
+                                <div class="size-option">24M</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Supplier Info -->
+                    <div class="supplier-info">
+                        <div class="supplier-name">عالم الطفولة للملابس</div>
+                        <div class="supplier-stats">
+                            <div class="stat-item">
+                                <span class="stat-label">التجاوب:</span>
+                                <span class="stat-value">4.6/5</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">الطلبات:</span>
+                                <span class="stat-value">650</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">الإلغاء:</span>
+                                <span class="stat-value">1.8%</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">التقييم:</span>
+                                <span class="stat-value">4.5/5</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quantity Selector -->
+                    <div class="quantity-selector">
+                        <span class="quantity-label">الكمية:</span>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn" onclick="decreaseQuantity(this)">-</button>
+                            <input type="number" class="quantity-input" value="12" min="12">
+                            <button class="quantity-btn" onclick="increaseQuantity(this)">+</button>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="product-actions-bottom">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-shopping-cart"></i>
+                            إضافة للسلة
+                        </button>
+                        <button class="btn btn-secondary">
+                            <i class="fas fa-store"></i>
+                            زيارة المورد
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Dark Mode Toggle
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const body = document.body;
+
+        darkModeToggle.addEventListener('click', function() {
+            body.classList.toggle('dark-mode');
+            const isDarkMode = body.classList.contains('dark-mode');
+            
+            if (isDarkMode) {
+                localStorage.setItem('darkMode', 'enabled');
+                darkModeToggle.querySelector('i').classList.replace('fa-moon', 'fa-sun');
+            } else {
+                localStorage.setItem('darkMode', 'disabled');
+                darkModeToggle.querySelector('i').classList.replace('fa-sun', 'fa-moon');
+            }
+        });
+
+        // Check for saved dark mode preference
+        if (localStorage.getItem('darkMode') === 'enabled') {
+            body.classList.add('dark-mode');
+            darkModeToggle.querySelector('i').classList.replace('fa-moon', 'fa-sun');
+        }
+
+        // Favorite Button Toggle
+        document.querySelectorAll('.favorite-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                this.classList.toggle('active');
+                const icon = this.querySelector('i');
+                if (this.classList.contains('active')) {
+                    icon.classList.replace('far', 'fas');
+                } else {
+                    icon.classList.replace('fas', 'far');
+                }
+            });
+        });
+
+        // Compare Button Toggle
+        document.querySelectorAll('.compare-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                this.classList.toggle('active');
+                // Here you would add logic to manage comparison list
+                console.log('Product added/removed from comparison');
+            });
+        });
+
+        // Color Selection
+        document.querySelectorAll('.color-option').forEach(option => {
+            option.addEventListener('click', function() {
+                // Remove selected class from siblings
+                this.parentElement.querySelectorAll('.color-option').forEach(opt => {
+                    opt.classList.remove('selected');
+                });
+                // Add selected class to clicked option
+                this.classList.add('selected');
+            });
+        });
+
+        // Size Selection
+        document.querySelectorAll('.size-option').forEach(option => {
+            option.addEventListener('click', function() {
+                // Remove selected class from siblings
+                this.parentElement.querySelectorAll('.size-option').forEach(opt => {
+                    opt.classList.remove('selected');
+                });
+                // Add selected class to clicked option
+                this.classList.add('selected');
+            });
+        });
+
+        // Quantity Controls
+        function increaseQuantity(btn) {
+            const input = btn.previousElementSibling;
+            const currentValue = parseInt(input.value);
+            const minValue = parseInt(input.min);
+            input.value = currentValue + 1;
+        }
+
+        function decreaseQuantity(btn) {
+            const input = btn.nextElementSibling;
+            const currentValue = parseInt(input.value);
+            const minValue = parseInt(input.min);
+            if (currentValue > minValue) {
+                input.value = currentValue - 1;
+            }
+        }
+
+        // Supplier Name Click
+        document.querySelectorAll('.supplier-name').forEach(name => {
+            name.addEventListener('click', function() {
+                console.log('Navigate to supplier page:', this.textContent);
+                // Here you would navigate to the supplier page
+            });
+        });
+
+        // Add to Cart
+        document.querySelectorAll('.btn-primary').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const productCard = this.closest('.product-card');
+                const productName = productCard.querySelector('.product-name').textContent;
+                const quantity = productCard.querySelector('.quantity-input').value;
+                console.log(`Added ${quantity} of "${productName}" to cart`);
+                
+                // Visual feedback
+                this.innerHTML = '<i class="fas fa-check"></i> تم الإضافة';
+                this.style.background = 'var(--samah-success)';
+                
+                setTimeout(() => {
+                    this.innerHTML = '<i class="fas fa-shopping-cart"></i> إضافة للسلة';
+                    this.style.background = 'var(--samah-green)';
+                }, 2000);
+            });
+        });
+
+        // Visit Supplier
+        document.querySelectorAll('.btn-secondary').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const productCard = this.closest('.product-card');
+                const supplierName = productCard.querySelector('.supplier-name').textContent;
+                console.log('Visit supplier:', supplierName);
+                // Here you would navigate to the supplier page
+            });
+        });
+
+        // Notify When Available
+        document.querySelectorAll('.btn-outline').forEach(btn => {
+            if (btn.textContent.includes('تنبيه عند التوفر')) {
+                btn.addEventListener('click', function() {
+                    const productCard = this.closest('.product-card');
+                    const productName = productCard.querySelector('.product-name').textContent;
+                    console.log(`Set notification for: ${productName}`);
+                    
+                    // Visual feedback
+                    this.innerHTML = '<i class="fas fa-check"></i> تم التفعيل';
+                    this.style.background = 'var(--samah-success)';
+                    this.style.color = 'white';
+                    this.style.borderColor = 'var(--samah-success)';
+                    
+                    setTimeout(() => {
+                        this.innerHTML = '<i class="fas fa-bell"></i> تنبيه عند التوفر';
+                        this.style.background = 'transparent';
+                        this.style.color = 'var(--samah-green)';
+                        this.style.borderColor = 'var(--samah-green)';
+                    }, 3000);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
+

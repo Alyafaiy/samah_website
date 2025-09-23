@@ -3,147 +3,2545 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>لوحة تحكم المورد - منصة سمح B2B</title>
-    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/dashboard.css">
+    <title>لوحة المورد الاحترافية - منصة سمح</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --samah-green: #01652f;
+            --samah-gold: #c1a35f;
+            --samah-white: #ffffff;
+            --samah-light-gray: #f8f8f8;
+            --samah-text-black: #2c3e50;
+            --samah-text-gray: #7f8c8d;
+            --samah-red: #e74c3c;
+            --samah-blue: #3498db;
+            --samah-orange: #f39c12;
+            --samah-purple: #9b59b6;
+            --samah-success: #27ae60;
+            --samah-warning: #f1c40f;
+            --sidebar-width: 280px;
+            --header-height: 80px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: var(--samah-light-gray);
+            color: var(--samah-text-black);
+            overflow-x: hidden;
+        }
+
+        /* Header Styles */
+        .premium-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: var(--header-height);
+            background: var(--samah-white);
+            border-bottom: 2px solid var(--samah-gold);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 30px;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+            z-index: 1000;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .samah-logo {
+            width: 60px;
+            height: 60px;
+            background: var(--samah-green);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            color: var(--samah-white);
+            font-size: 20px;
+            box-shadow: 0 4px 15px rgba(1, 101, 47, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .samah-logo:hover {
+            transform: scale(1.05) rotate(5deg);
+        }
+
+        .business-info {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .business-name {
+            font-size: 24px;
+            font-weight: 900;
+            color: var(--samah-text-black);
+        }
+
+        .premium-badge {
+            background: linear-gradient(135deg, var(--samah-gold) 0%, #d4af37 100%);
+            color: var(--samah-white);
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .premium-badge:hover::after {
+            content: 'جميع الميزات المتقدمة متاحة ضمن سياسات منصة سمح';
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: var(--samah-text-black);
+            color: var(--samah-white);
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            white-space: nowrap;
+            z-index: 1001;
+            margin-top: 5px;
+        }
+
+        .rating-cards {
+            display: flex;
+            gap: 15px;
+        }
+
+        .rating-card {
+            background: var(--samah-white);
+            border: 2px solid var(--samah-gold);
+            border-radius: 50px;
+            padding: 8px 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            color: var(--samah-text-black);
+            box-shadow: 0 2px 10px rgba(193, 163, 95, 0.2);
+        }
+
+        .rating-icon {
+            color: var(--samah-gold);
+            font-size: 16px;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .view-page-btn {
+            background: linear-gradient(135deg, var(--samah-green) 0%, #01652f 100%);
+            color: var(--samah-white);
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-family: 'Tajawal', sans-serif;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(1, 101, 47, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .view-page-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(1, 101, 47, 0.4);
+        }
+
+        .header-note {
+            font-size: 11px;
+            color: var(--samah-text-gray);
+            text-align: center;
+            margin-top: 5px;
+            max-width: 200px;
+        }
+
+        .notification-btn {
+            position: relative;
+            background: var(--samah-white);
+            border: 2px solid var(--samah-gold);
+            color: var(--samah-gold);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .notification-btn:hover {
+            background: var(--samah-gold);
+            color: var(--samah-white);
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--samah-red);
+            color: var(--samah-white);
+            border-radius: 50%;
+            width: 22px;
+            height: 22px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            position: fixed;
+            top: var(--header-height);
+            right: 0;
+            width: var(--sidebar-width);
+            height: calc(100vh - var(--header-height));
+            background: var(--samah-light-gray);
+            overflow-y: auto;
+            z-index: 999;
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            padding: 20px 0;
+        }
+
+        .menu-item {
+            margin: 3px 0;
+        }
+
+        .menu-link {
+            display: flex;
+            align-items: center;
+            padding: 15px 25px;
+            color: var(--samah-text-black);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border-right: 4px solid transparent;
+            font-weight: 500;
+            font-size: 15px;
+        }
+
+        .menu-link:hover {
+            background: var(--samah-white);
+            border-right-color: var(--samah-gold);
+            color: var(--samah-green);
+        }
+
+        .menu-link.active {
+            background: linear-gradient(135deg, rgba(193, 163, 95, 0.2) 0%, rgba(193, 163, 95, 0.1) 100%);
+            border-right-color: var(--samah-gold);
+            color: var(--samah-green);
+            font-weight: 600;
+        }
+
+        .menu-icon {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 15px;
+            font-size: 16px;
+            color: var(--samah-white);
+            background: linear-gradient(135deg, var(--samah-gold) 0%, var(--samah-green) 100%);
+        }
+
+        .menu-text {
+            flex: 1;
+        }
+
+        .menu-badge {
+            background: var(--samah-red);
+            color: var(--samah-white);
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .professional-only {
+            background: var(--samah-gold);
+        }
+
+        .support-btn {
+            margin: 20px;
+            background: var(--samah-green);
+            color: var(--samah-white);
+            border: none;
+            padding: 15px 20px;
+            border-radius: 15px;
+            font-family: 'Tajawal', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: 16px;
+        }
+
+        .support-btn:hover {
+            background: var(--samah-gold);
+            transform: translateY(-2px);
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-right: var(--sidebar-width);
+            margin-top: var(--header-height);
+            padding: 30px;
+            min-height: calc(100vh - var(--header-height));
+        }
+
+        .content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .page-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--samah-text-black);
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--samah-text-gray);
+            font-size: 14px;
+        }
+
+        /* Warning Banner */
+        .warning-banner {
+            background: linear-gradient(135deg, rgba(193, 163, 95, 0.1) 0%, rgba(193, 163, 95, 0.05) 100%);
+            border: 1px solid var(--samah-gold);
+            border-radius: 15px;
+            padding: 15px 20px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: var(--samah-text-black);
+            font-weight: 500;
+        }
+
+        .warning-icon {
+            color: var(--samah-gold);
+            font-size: 20px;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            background: var(--samah-green);
+            color: var(--samah-white);
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            font-family: 'Tajawal', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            position: relative;
+        }
+
+        .action-btn:hover {
+            background: var(--samah-gold);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(193, 163, 95, 0.3);
+        }
+
+        .action-btn.secondary {
+            background: var(--samah-white);
+            color: var(--samah-green);
+            border: 2px solid var(--samah-green);
+        }
+
+        .action-btn.secondary:hover {
+            background: var(--samah-green);
+            color: var(--samah-white);
+        }
+
+        .action-btn:hover::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            top: 100%;
+            right: 50%;
+            transform: translateX(50%);
+            background: var(--samah-text-black);
+            color: var(--samah-white);
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            white-space: nowrap;
+            z-index: 1001;
+            margin-top: 5px;
+        }
+
+        /* Products Table */
+        .products-table {
+            background: var(--samah-white);
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .table-header {
+            background: linear-gradient(135deg, var(--samah-green) 0%, #01652f 100%);
+            color: var(--samah-white);
+            padding: 20px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .table-title {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .table-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .table-btn {
+            background: rgba(255,255,255,0.2);
+            color: var(--samah-white);
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-family: 'Tajawal', sans-serif;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .table-btn:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .products-limit {
+            background: var(--samah-light-gray);
+            padding: 15px 25px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .limit-text {
+            font-size: 14px;
+            color: var(--samah-text-gray);
+            margin-bottom: 8px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(135deg, var(--samah-green) 0%, var(--samah-gold) 100%);
+            width: 65%;
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+
+        .featured-products {
+            background: linear-gradient(135deg, rgba(193, 163, 95, 0.1) 0%, rgba(193, 163, 95, 0.05) 100%);
+            border: 1px solid var(--samah-gold);
+            border-radius: 15px;
+            padding: 20px 25px;
+            margin-bottom: 20px;
+        }
+
+        .featured-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--samah-text-black);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .featured-icon {
+            color: var(--samah-gold);
+        }
+
+        .featured-note {
+            font-size: 13px;
+            color: var(--samah-text-gray);
+            margin-bottom: 15px;
+        }
+
+        .featured-slots {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .featured-slot {
+            background: var(--samah-white);
+            border: 2px dashed var(--samah-gold);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            color: var(--samah-text-gray);
+            font-size: 14px;
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .featured-slot.filled {
+            border-style: solid;
+            background: linear-gradient(135deg, rgba(1, 101, 47, 0.05) 0%, rgba(193, 163, 95, 0.05) 100%);
+        }
+
+        /* Table Styles */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 15px;
+            text-align: right;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .data-table th {
+            background: var(--samah-light-gray);
+            font-weight: 600;
+            color: var(--samah-text-black);
+            font-size: 14px;
+        }
+
+        .data-table td {
+            font-size: 14px;
+            color: var(--samah-text-black);
+        }
+
+        .product-image {
+            width: 50px;
+            height: 50px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        .product-name {
+            font-weight: 600;
+            color: var(--samah-text-black);
+        }
+
+        .status-badge {
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .status-active {
+            background: rgba(39, 174, 96, 0.1);
+            color: var(--samah-success);
+        }
+
+        .status-low {
+            background: rgba(241, 196, 15, 0.1);
+            color: var(--samah-warning);
+        }
+
+        .status-out {
+            background: rgba(231, 76, 60, 0.1);
+            color: var(--samah-red);
+        }
+
+        .mini-chart {
+            width: 60px;
+            height: 30px;
+            background: linear-gradient(135deg, rgba(1, 101, 47, 0.1) 0%, rgba(193, 163, 95, 0.1) 100%);
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: var(--samah-green);
+        }
+
+        .table-actions-cell {
+            display: flex;
+            gap: 8px;
+        }
+
+        .table-action-btn {
+            background: none;
+            border: none;
+            color: var(--samah-text-gray);
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            font-size: 16px;
+            position: relative;
+        }
+
+        .table-action-btn:hover {
+            background: var(--samah-light-gray);
+            color: var(--samah-green);
+        }
+
+        .table-action-btn:hover::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            top: 100%;
+            right: 50%;
+            transform: translateX(50%);
+            background: var(--samah-text-black);
+            color: var(--samah-white);
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            white-space: nowrap;
+            z-index: 1001;
+            margin-top: 5px;
+        }
+
+        /* Orders Tabs */
+        .orders-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: var(--samah-white);
+            border: 2px solid var(--samah-light-gray);
+            color: var(--samah-text-gray);
+            padding: 12px 20px;
+            border-radius: 25px;
+            font-family: 'Tajawal', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+        }
+
+        .tab-btn:hover {
+            border-color: var(--samah-green);
+            color: var(--samah-green);
+        }
+
+        .tab-btn.active {
+            background: var(--samah-green);
+            border-color: var(--samah-green);
+            color: var(--samah-white);
+        }
+
+        .tab-badge {
+            background: rgba(255,255,255,0.2);
+            color: inherit;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .tab-btn.active .tab-badge {
+            background: rgba(255,255,255,0.3);
+        }
+
+        /* Status Dropdown */
+        .status-dropdown {
+            background: var(--samah-white);
+            border: 1px solid var(--samah-light-gray);
+            color: var(--samah-text-black);
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-family: 'Tajawal', sans-serif;
+            font-weight: 500;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .status-dropdown:hover {
+            border-color: var(--samah-green);
+        }
+
+        .status-dropdown:focus {
+            outline: none;
+            border-color: var(--samah-green);
+            box-shadow: 0 0 0 3px rgba(1, 101, 47, 0.1);
+        }
+
+        /* Orders Table */
+        .orders-table {
+            background: var(--samah-white);
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        /* Coupons Table */
+        .coupons-table {
+            background: var(--samah-white);
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .status-warning {
+            background: rgba(241, 196, 15, 0.1);
+            color: var(--samah-warning);
+        }
+
+        /* Messages & Chat Styles */
+        .messages-container {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 20px;
+            height: 600px;
+            background: var(--samah-white);
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+
+        .chat-list {
+            background: var(--samah-light-gray);
+            border-right: 1px solid #e0e0e0;
+            overflow-y: auto;
+        }
+
+        .chat-header {
+            padding: 20px;
+            background: var(--samah-white);
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-header h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--samah-text-black);
+        }
+
+        .chat-search-btn {
+            background: none;
+            border: none;
+            color: var(--samah-text-gray);
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .chat-search-btn:hover {
+            background: var(--samah-light-gray);
+            color: var(--samah-green);
+        }
+
+        .chat-item {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .chat-item:hover {
+            background: var(--samah-white);
+        }
+
+        .chat-item.active {
+            background: var(--samah-white);
+            border-right: 3px solid var(--samah-green);
+        }
+
+        .chat-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--samah-green);
+            color: var(--samah-white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            margin-left: 12px;
+        }
+
+        .chat-info {
+            flex: 1;
+        }
+
+        .chat-name {
+            font-weight: 600;
+            color: var(--samah-text-black);
+            margin-bottom: 4px;
+        }
+
+        .chat-last-message {
+            font-size: 13px;
+            color: var(--samah-text-gray);
+            margin-bottom: 2px;
+        }
+
+        .chat-time {
+            font-size: 11px;
+            color: var(--samah-text-gray);
+        }
+
+        .chat-badge {
+            background: var(--samah-red);
+            color: var(--samah-white);
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        .chat-window {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .chat-window-header {
+            padding: 20px;
+            background: var(--samah-white);
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-contact-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .contact-name {
+            font-weight: 600;
+            color: var(--samah-text-black);
+        }
+
+        .contact-status {
+            font-size: 12px;
+            color: var(--samah-success);
+        }
+
+        .chat-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-action-btn {
+            background: none;
+            border: none;
+            color: var(--samah-text-gray);
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .chat-action-btn:hover {
+            background: var(--samah-light-gray);
+            color: var(--samah-green);
+        }
+
+        .monitoring-warning {
+            background: linear-gradient(135deg, rgba(193, 163, 95, 0.1) 0%, rgba(193, 163, 95, 0.05) 100%);
+            border: 1px solid var(--samah-gold);
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--samah-text-black);
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .monitoring-icon {
+            color: var(--samah-gold);
+            animation: blink 2s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0.3; }
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background: #fafafa;
+        }
+
+        .message {
+            margin-bottom: 15px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .message.sent {
+            align-items: flex-end;
+        }
+
+        .message.received {
+            align-items: flex-start;
+        }
+
+        .message-content {
+            background: var(--samah-white);
+            padding: 12px 16px;
+            border-radius: 18px;
+            max-width: 70%;
+            font-size: 14px;
+            line-height: 1.4;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .message.sent .message-content {
+            background: var(--samah-green);
+            color: var(--samah-white);
+        }
+
+        .message-time {
+            font-size: 11px;
+            color: var(--samah-text-gray);
+            margin-top: 4px;
+            padding: 0 8px;
+        }
+
+        .system-message {
+            text-align: center;
+            margin: 20px 0;
+            padding: 10px;
+            background: rgba(1, 101, 47, 0.1);
+            border-radius: 10px;
+            color: var(--samah-green);
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .chat-input-container {
+            padding: 20px;
+            background: var(--samah-white);
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .chat-input-wrapper {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 1px solid #e0e0e0;
+            border-radius: 25px;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .chat-input:focus {
+            border-color: var(--samah-green);
+        }
+
+        .send-btn {
+            background: var(--samah-green);
+            border: none;
+            color: var(--samah-white);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .send-btn:hover {
+            background: var(--samah-gold);
+            transform: scale(1.05);
+        }
+
+        .chat-tools {
+            display: flex;
+            gap: 10px;
+        }
+
+        .tool-btn {
+            background: var(--samah-light-gray);
+            border: 1px solid #e0e0e0;
+            color: var(--samah-text-black);
+            padding: 8px 12px;
+            border-radius: 15px;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .tool-btn:hover {
+            background: var(--samah-green);
+            color: var(--samah-white);
+            border-color: var(--samah-green);
+        }
+
+        /* Payment & Shipping Styles */
+        .payment-section, .shipping-section, .payment-history {
+            background: var(--samah-white);
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--samah-light-gray);
+        }
+
+        .section-header h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--samah-text-black);
+        }
+
+        .section-note {
+            font-size: 13px;
+            color: var(--samah-text-gray);
+            background: rgba(193, 163, 95, 0.1);
+            padding: 8px 12px;
+            border-radius: 15px;
+            border: 1px solid var(--samah-gold);
+        }
+
+        .payment-methods, .shipping-companies {
+            display: grid;
+            gap: 15px;
+        }
+
+        .payment-method, .shipping-company {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            border: 2px solid var(--samah-light-gray);
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .payment-method:hover, .shipping-company:hover {
+            border-color: var(--samah-green);
+            box-shadow: 0 4px 15px rgba(1, 101, 47, 0.1);
+        }
+
+        .payment-icon, .company-logo {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: var(--samah-white);
+            margin-left: 15px;
+        }
+
+        .payment-icon.mada {
+            background: linear-gradient(135deg, #00a651 0%, #008f47 100%);
+        }
+
+        .payment-icon.visa {
+            background: linear-gradient(135deg, #1a1f71 0%, #0f1357 100%);
+        }
+
+        .payment-icon.apple-pay {
+            background: linear-gradient(135deg, #000000 0%, #333333 100%);
+        }
+
+        .payment-icon.tabby {
+            background: linear-gradient(135deg, #3ecf8e 0%, #2eb398 100%);
+        }
+
+        .payment-icon.tamara {
+            background: linear-gradient(135deg, #39b54a 0%, #2d8f3a 100%);
+        }
+
+        .company-logo {
+            background: linear-gradient(135deg, var(--samah-green) 0%, var(--samah-gold) 100%);
+        }
+
+        .company-logo.aramex {
+            background: linear-gradient(135deg, #ff6900 0%, #e55a00 100%);
+        }
+
+        .payment-info, .company-info {
+            flex: 1;
+        }
+
+        .payment-name, .company-name {
+            font-weight: 600;
+            color: var(--samah-text-black);
+            margin-bottom: 4px;
+        }
+
+        .payment-desc, .company-desc {
+            font-size: 13px;
+            color: var(--samah-text-gray);
+        }
+
+        .payment-toggle, .company-toggle {
+            margin-right: 15px;
+        }
+
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+            background: #ccc;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .toggle-switch::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            width: 20px;
+            height: 20px;
+            background: var(--samah-white);
+            border-radius: 50%;
+            transition: transform 0.3s ease;
+        }
+
+        input[type="checkbox"]:checked + .toggle-switch {
+            background: var(--samah-green);
+        }
+
+        input[type="checkbox"]:checked + .toggle-switch::after {
+            transform: translateX(-26px);
+        }
+
+        input[type="checkbox"] {
+            display: none;
+        }
+
+        .delivery-times {
+            margin-top: 25px;
+        }
+
+        .delivery-times h4 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--samah-text-black);
+            margin-bottom: 15px;
+        }
+
+        .city-delivery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .city-delivery-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 15px;
+            background: var(--samah-light-gray);
+            border-radius: 10px;
+        }
+
+        .city-name {
+            font-weight: 500;
+            color: var(--samah-text-black);
+        }
+
+        .delivery-select {
+            background: var(--samah-white);
+            border: 1px solid #e0e0e0;
+            color: var(--samah-text-black);
+            padding: 6px 10px;
+            border-radius: 8px;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .payment-history-table {
+            overflow-x: auto;
+        }
+
+        .payment-method-badge {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .mada-badge {
+            background: rgba(0, 166, 81, 0.1);
+            color: #00a651;
+        }
+
+        .tamara-badge {
+            background: rgba(57, 181, 74, 0.1);
+            color: #39b54a;
+        }
+
+        .export-btn {
+            background: var(--samah-green);
+            color: var(--samah-white);
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-family: 'Tajawal', sans-serif;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 14px;
+        }
+
+        .export-btn:hover {
+            background: var(--samah-gold);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .featured-slots {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            :root {
+                --sidebar-width: 0px;
+            }
+
+            .sidebar {
+                transform: translateX(100%);
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-right: 0;
+                padding: 20px;
+            }
+
+            .premium-header {
+                padding: 0 15px;
+            }
+
+            .header-right {
+                gap: 10px;
+            }
+
+            .business-name {
+                font-size: 18px;
+            }
+
+            .rating-cards {
+                display: none;
+            }
+
+            .view-page-btn {
+                padding: 10px 15px;
+                font-size: 14px;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .featured-slots {
+                grid-template-columns: 1fr;
+            }
+
+            .data-table {
+                font-size: 12px;
+            }
+
+            .data-table th,
+            .data-table td {
+                padding: 10px 8px;
+            }
+        }
+
+        /* Mobile Menu Toggle */
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--samah-green);
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-toggle {
+                display: block;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(1, 101, 47, 0.3);
+            border-radius: 50%;
+            border-top-color: var(--samah-green);
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Fade In Animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
 </head>
 <body>
-    <header class="main-header">
-        <div class="container">
-            <div class="logo">
-                <div class="logo-container">
-                    <div class="brand-ar-en">
-                        <span class="brand-ar">سمح</span>
-                        <span class="brand-en">Generous</span>
-                    </div>
+    <!-- Premium Header -->
+    <header class="premium-header">
+        <div class="header-right">
+            <button class="mobile-menu-toggle" onclick="toggleSidebar()">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <div class="samah-logo">سمح</div>
+            
+            <div class="business-info">
+                <div class="business-name">مورد سمح للملابس الجاهزة</div>
+                <div class="premium-badge">
+                    <i class="fas fa-star"></i>
+                    باقة محترفة
                 </div>
             </div>
-            <nav class="main-nav">
-                <ul>
-                    <li><a href="index.html">الرئيسية</a></li>
-                    <li><a href="products.html">المنتجات</a></li>
-                    <li><a href="cart.html">سلة التسوق</a></li>
-                    <li><a href="checkout.html">الدفع</a></li>
-                    <li><a href="login.html">تسجيل الدخول</a></li>
-                    <li><a href="register.html">التسجيل</a></li>
-                </ul>
-            </nav>
+            
+            <div class="rating-cards">
+                <div class="rating-card">
+                    <i class="fas fa-star rating-icon"></i>
+                    <span>4.8</span>
+                </div>
+                <div class="rating-card">
+                    <i class="fas fa-shopping-bag rating-icon"></i>
+                    <span>1,247</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="header-left">
+            <div style="text-align: center;">
+                <button class="view-page-btn">
+                    <i class="fas fa-eye"></i>
+                    زيارة الصفحة كما يراها الزبون
+                </button>
+                <div class="header-note">
+                    تخضع جميع التعديلات لمراجعة منصة سمح قبل الظهور للعملاء
+                </div>
+            </div>
+            
+            <button class="notification-btn">
+                <i class="fas fa-bell"></i>
+                <span class="notification-badge">7</span>
+            </button>
         </div>
     </header>
 
-    <div class="dashboard-container">
-        <aside class="sidebar">
-            <div class="user-info">
-                <img src="images/user1.jpg" alt="صورة المستخدم" class="user-avatar">
-                <h3>أحمد المورد</h3>
-                <p>مورد نشط</p>
+    <!-- Sidebar -->
+    <nav class="sidebar" id="sidebar">
+        <ul class="sidebar-menu">
+            <li class="menu-item">
+                <a href="#products" class="menu-link active" onclick="showSection('products')">
+                    <div class="menu-icon">
+                        <i class="fas fa-box"></i>
+                    </div>
+                    <span class="menu-text">لوحة تحكم المنتجات</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="#orders" class="menu-link" onclick="showSection('orders')">
+                    <div class="menu-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <span class="menu-text">إدارة الطلبات</span>
+                    <span class="menu-badge">24</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="#offers" class="menu-link" onclick="showSection('offers')">
+                    <div class="menu-icon">
+                        <i class="fas fa-tags"></i>
+                    </div>
+                    <span class="menu-text">العروض والتخفيضات</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="#messages" class="menu-link" onclick="showSection('messages')">
+                    <div class="menu-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <span class="menu-text">الرسائل والتفاوض</span>
+                    <span class="menu-badge">12</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="#shipping" class="menu-link" onclick="showSection('shipping')">
+                    <div class="menu-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <span class="menu-text">إعدادات الشحن والدفع</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="#reports" class="menu-link" onclick="showSection('reports')">
+                    <div class="menu-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <span class="menu-text">مركز التقارير الذكية</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="#reviews" class="menu-link" onclick="showSection('reviews')">
+                    <div class="menu-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <span class="menu-text">مركز تقييمات العملاء</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="#permissions" class="menu-link" onclick="showSection('permissions')">
+                    <div class="menu-icon">
+                        <i class="fas fa-users-cog"></i>
+                    </div>
+                    <span class="menu-text">إدارة الصلاحيات/المستخدمين</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="#addresses" class="menu-link" onclick="showSection('addresses')">
+                    <div class="menu-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <span class="menu-text">إدارة العناوين والمخازن</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="#policies" class="menu-link" onclick="showSection('policies')">
+                    <div class="menu-icon">
+                        <i class="fas fa-file-contract"></i>
+                    </div>
+                    <span class="menu-text">سياسات الاسترجاع/الاستبدال</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="#campaigns" class="menu-link" onclick="showSection('campaigns')">
+                    <div class="menu-icon">
+                        <i class="fas fa-bullhorn"></i>
+                    </div>
+                    <span class="menu-text">الحملات التسويقية</span>
+                    <span class="menu-badge professional-only">محترف</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="#training" class="menu-link" onclick="showSection('training')">
+                    <div class="menu-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <span class="menu-text">مركز التدريب والدعم</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="#activity" class="menu-link" onclick="showSection('activity')">
+                    <div class="menu-icon">
+                        <i class="fas fa-history"></i>
+                    </div>
+                    <span class="menu-text">سجل النشاطات</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="#suggestions" class="menu-link" onclick="showSection('suggestions')">
+                    <div class="menu-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <span class="menu-text">نظام الاقتراحات والتطوير</span>
+                </a>
+            </li>
+        </ul>
+        
+        <button class="support-btn">
+            <i class="fas fa-headset"></i>
+            الدعم
+        </button>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Products Section -->
+        <div id="products" class="content-section">
+            <div class="content-header">
+                <h2 class="page-title">لوحة تحكم المنتجات</h2>
+                <div class="breadcrumb">
+                    <i class="fas fa-home"></i>
+                    <span>الرئيسية</span>
+                    <i class="fas fa-chevron-left"></i>
+                    <span>المنتجات</span>
+                </div>
             </div>
-            <nav class="dashboard-nav">
-                <ul>
-                    <li><a href="supplier_dashboard.html" class="active"><i class="fas fa-tachometer-alt"></i> لوحة التحكم</a></li>
-                    <li><a href="supplier_settings_profile.html"><i class="fas fa-user"></i> ملفي الشخصي</a></li>
-                    <li><a href="supplier_product_management.html"><i class="fas fa-box"></i> إدارة المنتجات</a></li>
-                    <li><a href="supplier_order_management.html"><i class="fas fa-file-invoice"></i> إدارة الطلبات</a></li>
-                    <li><a href="supplier_billing_payments.html"><i class="fas fa-credit-card"></i> الفواتير والمدفوعات</a></li>
-                    <li><a href="supplier_chat_management.html"><i class="fas fa-comments"></i> إدارة المحادثات</a></li>
-                    <li><a href="supplier_marketing_tools.html"><i class="fas fa-bullhorn"></i> أدوات التسويق</a></li>
-                    <li><a href="supplier_subscription_management.html"><i class="fas fa-crown"></i> إدارة الاشتراك</a></li>
-                    <li><a href="supplier_reports_analytics.html"><i class="fas fa-chart-bar"></i> التقارير والتحليلات</a></li>
-                    <li><a href="support_complaints.html"><i class="fas fa-headset"></i> الدعم والشكاوى</a></li>
-                    <li><a href="#"><i class="fas fa-cog"></i> الإعدادات</a></li>
-                    <li><a href="login.html"><i class="fas fa-sign-out-alt"></i> تسجيل الخروج</a></li>
-                </ul>
-            </nav>
-        </aside>
 
-        <main class="dashboard-content">
-            <h1>لوحة تحكم المورد</h1>
-            <p class="smart-microcopy">مرحبًا بك في لوحة تحكم المورد الخاصة بك. تابع أداء عملك وإدارة منتجاتك وطلباتك بكفاءة.</p>
-
-            <div class="summary-cards-grid">
-                <div class="summary-card">
-                    <i class="fas fa-dollar-sign"></i>
-                    <h3>إجمالي المبيعات</h3>
-                    <p>15,750 ر.س</p>
-                </div>
-                <div class="summary-card">
-                    <i class="fas fa-chart-line"></i>
-                    <h3>صافي الأرباح</h3>
-                    <p>14,175 ر.س</p>
-                </div>
-                <div class="summary-card">
-                    <i class="fas fa-hourglass-half"></i>
-                    <h3>مدفوعات معلقة</h3>
-                    <p>2,350 ر.س</p>
-                </div>
-                <div class="summary-card">
-                    <i class="fas fa-box-open"></i>
-                    <h3>الطلبات الجديدة</h3>
-                    <p>12</p>
-                </div>
+            <!-- Warning Banner -->
+            <div class="warning-banner fade-in">
+                <i class="fas fa-shield-alt warning-icon"></i>
+                <span>جميع العمليات تخضع لمراجعة فريق سمح، ولن تظهر إلا بعد الموافقة.</span>
             </div>
 
-            <div class="dashboard-section">
-                <h2>أحدث الطلبات</h2>
+            <!-- Action Buttons -->
+            <div class="action-buttons fade-in">
+                <button class="action-btn" data-tooltip="كل إجراء يخضع لمراجعة منصة سمح">
+                    <i class="fas fa-plus"></i>
+                    إضافة منتج
+                </button>
+                <button class="action-btn secondary">
+                    <i class="fas fa-search"></i>
+                    بحث متقدم
+                </button>
+                <button class="action-btn secondary">
+                    <i class="fas fa-filter"></i>
+                    تصنيف
+                </button>
+            </div>
+
+            <!-- Products Table -->
+            <div class="products-table fade-in">
+                <div class="table-header">
+                    <h3 class="table-title">منتجاتي</h3>
+                    <div class="table-actions">
+                        <button class="table-btn">
+                            <i class="fas fa-download"></i>
+                            تصدير
+                        </button>
+                        <button class="table-btn">
+                            <i class="fas fa-cog"></i>
+                            إعدادات
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Products Limit -->
+                <div class="products-limit">
+                    <div class="limit-text">المنتجات المستخدمة: 65 من 100 (باقة محترفة)</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill"></div>
+                    </div>
+                </div>
+
+                <!-- Featured Products Section -->
+                <div class="featured-products">
+                    <div class="featured-title">
+                        <i class="fas fa-star featured-icon"></i>
+                        منتجات مميزة (3 منتجات أسبوعياً)
+                    </div>
+                    <div class="featured-note">
+                        يتم عرض المنتجات المميزة بعد موافقة الإدارة في الصفحة الرئيسية للمنصة
+                    </div>
+                    <div class="featured-slots">
+                        <div class="featured-slot filled">
+                            <i class="fas fa-tshirt" style="font-size: 24px; color: var(--samah-green);"></i>
+                            <div>قميص رجالي أنيق</div>
+                            <div style="font-size: 12px; color: var(--samah-success);">معتمد</div>
+                        </div>
+                        <div class="featured-slot">
+                            <i class="fas fa-plus" style="font-size: 24px; color: var(--samah-gold);"></i>
+                            <div>إضافة منتج مميز</div>
+                        </div>
+                        <div class="featured-slot">
+                            <i class="fas fa-plus" style="font-size: 24px; color: var(--samah-gold);"></i>
+                            <div>إضافة منتج مميز</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Products Data Table -->
                 <table class="data-table">
                     <thead>
                         <tr>
-                            <th>رقم الطلب</th>
-                            <th>المنتج</th>
-                            <th>الكمية</th>
-                            <th>الإجمالي</th>
-                            <th>الحالة</th>
-                            <th>الإجراءات</th>
+                            <th>صورة</th>
+                            <th>اسم المنتج</th>
+                            <th>مشاهدات</th>
+                            <th>مبيعات</th>
+                            <th>حالة المخزون</th>
+                            <th>الأداء</th>
+                            <th>إجراءات</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr>
-                            <td>#00123</td>
-                            <td>هاتف ذكي</td>
-                            <td>2</td>
-                            <td>999.98 ر.س</td>
-                            <td><span class="status-pending">قيد الانتظار</span></td>
-                            <td><button class="btn btn-sm btn-info">عرض</button></td>
+                            <td>
+                                <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTAiIGhlaWdodD0iNTAiIHZpZXdCb3g9IjAgMCA1MCA1MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjUwIiBoZWlnaHQ9IjUwIiByeD0iOCIgZmlsbD0iIzAxNjUyZiIvPgo8cGF0aCBkPSJNMTUgMjBIMzVWMzVIMTVWMjBaIiBmaWxsPSJ3aGl0ZSIvPgo8L3N2Zz4K" alt="منتج" class="product-image">
+                            </td>
+                            <td>
+                                <div class="product-name">قميص رجالي أنيق</div>
+                                <div style="font-size: 12px; color: var(--samah-text-gray);">SKU: SH001</div>
+                            </td>
+                            <td>1,247</td>
+                            <td>89</td>
+                            <td>
+                                <span class="status-badge status-active">متوفر (45)</span>
+                            </td>
+                            <td>
+                                <div class="mini-chart">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="table-actions-cell">
+                                    <button class="table-action-btn" data-tooltip="تعديل">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="table-action-btn" data-tooltip="إخفاء">
+                                        <i class="fas fa-eye-slash"></i>
+                                    </button>
+                                    <button class="table-action-btn" data-tooltip="تمييز">
+                                        <i class="fas fa-star"></i>
+                                    </button>
+                                    <button class="table-action-btn" data-tooltip="إعلان">
+                                        <i class="fas fa-bullhorn"></i>
+                                    </button>
+                                </div>
+                            </td>
                         </tr>
                         <tr>
-                            <td>#00122</td>
-                            <td>جهاز لوحي</td>
-                            <td>1</td>
-                            <td>750.00 ر.س</td>
-                            <td><span class="status-completed">مكتمل</span></td>
-                            <td><button class="btn btn-sm btn-info">عرض</button></td>
+                            <td>
+                                <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTAiIGhlaWdodD0iNTAiIHZpZXdCb3g9IjAgMCA1MCA1MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjUwIiBoZWlnaHQ9IjUwIiByeD0iOCIgZmlsbD0iI2MxYTM1ZiIvPgo8cGF0aCBkPSJNMTUgMjBIMzVWMzVIMTVWMjBaIiBmaWxsPSJ3aGl0ZSIvPgo8L3N2Zz4K" alt="منتج" class="product-image">
+                            </td>
+                            <td>
+                                <div class="product-name">فستان نسائي أنيق</div>
+                                <div style="font-size: 12px; color: var(--samah-text-gray);">SKU: DR002</div>
+                            </td>
+                            <td>892</td>
+                            <td>34</td>
+                            <td>
+                                <span class="status-badge status-low">شبه نفاد (8)</span>
+                            </td>
+                            <td>
+                                <div class="mini-chart">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="table-actions-cell">
+                                    <button class="table-action-btn" data-tooltip="تعديل">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="table-action-btn" data-tooltip="إخفاء">
+                                        <i class="fas fa-eye-slash"></i>
+                                    </button>
+                                    <button class="table-action-btn" data-tooltip="تمييز">
+                                        <i class="fas fa-star"></i>
+                                    </button>
+                                    <button class="table-action-btn" data-tooltip="إعلان">
+                                        <i class="fas fa-bullhorn"></i>
+                                    </button>
+                                </div>
+                            </td>
                         </tr>
                         <tr>
-                            <td>#00121</td>
-                            <td>سماعات رأس</td>
-                            <td>3</td>
-                            <td>450.00 ر.س</td>
-                            <td><button class="btn btn-sm btn-info">عرض</button></td>
+                            <td>
+                                <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTAiIGhlaWdodD0iNTAiIHZpZXdCb3g9IjAgMCA1MCA1MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjUwIiBoZWlnaHQ9IjUwIiByeD0iOCIgZmlsbD0iIzM0OThkYiIvPgo8cGF0aCBkPSJNMTUgMjBIMzVWMzVIMTVWMjBaIiBmaWxsPSJ3aGl0ZSIvPgo8L3N2Zz4K" alt="منتج" class="product-image">
+                            </td>
+                            <td>
+                                <div class="product-name">جاكيت رجالي كاجوال</div>
+                                <div style="font-size: 12px; color: var(--samah-text-gray);">SKU: JK003</div>
+                            </td>
+                            <td>456</td>
+                            <td>12</td>
+                            <td>
+                                <span class="status-badge status-out">غير متوفر</span>
+                            </td>
+                            <td>
+                                <div class="mini-chart">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="table-actions-cell">
+                                    <button class="table-action-btn" data-tooltip="تعديل">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="table-action-btn" data-tooltip="إخفاء">
+                                        <i class="fas fa-eye-slash"></i>
+                                    </button>
+                                    <button class="table-action-btn" data-tooltip="تمييز">
+                                        <i class="fas fa-star"></i>
+                                    </button>
+                                    <button class="table-action-btn" data-tooltip="إعلان">
+                                        <i class="fas fa-bullhorn"></i>
+                                    </button>
+                                </div>
+                            </td>
                         </tr>
                     </tbody>
                 </table>
             </div>
+        </div>
 
-            <div class="dashboard-section">
-                <h2>أداء المنتجات</h2>
-                <div class="chart-container">
-                    <!-- Chart will be rendered here by JS -->
-                    <img src="images/chart_placeholder.png" alt="مخطط أداء المنتجات" style="width: 100%; height: 300px; object-fit: contain;">
+        <!-- Orders Section -->
+        <div id="orders" class="content-section" style="display: none;">
+            <div class="content-header">
+                <h2 class="page-title">إدارة الطلبات</h2>
+                <div class="breadcrumb">
+                    <i class="fas fa-home"></i>
+                    <span>الرئيسية</span>
+                    <i class="fas fa-chevron-left"></i>
+                    <span>الطلبات</span>
                 </div>
             </div>
-        </main>
-    </div>
+            
+            <div class="warning-banner fade-in">
+                <i class="fas fa-shield-alt warning-icon"></i>
+                <span>جميع العمليات والمحادثات مراقبة لضمان الأمان واحترافية التعامل.</span>
+            </div>
 
-    <footer class="main-footer">
-        <div class="container">
-            <p>&copy; 2025 منصة سمح B2B. جميع الحقوق محفوظة.</p>
+            <!-- Orders Tabs -->
+            <div class="orders-tabs fade-in">
+                <button class="tab-btn active" onclick="showOrdersTab('pending')">
+                    <i class="fas fa-clock"></i>
+                    قيد التنفيذ
+                    <span class="tab-badge">15</span>
+                </button>
+                <button class="tab-btn" onclick="showOrdersTab('shipped')">
+                    <i class="fas fa-truck"></i>
+                    تم الشحن
+                    <span class="tab-badge">8</span>
+                </button>
+                <button class="tab-btn" onclick="showOrdersTab('completed')">
+                    <i class="fas fa-check-circle"></i>
+                    مكتمل
+                    <span class="tab-badge">156</span>
+                </button>
+            </div>
+
+            <!-- Orders Table -->
+            <div class="orders-table fade-in">
+                <div class="table-header">
+                    <h3 class="table-title">الطلبات قيد التنفيذ</h3>
+                    <div class="table-actions">
+                        <button class="table-btn">
+                            <i class="fas fa-download"></i>
+                            تصدير
+                        </button>
+                        <button class="table-btn">
+                            <i class="fas fa-filter"></i>
+                            فلترة
+                        </button>
+                    </div>
+                </div>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>رقم الطلب</th>
+                            <th>اسم العميل</th>
+                            <th>المنتجات</th>
+                            <th>المبلغ</th>
+                            <th>الحالة</th>
+                            <th>التاريخ</th>
+                            <th>إجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div style="font-weight: 600; color: var(--samah-green);">#ORD-001247</div>
+                            </td>
+                            <td>
+                                <div style="font-weight: 600;">أحمد محمد</div>
+                                <div style="font-size: 12px; color: var(--samah-text-gray);">الرياض</div>
+                            </td>
+                            <td>
+                                <div>قميص رجالي × 2</div>
+                                <div style="font-size: 12px; color: var(--samah-text-gray);">+ منتج آخر</div>
+                            </td>
+                            <td>
+                                <div style="font-weight: 600;">450 ر.س</div>
+                            </td>
+                            <td>
+                                <select class="status-dropdown" onchange="updateOrderStatus(this)">
+                                    <option value="pending" selected>قيد التحضير</option>
+                                    <option value="ready">جاهز للشحن</option>
+                                    <option value="shipped">تم الشحن</option>
+                                    <option value="delivered">تم التسليم</option>
+                                </select>
+                            </td>
+                            <td>
+                                <div>2024/01/15</div>
+                                <div style="font-size: 12px; color: var(--samah-text-gray);">10:30 ص</div>
+                            </td>
+                            <td>
+                                <div class="table-actions-cell">
+                                    <button class="table-action-btn" data-tooltip="طباعة فاتورة" onclick="printInvoice()">
+                                        <i class="fas fa-print"></i>
+                                    </button>
+                                    <button class="table-action-btn" data-tooltip="محادثة" onclick="openChat()">
+                                        <i class="fas fa-comments"></i>
+                                    </button>
+                                    <button class="table-action-btn" data-tooltip="دعم" onclick="contactSupport()">
+                                        <i class="fas fa-headset"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div style="font-weight: 600; color: var(--samah-green);">#ORD-001246</div>
+                            </td>
+                            <td>
+                                <div style="font-weight: 600;">فاطمة أحمد</div>
+                                <div style="font-size: 12px; color: var(--samah-text-gray);">جدة</div>
+                            </td>
+                            <td>
+                                <div>فستان نسائي × 1</div>
+                            </td>
+                            <td>
+                                <div style="font-weight: 600;">280 ر.س</div>
+                            </td>
+                            <td>
+                                <select class="status-dropdown" onchange="updateOrderStatus(this)">
+                                    <option value="pending">قيد التحضير</option>
+                                    <option value="ready" selected>جاهز للشحن</option>
+                                    <option value="shipped">تم الشحن</option>
+                                    <option value="delivered">تم التسليم</option>
+                                </select>
+                            </td>
+                            <td>
+                                <div>2024/01/15</div>
+                                <div style="font-size: 12px; color: var(--samah-text-gray);">09:15 ص</div>
+                            </td>
+                            <td>
+                                <div class="table-actions-cell">
+                                    <button class="table-action-btn" data-tooltip="طباعة فاتورة" onclick="printInvoice()">
+                                        <i class="fas fa-print"></i>
+                                    </button>
+                                    <button class="table-action-btn" data-tooltip="محادثة" onclick="openChat()">
+                                        <i class="fas fa-comments"></i>
+                                    </button>
+                                    <button class="table-action-btn" data-tooltip="دعم" onclick="contactSupport()">
+                                        <i class="fas fa-headset"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
         </div>
-    </footer>
 
-    <script src="js/script.js"></script>
-    <script src="js/dashboard.js"></script>
+        <!-- Offers Section -->
+        <div id="offers" class="content-section" style="display: none;">
+            <div class="content-header">
+                <h2 class="page-title">العروض والتخفيضات</h2>
+                <div class="breadcrumb">
+                    <i class="fas fa-home"></i>
+                    <span>الرئيسية</span>
+                    <i class="fas fa-chevron-left"></i>
+                    <span>العروض</span>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons fade-in">
+                <button class="action-btn" onclick="createCoupon()">
+                    <i class="fas fa-plus"></i>
+                    إنشاء كوبون جديد
+                </button>
+                <button class="action-btn secondary">
+                    <i class="fas fa-chart-line"></i>
+                    تحليل الأداء
+                </button>
+            </div>
+
+            <!-- Coupons Table -->
+            <div class="coupons-table fade-in">
+                <div class="table-header">
+                    <h3 class="table-title">الكوبونات والعروض</h3>
+                    <div class="table-actions">
+                        <button class="table-btn">
+                            <i class="fas fa-download"></i>
+                            تصدير
+                        </button>
+                    </div>
+                </div>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>اسم الكوبون</th>
+                            <th>نسبة الخصم</th>
+                            <th>تاريخ البداية</th>
+                            <th>تاريخ الانتهاء</th>
+                            <th>الاستخدامات</th>
+                            <th>الحالة</th>
+                            <th>إجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div style="font-weight: 600;">عرض الشتاء</div>
+                                <div style="font-size: 12px; color: var(--samah-text-gray);">WINTER2024</div>
+                            </td>
+                            <td>
+                                <div style="font-weight: 600; color: var(--samah-green);">20%</div>
+                            </td>
+                            <td>2024/01/01</td>
+                            <td>2024/03/31</td>
+                            <td>
+                                <div>47 / 100</div>
+                                <div class="progress-bar" style="width: 80px; height: 4px; margin-top: 5px;">
+                                    <div class="progress-fill" style="width: 47%;"></div>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="status-badge status-active">نشط</span>
+                            </td>
+                            <td>
+                                <div class="table-actions-cell">
+                                    <button class="table-action-btn" data-tooltip="تعديل">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="table-action-btn" data-tooltip="إيقاف">
+                                        <i class="fas fa-pause"></i>
+                                    </button>
+                                    <button class="table-action-btn" data-tooltip="حذف">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div style="font-weight: 600;">خصم العضوية</div>
+                                <div style="font-size: 12px; color: var(--samah-text-gray);">MEMBER15</div>
+                            </td>
+                            <td>
+                                <div style="font-weight: 600; color: var(--samah-green);">15%</div>
+                            </td>
+                            <td>2024/01/10</td>
+                            <td>2024/12/31</td>
+                            <td>
+                                <div>12 / 50</div>
+                                <div class="progress-bar" style="width: 80px; height: 4px; margin-top: 5px;">
+                                    <div class="progress-fill" style="width: 24%;"></div>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="status-badge status-warning">قيد المراجعة</span>
+                            </td>
+                            <td>
+                                <div class="table-actions-cell">
+                                    <button class="table-action-btn" data-tooltip="تعديل">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="table-action-btn" data-tooltip="إيقاف">
+                                        <i class="fas fa-pause"></i>
+                                    </button>
+                                    <button class="table-action-btn" data-tooltip="حذف">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Messages Section -->
+        <div id="messages" class="content-section" style="display: none;">
+            <div class="content-header">
+                <h2 class="page-title">الرسائل والتفاوض</h2>
+                <div class="breadcrumb">
+                    <i class="fas fa-home"></i>
+                    <span>الرئيسية</span>
+                    <i class="fas fa-chevron-left"></i>
+                    <span>الرسائل</span>
+                </div>
+            </div>
+
+            <div class="messages-container fade-in">
+                <!-- Chat List -->
+                <div class="chat-list">
+                    <div class="chat-header">
+                        <h3>المحادثات</h3>
+                        <button class="chat-search-btn">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="chat-item active">
+                        <div class="chat-avatar">أح</div>
+                        <div class="chat-info">
+                            <div class="chat-name">أحمد محمد</div>
+                            <div class="chat-last-message">أريد طلب كمية كبيرة من القمصان</div>
+                            <div class="chat-time">منذ 5 دقائق</div>
+                        </div>
+                        <div class="chat-badge">3</div>
+                    </div>
+                    
+                    <div class="chat-item">
+                        <div class="chat-avatar">فا</div>
+                        <div class="chat-info">
+                            <div class="chat-name">فاطمة أحمد</div>
+                            <div class="chat-last-message">متى سيتم شحن الطلب؟</div>
+                            <div class="chat-time">منذ ساعة</div>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-item">
+                        <div class="chat-avatar">مح</div>
+                        <div class="chat-info">
+                            <div class="chat-name">محمد علي</div>
+                            <div class="chat-last-message">شكراً لك على الخدمة الممتازة</div>
+                            <div class="chat-time">أمس</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chat Window -->
+                <div class="chat-window">
+                    <div class="chat-window-header">
+                        <div class="chat-contact-info">
+                            <div class="chat-avatar">أح</div>
+                            <div>
+                                <div class="contact-name">أحمد محمد</div>
+                                <div class="contact-status">متصل الآن</div>
+                            </div>
+                        </div>
+                        <div class="chat-actions">
+                            <button class="chat-action-btn" data-tooltip="إرسال عرض سعر PDF">
+                                <i class="fas fa-file-pdf"></i>
+                            </button>
+                            <button class="chat-action-btn" data-tooltip="إبلاغ عن إساءة">
+                                <i class="fas fa-flag"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Monitoring Warning -->
+                    <div class="monitoring-warning">
+                        <i class="fas fa-lock"></i>
+                        <span>جميع المحادثات مراقبة. يمنع تبادل وسائل التواصل أو بيانات دفع خارجية.</span>
+                        <i class="fas fa-eye monitoring-icon"></i>
+                    </div>
+
+                    <!-- Chat Messages -->
+                    <div class="chat-messages">
+                        <div class="message received">
+                            <div class="message-content">
+                                السلام عليكم، أريد طلب كمية كبيرة من القمصان الرجالية
+                            </div>
+                            <div class="message-time">10:30 ص</div>
+                        </div>
+                        
+                        <div class="message sent">
+                            <div class="message-content">
+                                وعليكم السلام، أهلاً وسهلاً. كم القطع المطلوبة؟
+                            </div>
+                            <div class="message-time">10:32 ص</div>
+                        </div>
+                        
+                        <div class="message received">
+                            <div class="message-content">
+                                حوالي 100 قطعة، هل يمكن عمل خصم؟
+                            </div>
+                            <div class="message-time">10:35 ص</div>
+                        </div>
+                        
+                        <div class="system-message">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>تم إرسال عرض سعر رسمي للعميل</span>
+                        </div>
+                    </div>
+
+                    <!-- Chat Input -->
+                    <div class="chat-input-container">
+                        <div class="chat-input-wrapper">
+                            <input type="text" class="chat-input" placeholder="اكتب رسالتك هنا..." id="chatInput">
+                            <button class="send-btn" onclick="sendMessage()">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                        <div class="chat-tools">
+                            <button class="tool-btn" onclick="sendQuote()">
+                                <i class="fas fa-file-invoice"></i>
+                                إرسال عرض سعر
+                            </button>
+                            <button class="tool-btn" onclick="convertToOrder()">
+                                <i class="fas fa-shopping-cart"></i>
+                                تحويل إلى طلب رسمي
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Shipping & Payment Section -->
+        <div id="shipping" class="content-section" style="display: none;">
+            <div class="content-header">
+                <h2 class="page-title">إعدادات الشحن والدفع</h2>
+                <div class="breadcrumb">
+                    <i class="fas fa-home"></i>
+                    <span>الرئيسية</span>
+                    <i class="fas fa-chevron-left"></i>
+                    <span>الشحن والدفع</span>
+                </div>
+            </div>
+
+            <!-- Payment Methods -->
+            <div class="payment-section fade-in">
+                <div class="section-header">
+                    <h3>طرق الدفع المتاحة</h3>
+                    <div class="section-note">جميع المدفوعات تتم عبر منصة سمح فقط</div>
+                </div>
+                
+                <div class="payment-methods">
+                    <div class="payment-method">
+                        <div class="payment-icon mada">
+                            <i class="fas fa-credit-card"></i>
+                        </div>
+                        <div class="payment-info">
+                            <div class="payment-name">مدى</div>
+                            <div class="payment-desc">البطاقات المصرفية السعودية</div>
+                        </div>
+                        <div class="payment-toggle">
+                            <input type="checkbox" id="mada" checked>
+                            <label for="mada" class="toggle-switch"></label>
+                        </div>
+                    </div>
+                    
+                    <div class="payment-method">
+                        <div class="payment-icon visa">
+                            <i class="fab fa-cc-visa"></i>
+                        </div>
+                        <div class="payment-info">
+                            <div class="payment-name">فيزا/ماستركارد</div>
+                            <div class="payment-desc">البطاقات الائتمانية الدولية</div>
+                        </div>
+                        <div class="payment-toggle">
+                            <input type="checkbox" id="visa" checked>
+                            <label for="visa" class="toggle-switch"></label>
+                        </div>
+                    </div>
+                    
+                    <div class="payment-method">
+                        <div class="payment-icon apple-pay">
+                            <i class="fab fa-apple-pay"></i>
+                        </div>
+                        <div class="payment-info">
+                            <div class="payment-name">Apple Pay</div>
+                            <div class="payment-desc">الدفع السريع عبر أجهزة آبل</div>
+                        </div>
+                        <div class="payment-toggle">
+                            <input type="checkbox" id="applepay">
+                            <label for="applepay" class="toggle-switch"></label>
+                        </div>
+                    </div>
+                    
+                    <div class="payment-method">
+                        <div class="payment-icon tabby">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <div class="payment-info">
+                            <div class="payment-name">تقسيط - تابي</div>
+                            <div class="payment-desc">اشتر الآن وادفع لاحقاً</div>
+                        </div>
+                        <div class="payment-toggle">
+                            <input type="checkbox" id="tabby" checked>
+                            <label for="tabby" class="toggle-switch"></label>
+                        </div>
+                    </div>
+                    
+                    <div class="payment-method">
+                        <div class="payment-icon tamara">
+                            <i class="fas fa-credit-card"></i>
+                        </div>
+                        <div class="payment-info">
+                            <div class="payment-name">تقسيط - تمارا</div>
+                            <div class="payment-desc">قسط مشترياتك على 3 أشهر</div>
+                        </div>
+                        <div class="payment-toggle">
+                            <input type="checkbox" id="tamara" checked>
+                            <label for="tamara" class="toggle-switch"></label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Shipping Settings -->
+            <div class="shipping-section fade-in">
+                <div class="section-header">
+                    <h3>إعدادات الشحن</h3>
+                    <div class="section-note">اختر شركات الشحن المعتمدة وحدد مدة التوصيل</div>
+                </div>
+                
+                <div class="shipping-companies">
+                    <div class="shipping-company">
+                        <div class="company-logo">
+                            <i class="fas fa-truck"></i>
+                        </div>
+                        <div class="company-info">
+                            <div class="company-name">سمح إكسبريس</div>
+                            <div class="company-desc">الشحن السريع - 1-2 يوم عمل</div>
+                        </div>
+                        <div class="company-toggle">
+                            <input type="checkbox" id="samah-express" checked>
+                            <label for="samah-express" class="toggle-switch"></label>
+                        </div>
+                    </div>
+                    
+                    <div class="shipping-company">
+                        <div class="company-logo aramex">
+                            <i class="fas fa-shipping-fast"></i>
+                        </div>
+                        <div class="company-info">
+                            <div class="company-name">أرامكس</div>
+                            <div class="company-desc">الشحن العادي - 3-5 أيام عمل</div>
+                        </div>
+                        <div class="company-toggle">
+                            <input type="checkbox" id="aramex">
+                            <label for="aramex" class="toggle-switch"></label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Delivery Times by City -->
+                <div class="delivery-times">
+                    <h4>مدة التوصيل حسب المدينة</h4>
+                    <div class="city-delivery-grid">
+                        <div class="city-delivery-item">
+                            <div class="city-name">الرياض</div>
+                            <select class="delivery-select">
+                                <option value="1-2">1-2 يوم</option>
+                                <option value="2-3">2-3 أيام</option>
+                                <option value="3-5">3-5 أيام</option>
+                            </select>
+                        </div>
+                        <div class="city-delivery-item">
+                            <div class="city-name">جدة</div>
+                            <select class="delivery-select">
+                                <option value="1-2">1-2 يوم</option>
+                                <option value="2-3" selected>2-3 أيام</option>
+                                <option value="3-5">3-5 أيام</option>
+                            </select>
+                        </div>
+                        <div class="city-delivery-item">
+                            <div class="city-name">الدمام</div>
+                            <select class="delivery-select">
+                                <option value="2-3">2-3 أيام</option>
+                                <option value="3-5" selected>3-5 أيام</option>
+                                <option value="5-7">5-7 أيام</option>
+                            </select>
+                        </div>
+                        <div class="city-delivery-item">
+                            <div class="city-name">المدن الأخرى</div>
+                            <select class="delivery-select">
+                                <option value="3-5">3-5 أيام</option>
+                                <option value="5-7" selected>5-7 أيام</option>
+                                <option value="7-10">7-10 أيام</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payment History -->
+            <div class="payment-history fade-in">
+                <div class="section-header">
+                    <h3>سجل المدفوعات</h3>
+                    <button class="export-btn">
+                        <i class="fas fa-download"></i>
+                        تصدير
+                    </button>
+                </div>
+                
+                <div class="payment-history-table">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>رقم العملية</th>
+                                <th>التاريخ</th>
+                                <th>المبلغ</th>
+                                <th>طريقة الدفع</th>
+                                <th>الحالة</th>
+                                <th>رقم الطلب</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#PAY-001247</td>
+                                <td>2024/01/15</td>
+                                <td>450 ر.س</td>
+                                <td>
+                                    <div class="payment-method-badge mada-badge">
+                                        <i class="fas fa-credit-card"></i>
+                                        مدى
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="status-badge status-active">مكتمل</span>
+                                </td>
+                                <td>#ORD-001247</td>
+                            </tr>
+                            <tr>
+                                <td>#PAY-001246</td>
+                                <td>2024/01/15</td>
+                                <td>280 ر.س</td>
+                                <td>
+                                    <div class="payment-method-badge tamara-badge">
+                                        <i class="fas fa-calendar-alt"></i>
+                                        تمارا
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="status-badge status-active">مكتمل</span>
+                                </td>
+                                <td>#ORD-001246</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add similar structure for other sections -->
+    </main>
+
+    <script>
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Fade in animation
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.fade-in').forEach(element => {
+                observer.observe(element);
+            });
+        });
+
+        // Toggle sidebar for mobile
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('open');
+        }
+
+        // Show section
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.style.display = 'none';
+            });
+
+            // Show selected section
+            document.getElementById(sectionId).style.display = 'block';
+
+            // Update active menu item
+            document.querySelectorAll('.menu-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            document.querySelector(`[href="#${sectionId}"]`).classList.add('active');
+
+            // Close sidebar on mobile
+            if (window.innerWidth <= 768) {
+                document.getElementById('sidebar').classList.remove('open');
+            }
+        }
+
+        // Notification handling
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            const bgColor = type === 'error' ? 'var(--samah-red)' : 'var(--samah-green)';
+            
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                background: ${bgColor};
+                color: white;
+                padding: 15px 20px;
+                border-radius: 8px;
+                box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+                z-index: 1001;
+                font-family: 'Tajawal', sans-serif;
+                font-weight: 600;
+                transform: translateX(100%);
+                transition: transform 0.3s ease;
+                max-width: 300px;
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.style.transform = 'translateX(0)';
+            }, 100);
+
+            setTimeout(() => {
+                notification.style.transform = 'translateX(100%)';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 4000);
+        }
+
+        // Close sidebar when clicking outside on mobile
+        document.addEventListener('click', function(event) {
+            const sidebar = document.getElementById('sidebar');
+            const toggle = document.querySelector('.mobile-menu-toggle');
+            
+            if (window.innerWidth <= 768 && 
+                !sidebar.contains(event.target) && 
+                !toggle.contains(event.target) && 
+                sidebar.classList.contains('open')) {
+                sidebar.classList.remove('open');
+            }
+        });
+
+        // Sample interactions
+        document.querySelectorAll('.table-action-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const action = this.getAttribute('data-tooltip');
+                showNotification(`تم ${action} المنتج بنجاح`);
+            });
+        });
+
+        document.querySelectorAll('.action-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const text = this.textContent.trim();
+                showNotification(`تم تنفيذ: ${text}`);
+            });
+        });
+    </script>
 </body>
 </html>
 

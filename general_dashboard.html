@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة المؤشرات العامة - لوحة تحكم سمح</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>لوحة المؤشرات العامة</h1>
+            <button class="dark-mode-toggle" id="darkModeToggle" aria-label="تبديل الوضع الليلي">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <i class="fas fa-users icon"></i>
+                <div class="value">1,234</div>
+                <div class="label">إجمالي الموردين</div>
+            </div>
+            <div class="kpi-card">
+                <i class="fas fa-store icon"></i>
+                <div class="value">567</div>
+                <div class="label">إجمالي التجار</div>
+            </div>
+            <div class="kpi-card">
+                <i class="fas fa-box-open icon"></i>
+                <div class="value">8,901</div>
+                <div class="label">إجمالي المنتجات</div>
+            </div>
+            <div class="kpi-card">
+                <i class="fas fa-shopping-cart icon"></i>
+                <div class="value">3,456</div>
+                <div class="label">إجمالي الطلبات</div>
+            </div>
+            <div class="kpi-card">
+                <i class="fas fa-dollar-sign icon"></i>
+                <div class="value">1.2M ر.س</div>
+                <div class="label">إجمالي الإيرادات</div>
+            </div>
+            <div class="kpi-card">
+                <i class="fas fa-chart-line icon"></i>
+                <div class="value">+15%</div>
+                <div class="label">نمو المبيعات (شهري)</div>
+            </div>
+        </div>
+
+        <div class="chart-section">
+            <div class="chart-card">
+                <h2>أداء المبيعات (آخر 6 أشهر)</h2>
+                <canvas id="salesChart"></canvas>
+            </div>
+            <div class="chart-card">
+                <h2>توزيع المنتجات حسب الفئة</h2>
+                <canvas id="productCategoryChart"></canvas>
+            </div>
+            <div class="chart-card">
+                <h2>حالة الطلبات</h2>
+                <canvas id="orderStatusChart"></canvas>
+            </div>
+            <div class="chart-card">
+                <h2>الموردون الجدد (شهريًا)</h2>
+                <canvas id="newSuppliersChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Chart.js initialization and update logic
+        document.addEventListener('DOMContentLoaded', function() {
+            const body = document.body;
+
+            // Function to update chart colors based on dark mode
+            function updateChartColors(chart) {
+                const isDarkMode = body.classList.contains('dark-mode');
+                const gridColor = isDarkMode ? '#444' : '#eee';
+                const textColor = isDarkMode ? 'var(--samah-text-light)' : 'var(--samah-dark-gray)';
+
+                if (chart.options.scales && chart.options.scales.y) {
+                    chart.options.scales.y.grid.color = gridColor;
+                    chart.options.scales.y.ticks.color = textColor;
+                }
+                if (chart.options.scales && chart.options.scales.x) {
+                    chart.options.scales.x.grid.color = gridColor;
+                    chart.options.scales.x.ticks.color = textColor;
+                }
+                if (chart.options.plugins && chart.options.plugins.legend && chart.options.plugins.legend.labels) {
+                    chart.options.plugins.legend.labels.color = textColor;
+                }
+                chart.update();
+            }
+
+            // Chart.js - Sales Chart
+            const salesCtx = document.getElementById('salesChart');
+            let salesChartInstance;
+            if (salesCtx) {
+                salesChartInstance = new Chart(salesCtx.getContext('2d'), {
+                    type: 'line',
+                    data: {
+                        labels: ['يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'],
+                        datasets: [{
+                            label: 'الإيرادات (ر.س)',
+                            data: [50000, 65000, 70000, 85000, 90000, 120000],
+                            borderColor: 'var(--samah-green)',
+                            backgroundColor: 'rgba(1, 101, 47, 0.2)',
+                            tension: 0.3,
+                            fill: true
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: {
+                                display: false
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                grid: {
+                                    color: body.classList.contains('dark-mode') ? '#444' : '#eee'
+                                },
+                                ticks: {
+                                    color: body.classList.contains('dark-mode') ? 'var(--samah-text-light)' : 'var(--samah-dark-gray)'
+                                }
+                            },
+                            x: {
+                                grid: {
+                                    color: body.classList.contains('dark-mode') ? '#444' : '#eee'
+                                },
+                                ticks: {
+                                    color: body.classList.contains('dark-mode') ? 'var(--samah-text-light)' : 'var(--samah-dark-gray)'
+                                }
+                            }
+                        }
+                    }
+                });
+                updateChartColors(salesChartInstance);
+            }
+
+            // Chart.js - Product Category Chart
+            const productCategoryCtx = document.getElementById('productCategoryChart');
+            let productCategoryChartInstance;
+            if (productCategoryCtx) {
+                productCategoryChartInstance = new Chart(productCategoryCtx.getContext('2d'), {
+                    type: 'pie',
+                    data: {
+                        labels: ['ملابس', 'أحذية', 'إكسسوارات', 'أخرى'],
+                        datasets: [{
+                            data: [3000, 1500, 1000, 500],
+                            backgroundColor: [
+                                'var(--samah-green)',
+                                'var(--samah-gold)',
+                                '#3498db', // Samah Info
+                                '#9b59b6' // Purple
+                            ],
+                            hoverOffset: 4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: {
+                                labels: {
+                                    color: body.classList.contains('dark-mode') ? 'var(--samah-text-light)' : 'var(--samah-dark-gray)'
+                                }
+                            }
+                        }
+                    }
+                });
+                updateChartColors(productCategoryChartInstance);
+            }
+
+            // Chart.js - Order Status Chart
+            const orderStatusCtx = document.getElementById('orderStatusChart');
+            let orderStatusChartInstance;
+            if (orderStatusCtx) {
+                orderStatusChartInstance = new Chart(orderStatusCtx.getContext('2d'), {
+                    type: 'bar',
+                    data: {
+                        labels: ['قيد الانتظار', 'تم الشحن', 'تم التسليم', 'ملغاة', 'مرتجعة'],
+                        datasets: [{
+                            label: 'عدد الطلبات',
+                            data: [500, 1200, 1500, 100, 50],
+                            backgroundColor: [
+                                'var(--samah-warning)',
+                                'var(--samah-info)',
+                                'var(--samah-success)',
+                                'var(--samah-error)',
+                                '#7f8c8d' // Gray
+                            ],
+                            borderColor: [
+                                'var(--samah-warning)',
+                                'var(--samah-info)',
+                                'var(--samah-success)',
+                                'var(--samah-error)',
+                                '#7f8c8d'
+                            ],
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: {
+                                display: false
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                grid: {
+                                    color: body.classList.contains('dark-mode') ? '#444' : '#eee'
+                                },
+                                ticks: {
+                                    color: body.classList.contains('dark-mode') ? 'var(--samah-text-light)' : 'var(--samah-dark-gray)'
+                                }
+                            },
+                            x: {
+                                grid: {
+                                    color: body.classList.contains('dark-mode') ? '#444' : '#eee'
+                                },
+                                ticks: {
+                                    color: body.classList.contains('dark-mode') ? 'var(--samah-text-light)' : 'var(--samah-dark-gray)'
+                                }
+                            }
+                        }
+                    }
+                });
+                updateChartColors(orderStatusChartInstance);
+            }
+
+            // Chart.js - New Suppliers Chart
+            const newSuppliersCtx = document.getElementById('newSuppliersChart');
+            let newSuppliersChartInstance;
+            if (newSuppliersCtx) {
+                newSuppliersChartInstance = new Chart(newSuppliersCtx.getContext('2d'), {
+                    type: 'line',
+                    data: {
+                        labels: ['يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'],
+                        datasets: [{
+                            label: 'موردون جدد',
+                            data: [10, 15, 12, 20, 18, 25],
+                            borderColor: 'var(--samah-gold)',
+                            backgroundColor: 'rgba(193, 163, 95, 0.2)',
+                            tension: 0.3,
+                            fill: true
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: {
+                                display: false
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                grid: {
+                                    color: body.classList.contains('dark-mode') ? '#444' : '#eee'
+                                },
+                                ticks: {
+                                    color: body.classList.contains('dark-mode') ? 'var(--samah-text-light)' : 'var(--samah-dark-gray)'
+                                }
+                            },
+                            x: {
+                                grid: {
+                                    color: body.classList.contains('dark-mode') ? '#444' : '#eee'
+                                },
+                                ticks: {
+                                    color: body.classList.contains('dark-mode') ? 'var(--samah-text-light)' : 'var(--samah-dark-gray)'
+                                }
+                            }
+                        }
+                    }
+                });
+                updateChartColors(newSuppliersChartInstance);
+            }
+
+            // Listen for dark mode changes from the main script
+            const observer = new MutationObserver(function(mutations) {
+                mutations.forEach(function(mutation) {
+                    if (mutation.attributeName === 'class') {
+                        if (salesChartInstance) updateChartColors(salesChartInstance);
+                        if (productCategoryChartInstance) updateChartColors(productCategoryChartInstance);
+                        if (orderStatusChartInstance) updateChartColors(orderStatusChartInstance);
+                        if (newSuppliersChartInstance) updateChartColors(newSuppliersChartInstance);
+                    }
+                });
+            });
+            observer.observe(body, { attributes: true });
+        });
+    </script>
+</body>
+</html>

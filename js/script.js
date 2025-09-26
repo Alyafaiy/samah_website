@@ -173,3 +173,27 @@ function showToast(message, type = 'info') {
         }, 300);
     }, 3000);
 }
+
+
+// Function to update chart colors based on dark mode (for external charts)
+function updateChartColors(chart) {
+    const body = document.body;
+    const isDarkMode = body.classList.contains(\'dark-mode\');
+    const gridColor = isDarkMode ? \'#444\' : \'#eee\';
+    const textColor = isDarkMode ? \'var(--samah-text-light)\' : \'var(--samah-dark-gray)\
+';
+
+    if (chart.options.scales && chart.options.scales.y) {
+        chart.options.scales.y.grid.color = gridColor;
+        chart.options.scales.y.ticks.color = textColor;
+    }
+    if (chart.options.scales && chart.options.scales.x) {
+        chart.options.scales.x.grid.color = gridColor;
+        chart.options.scales.x.ticks.color = textColor;
+    }
+    if (chart.options.plugins && chart.options.plugins.legend && chart.options.plugins.legend.labels) {
+        chart.options.plugins.legend.labels.color = textColor;
+    }
+    chart.update();
+}
+

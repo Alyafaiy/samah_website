@@ -192,6 +192,71 @@ body.dark-mode .main-nav a.active {
     color: var(--samah-dark-gray);
 }
 
+/* Dropdown Navigation */
+.dropdown {
+    position: relative;
+}
+
+.dropdown-toggle {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: var(--samah-white);
+    box-shadow: var(--shadow-lg);
+    border-radius: var(--radius-md);
+    min-width: 200px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+    z-index: 1000;
+    list-style: none;
+    padding: var(--space-sm) 0;
+}
+
+body.dark-mode .dropdown-menu {
+    background: var(--samah-card-dark);
+}
+
+.dropdown:hover .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.dropdown-menu li {
+    margin: 0;
+}
+
+.dropdown-menu a {
+    display: block;
+    padding: var(--space-md) var(--space-lg);
+    color: var(--samah-dark-gray);
+    text-decoration: none;
+    transition: background-color 0.3s;
+    border-radius: 0;
+}
+
+body.dark-mode .dropdown-menu a {
+    color: var(--samah-text-light);
+}
+
+.dropdown-menu a:hover {
+    background: var(--samah-light-gray);
+    color: var(--samah-green);
+}
+
+body.dark-mode .dropdown-menu a:hover {
+    background: var(--samah-bg-dark);
+    color: var(--samah-gold);
+}
+
 /* Buttons */
 .btn {
     display: inline-block;

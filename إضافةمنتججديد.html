@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إضافة منتج جديد - منصة سمح</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        :root {
+            --samah-green: #01652f;
+            --samah-gold: #c1a35f;
+            --samah-white: #ffffff;
+            --samah-light-gray: #f8f8f8;
+            --samah-dark-gray: #4a4a4a;
+            --samah-bg-dark: #1a1a1a;
+            --samah-card-dark: #2a2a2a;
+            --samah-text-light: #f0f0f0;
+            --samah-error-text: #a11b1b;
+            --samah-success-text: #27ae60;
+            --samah-info-text: #3498db;
+            --samah-warning-text: #f39c12;
+
+            /* Spacing */
+            --space-xs: 4px;
+            --space-sm: 8px;
+            --space-md: 16px;
+            --space-lg: 24px;
+            --space-xl: 32px;
+            --space-xxl: 48px;
+
+            /* Border Radius */
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --radius-full: 9999px;
+
+            /* Shadows */
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
+            --shadow-md: 0 3px 6px rgba(0, 0, 0, 0.16), 0 3px 6px rgba(0, 0, 0, 0.23);
+            --shadow-lg: 0 10px 20px rgba(0, 0, 0, 0.19), 0 6px 6px rgba(0, 0, 0, 0.23);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: var(--samah-light-gray);
+            color: var(--samah-dark-gray);
+            line-height: 1.6;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        body.dark-mode {
+            background: var(--samah-bg-dark);
+            color: var(--samah-text-light);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 50px auto;
+            padding: var(--space-xl);
+            background: var(--samah-white);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            transition: background-color 0.3s;
+        }
+
+        body.dark-mode .container {
+            background: var(--samah-card-dark);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: var(--samah-green);
+            text-align: center;
+            margin-bottom: var(--space-xl);
+            border-bottom: 2px solid var(--samah-gold);
+            padding-bottom: var(--space-md);
+        }
+
+        .wizard-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: var(--space-xl);
+            position: relative;
+        }
+
+        .wizard-steps::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #ddd;
+            z-index: 0;
+            transform: translateY(-50%);
+        }
+
+        .wizard-step {
+            flex: 1;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #ddd;
+            color: var(--samah-dark-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto var(--space-sm);
+            font-weight: 700;
+            transition: all 0.3s ease;
+            border: 2px solid #ddd;
+        }
+
+        .wizard-step.active .step-circle {
+            background: var(--samah-green);
+            color: var(--samah-white);
+            border-color: var(--samah-green);
+        }
+
+        .wizard-step.completed .step-circle {
+            background: var(--samah-gold);
+            color: var(--samah-white);
+            border-color: var(--samah-gold);
+        }
+
+        .step-title {
+            font-size: 0.9rem;
+            color: var(--samah-dark-gray);
+            transition: color 0.3s;
+        }
+
+        body.dark-mode .step-title {
+            color: var(--samah-text-light);
+        }
+
+        .wizard-step.active .step-title,
+        .wizard-step.completed .step-title {
+            color: var(--samah-green);
+            font-weight: 600;
+        }
+
+        .wizard-content {
+            padding: var(--space-xl);
+            border: 1px solid #eee;
+            border-radius: var(--radius-md);
+            background: var(--samah-light-gray);
+            transition: background-color 0.3s;
+        }
+
+        body.dark-mode .wizard-content {
+            background: var(--samah-bg-dark);
+            border-color: #333;
+        }
+
+        .form-group {
+            margin-bottom: var(--space-lg);
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: var(--space-sm);
+            font-weight: 600;
+            color: var(--samah-dark-gray);
+        }
+
+        body.dark-mode .form-group label {
+            color: var(--samah-text-light);
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="number"],
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: var(--radius-md);
+            font-size: 1rem;
+            font-family: 'Tajawal', sans-serif;
+            background: var(--samah-white);
+            color: var(--samah-dark-gray);
+            transition: border-color 0.3s, box-shadow 0.3s, background-color 0.3s;
+        }
+
+        body.dark-mode .form-group input,
+        body.dark-mode .form-group textarea,
+        body.dark-mode .form-group select {
+            background: var(--samah-bg-dark);
+            border-color: #444;
+            color: var(--samah-text-light);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--samah-green);
+            box-shadow: 0 0 0 3px rgba(1, 101, 47, 0.2);
+        }
+
+        .action-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: var(--space-xl);
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border-radius: var(--radius-full);
+            font-family: 'Tajawal', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-sm);
+            text-decoration: none;
+        }
+
+        .btn.primary {
+            background: var(--samah-green);
+            color: var(--samah-white);
+            border: none;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn.primary:hover {
+            background: var(--samah-gold);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn.secondary {
+            background: var(--samah-white);
+            color: var(--samah-green);
+            border: 2px solid var(--samah-green);
+            box-shadow: var(--shadow-sm);
+        }
+
+        body.dark-mode .btn.secondary {
+            background: var(--samah-card-dark);
+            color: var(--samah-text-light);
+            border-color: var(--samah-text-light);
+        }
+
+        .btn.secondary:hover {
+            background: var(--samah-green);
+            color: var(--samah-white);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Dark Mode Toggle */
+        .dark-mode-toggle {
+            position: fixed;
+            bottom: var(--space-xl);
+            left: var(--space-xl);
+            background: var(--samah-green);
+            color: var(--samah-white);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: var(--shadow-md);
+            transition: background-color 0.3s, transform 0.3s;
+            z-index: 1000;
+        }
+
+        .dark-mode-toggle:hover {
+            background: var(--samah-gold);
+            transform: scale(1.05);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                margin: 20px auto;
+                padding: var(--space-lg);
+            }
+            h1 {
+                font-size: 2rem;
+            }
+            .wizard-steps {
+                flex-wrap: wrap;
+                gap: var(--space-md);
+            }
+            .wizard-step {
+                flex-basis: 45%;
+            }
+            .action-buttons {
+                flex-direction: column;
+            }
+            .btn {
+                width: 100%;
+            }
+            .dark-mode-toggle {
+                bottom: var(--space-lg);
+                left: var(--space-lg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>إضافة منتج جديد</h1>
+
+        <div class="wizard-steps">
+            <div class="wizard-step active" data-step="1">
+                <div class="step-circle">1</div>
+                <div class="step-title">معلومات أساسية</div>
+            </div>
+            <div class="wizard-step" data-step="2">
+                <div class="step-circle">2</div>
+                <div class="step-title">المتغيرات (ألوان/مقاسات)</div>
+            </div>
+            <div class="wizard-step" data-step="3">
+                <div class="step-circle">3</div>
+                <div class="step-title">صور المنتج</div>
+            </div>
+            <div class="wizard-step" data-step="4">
+                <div class="step-circle">4</div>
+                <div class="step-title">المراجعة والنشر</div>
+            </div>
+        </div>
+
+        <div class="wizard-content" id="wizardContent">
+            <!-- Step 1: Basic Information -->
+            <div class="step-panel active" id="step1">
+                <h2>الخطوة 1: معلومات المنتج الأساسية</h2>
+                <div class="form-group">
+                    <label for="productName">اسم المنتج:</label>
+                    <input type="text" id="productName" placeholder="مثال: قميص رجالي كلاسيك" required>
+                </div>
+                <div class="form-group">
+                    <label for="productDescription">وصف المنتج:</label>
+                    <textarea id="productDescription" rows="6" placeholder="وصف تفصيلي للمنتج..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="productCategory">الفئة:</label>
+                    <select id="productCategory" required>
+                        <option value="">اختر فئة</option>
+                        <option value="men">ملابس رجالية</option>
+                        <option value="women">ملابس نسائية</option>
+                        <option value="kids">ملابس أطفال</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="productPrice">السعر (ر.س):</label>
+                    <input type="number" id="productPrice" placeholder="مثال: 150.00" step="0.01" required>
+                </div>
+            </div>
+
+            <!-- Step 2: Variations (Colors/Sizes) -->
+            <div class="step-panel" id="step2" style="display: none;">
+                <h2>الخطوة 2: المتغيرات (الألوان والمقاسات)</h2>
+                <p>هنا يمكنك إضافة الألوان والمقاسات المتاحة للمنتج.</p>
+                <!-- Dynamic fields for colors and sizes will be added here -->
+                <button type="button" class="btn primary" onclick="addVariation()">إضافة متغير</button>
+            </div>
+
+            <!-- Step 3: Product Images -->
+            <div class="step-panel" id="step3" style="display: none;">
+                <h2>الخطوة 3: صور المنتج</h2>
+                <p>قم بتحميل صور عالية الجودة لكل متغير من المنتج.</p>
+                <!-- Image upload fields will be added here -->
+                <div class="form-group">
+                    <label for="mainImage">صورة رئيسية للمنتج:</label>
+                    <input type="file" id="mainImage" accept="image/*">
+                </div>
+            </div>
+
+            <!-- Step 4: Review and Publish -->
+            <div class="step-panel" id="step4" style="display: none;">
+                <h2>الخطوة 4: المراجعة والنشر</h2>
+                <p>راجع جميع تفاصيل المنتج قبل النشر.</p>
+                <!-- Summary of entered data will be displayed here -->
+            </div>
+        </div>
+
+        <div class="action-buttons">
+            <button type="button" class="btn secondary" id="prevStep" style="display: none;">السابق</button>
+            <button type="button" class="btn primary" id="nextStep">التالي</button>
+            <button type="submit" class="btn primary" id="publishBtn" style="display: none;">نشر المنتج</button>
+        </div>
+    </div>
+
+    <button class="dark-mode-toggle" aria-label="Toggle dark mode">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <script>
+        // Dark Mode Toggle
+        const darkModeToggle = document.querySelector(".dark-mode-toggle");
+        const body = document.body;
+
+        darkModeToggle.addEventListener("click", () => {
+            body.classList.toggle("dark-mode");
+            if (body.classList.contains("dark-mode")) {
+                localStorage.setItem("darkMode", "enabled");
+                darkModeToggle.querySelector("i").classList.replace("fa-moon", "fa-sun");
+            } else {
+                localStorage.setItem("darkMode", "disabled");
+                darkModeToggle.querySelector("i").classList.replace("fa-sun", "fa-moon");
+            }
+        });
+
+        // Apply dark mode on load if enabled previously
+        if (localStorage.getItem("darkMode") === "enabled") {
+            body.classList.add("dark-mode");
+            darkModeToggle.querySelector("i").classList.replace("fa-moon", "fa-sun");
+        }
+
+        // Product Wizard Logic
+        let currentStep = 1;
+        const totalSteps = 4;
+
+        const wizardSteps = document.querySelectorAll(".wizard-step");
+        const stepPanels = document.querySelectorAll(".step-panel");
+        const prevBtn = document.getElementById("prevStep");
+        const nextBtn = document.getElementById("nextStep");
+        const publishBtn = document.getElementById("publishBtn");
+
+        function updateWizardUI() {
+            wizardSteps.forEach(step => {
+                const stepNum = parseInt(step.dataset.step);
+                if (stepNum === currentStep) {
+                    step.classList.add("active");
+                } else {
+                    step.classList.remove("active");
+                }
+                if (stepNum < currentStep) {
+                    step.classList.add("completed");
+                } else {
+                    step.classList.remove("completed");
+                }
+            });
+
+            stepPanels.forEach(panel => {
+                panel.style.display = "none";
+            });
+            document.getElementById(`step${currentStep}`).style.display = "block";
+
+            prevBtn.style.display = currentStep === 1 ? "none" : "inline-flex";
+            nextBtn.style.display = currentStep === totalSteps ? "none" : "inline-flex";
+            publishBtn.style.display = currentStep === totalSteps ? "inline-flex" : "none";
+        }
+
+        nextBtn.addEventListener("click", () => {
+            if (currentStep < totalSteps) {
+                currentStep++;
+                updateWizardUI();
+            }
+        });
+
+        prevBtn.addEventListener("click", () => {
+            if (currentStep > 1) {
+                currentStep--;
+                updateWizardUI();
+            }
+        });
+
+        publishBtn.addEventListener("click", () => {
+            alert("تم نشر المنتج بنجاح!");
+            // In a real application, this would send all product data to the backend
+        });
+
+        // Initial UI update
+        updateWizardUI();
+
+        // Function to add dynamic variation fields (for demonstration)
+        function addVariation() {
+            const step2 = document.getElementById('step2');
+            const variationDiv = document.createElement('div');
+            variationDiv.classList.add('form-group');
+            variationDiv.innerHTML = `
+                <label>متغير جديد:</label>
+                <input type="text" placeholder="مثال: اللون: أحمر، المقاس: L">
+                <input type="number" placeholder="الكمية المتوفرة" min="0">
+            `;
+            step2.insertBefore(variationDiv, step2.querySelector('.btn.primary'));
+        }
+    </script>
+</body>
+</html>
+
+

@@ -174,10 +174,11 @@ body.dark-mode #priceRange {
 /* Enhanced Product Grid */
 .product-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 25px;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
     margin-top: 30px;
     transition: all var(--transition-speed);
+    max-width: 100%;
 }
 
 .product-grid.list-view {
@@ -233,9 +234,10 @@ body.dark-mode .product-card {
 
 .product-card img {
     width: 100%;
-    height: 200px;
+    height: 180px;
     object-fit: cover;
     transition: transform var(--transition-speed);
+    max-width: 100%;
 }
 
 .product-card:hover img {

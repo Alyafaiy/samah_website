@@ -104,3 +104,327 @@
 }
 
 
+
+
+/* Enhanced Payment Method Styles */
+.payment-details {
+    margin-top: 20px;
+    display: none;
+}
+
+.payment-details.active {
+    display: block;
+}
+
+.payment-provider-info {
+    text-align: center;
+    padding: 20px;
+}
+
+.provider-logo {
+    margin-bottom: 15px;
+}
+
+.provider-logo img {
+    max-height: 50px;
+    width: auto;
+}
+
+.provider-description {
+    color: #666;
+    margin-bottom: 20px;
+    font-size: 1rem;
+}
+
+/* Tabby Styles */
+.tabby-section {
+    background: linear-gradient(135deg, #6c5ce7 0%, #a29bfe 100%);
+    color: white;
+    border-radius: 12px;
+}
+
+.payment-schedule {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.schedule-item {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.payment-number {
+    display: block;
+    width: 30px;
+    height: 30px;
+    background: white;
+    color: #6c5ce7;
+    border-radius: 50%;
+    line-height: 30px;
+    margin: 0 auto 10px;
+    font-weight: bold;
+}
+
+.payment-info {
+    font-size: 0.9rem;
+}
+
+.tabby-benefits ul {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0 0 0;
+}
+
+.tabby-benefits li {
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+}
+
+.tabby-benefits i {
+    margin-left: 8px;
+    color: #00d4aa;
+}
+
+/* Tamara Styles */
+.tamara-section {
+    background: linear-gradient(135deg, #00d4aa 0%, #00b894 100%);
+    color: white;
+    border-radius: 12px;
+}
+
+.tamara-options {
+    display: grid;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.option-card {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 15px;
+    position: relative;
+}
+
+.option-card input[type="radio"] {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+}
+
+.option-card label {
+    display: block;
+    cursor: pointer;
+    padding-right: 30px;
+}
+
+.option-card h4 {
+    margin: 0 0 5px 0;
+    font-size: 1.1rem;
+}
+
+.option-card p {
+    margin: 0 0 10px 0;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.no-interest {
+    background: #00d4aa;
+    color: white;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+}
+
+.low-interest {
+    background: #fdcb6e;
+    color: #2d3436;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+}
+
+.tamara-benefits ul {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0 0 0;
+}
+
+.tamara-benefits li {
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+}
+
+.tamara-benefits i {
+    margin-left: 8px;
+    color: #00d4aa;
+}
+
+/* PayPal Styles */
+.paypal-section {
+    background: #f7f7f7;
+    border: 2px solid #0070ba;
+    border-radius: 12px;
+}
+
+.btn-paypal {
+    background: #0070ba;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    width: 100%;
+    margin-top: 15px;
+}
+
+.btn-paypal:hover {
+    background: #005ea6;
+}
+
+.btn-paypal i {
+    margin-left: 10px;
+}
+
+/* Bank Transfer Styles */
+.bank-transfer-section {
+    background: #f8f9fa;
+    border: 2px solid #28a745;
+    border-radius: 12px;
+}
+
+.bank-details {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    margin: 15px 0;
+    border-right: 4px solid #28a745;
+}
+
+.bank-info {
+    margin-bottom: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.bank-info:last-child {
+    border-bottom: none;
+}
+
+.bank-info strong {
+    color: #28a745;
+    margin-left: 10px;
+}
+
+.transfer-note {
+    background: #fff3cd;
+    border: 1px solid #ffeaa7;
+    border-radius: 8px;
+    padding: 15px;
+    margin-top: 15px;
+}
+
+.transfer-note p {
+    margin: 0;
+    color: #856404;
+}
+
+/* Payment Success Modal */
+.payment-success {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.success-content {
+    background: white;
+    padding: 40px;
+    border-radius: 16px;
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+}
+
+.success-content i {
+    font-size: 4rem;
+    color: #28a745;
+    margin-bottom: 20px;
+}
+
+.success-content h3 {
+    color: #28a745;
+    margin-bottom: 15px;
+}
+
+.success-content p {
+    color: #666;
+    margin-bottom: 25px;
+}
+
+/* Dark Mode Support */
+body.dark-mode .checkout-section {
+    background: var(--samah-card-dark);
+    color: var(--samah-text-light);
+}
+
+body.dark-mode .shipping-address,
+body.dark-mode .payment-method,
+body.dark-mode .order-summary {
+    background: var(--samah-bg-dark);
+}
+
+body.dark-mode .form-group input,
+body.dark-mode .form-group select {
+    background: var(--samah-card-dark);
+    color: var(--samah-text-light);
+    border-color: #444;
+}
+
+body.dark-mode .bank-details {
+    background: var(--samah-card-dark);
+    color: var(--samah-text-light);
+}
+
+body.dark-mode .success-content {
+    background: var(--samah-card-dark);
+    color: var(--samah-text-light);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .payment-schedule {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .tamara-options {
+        grid-template-columns: 1fr;
+    }
+    
+    .schedule-item,
+    .option-card {
+        padding: 10px;
+    }
+    
+    .success-content {
+        padding: 30px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .payment-schedule {
+        grid-template-columns: 1fr;
+    }
+}

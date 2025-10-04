@@ -178,10 +178,9 @@ function showToast(message, type = 'info') {
 // Function to update chart colors based on dark mode (for external charts)
 function updateChartColors(chart) {
     const body = document.body;
-    const isDarkMode = body.classList.contains(\'dark-mode\');
-    const gridColor = isDarkMode ? \'#444\' : \'#eee\';
-    const textColor = isDarkMode ? \'var(--samah-text-light)\' : \'var(--samah-dark-gray)\
-';
+    const isDarkMode = body.classList.contains('dark-mode');
+    const gridColor = isDarkMode ? '#444' : '#eee';
+    const textColor = isDarkMode ? 'var(--samah-text-light)' : 'var(--samah-dark-gray)';
 
     if (chart.options.scales && chart.options.scales.y) {
         chart.options.scales.y.grid.color = gridColor;

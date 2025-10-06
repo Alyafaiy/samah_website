@@ -39,7 +39,16 @@
             if (toggle && menu) {
                 toggle.addEventListener('click', function(e) {
                     e.preventDefault();
-                    dropdown.classList.toggle('active');
+                    
+                    // إغلاق جميع القوائم الأخرى
+                    dropdowns.forEach(function(otherDropdown) {
+                        if (otherDropdown !== dropdown) {
+                            otherDropdown.classList.remove('open');
+                        }
+                    });
+                    
+                    // تبديل حالة القائمة الحالية
+                    dropdown.classList.toggle('open');
                 });
             }
         });
@@ -48,7 +57,7 @@
         document.addEventListener('click', function(e) {
             if (!e.target.closest('.dropdown')) {
                 dropdowns.forEach(function(dropdown) {
-                    dropdown.classList.remove('active');
+                    dropdown.classList.remove('open');
                 });
             }
         });

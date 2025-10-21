@@ -10,7 +10,7 @@ class SamahNavigation {
 
     init() {
         this.setupMainNavigation();
-        this.setupDropdownMenus();
+
         this.setupBreadcrumbs();
         this.setupMobileMenu();
         this.setupSearchNavigation();
@@ -41,61 +41,7 @@ class SamahNavigation {
         });
     }
 
-    setupDropdownMenus() {
-        const dropdowns = document.querySelectorAll('.dropdown');
-        
-        dropdowns.forEach(dropdown => {
-            const toggle = dropdown.querySelector('.dropdown-toggle');
-            const menu = dropdown.querySelector('.dropdown-menu');
-            
-            if (toggle && menu) {
-                toggle.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    this.toggleDropdown(dropdown);
-                });
 
-                // Close dropdown when clicking outside
-                document.addEventListener('click', (e) => {
-                    if (!dropdown.contains(e.target)) {
-                        this.closeDropdown(dropdown);
-                    }
-                });
-            }
-        });
-    }
-
-    toggleDropdown(dropdown) {
-        const isOpen = dropdown.classList.contains('open');
-        
-        // Close all other dropdowns
-        document.querySelectorAll('.dropdown.open').forEach(d => {
-            if (d !== dropdown) {
-                this.closeDropdown(d);
-            }
-        });
-
-        if (isOpen) {
-            this.closeDropdown(dropdown);
-        } else {
-            this.openDropdown(dropdown);
-        }
-    }
-
-    openDropdown(dropdown) {
-        dropdown.classList.add('open');
-        const menu = dropdown.querySelector('.dropdown-menu');
-        if (menu) {
-            menu.style.maxHeight = menu.scrollHeight + 'px';
-        }
-    }
-
-    closeDropdown(dropdown) {
-        dropdown.classList.remove('open');
-        const menu = dropdown.querySelector('.dropdown-menu');
-        if (menu) {
-            menu.style.maxHeight = '0';
-        }
-    }
 
     setupBreadcrumbs() {
         const breadcrumbContainer = document.querySelector('.breadcrumbs');
